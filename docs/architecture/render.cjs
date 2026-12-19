@@ -1,0 +1,6 @@
+// Rend flow.html en PNG (docs/architecture/ai-architecture-flow.png)
+const {chromium}=require('../../web/node_modules/playwright'),path=require('node:path')
+;(async()=>{const b=await chromium.launch({channel:'msedge',args:['--allow-file-access-from-files']})
+const p=await b.newPage({viewport:{width:1920,height:900},deviceScaleFactor:2})
+await p.goto(require('node:url').pathToFileURL(path.resolve(__dirname,'flow.html')).href);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400)
+await p.screenshot({path:path.join(__dirname,'ai-architecture-flow.png')});await b.close()})()

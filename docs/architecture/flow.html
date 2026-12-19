@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Brévane Sentinel · AI architecture flow</title>
+<!-- Schéma « AI Architecture flow » de la soumission : même contenu que le Mermaid du README § 3. Rendu PNG : node render.cjs -->
+<style>
+@font-face{font-family:Display;src:url(../../web/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:Body;src:url(../../web/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2);font-weight:400 700}
+:root{--ink:#0C1A2B;--navy:#0B2240;--muted:#5B6B7F;--line:#DCE2E8;--soft:#F6F8FA;--blue:#1A4FD6;--cyan:#22D3EE;--ai:#0E7490;--aisoft:#E6F8FB;--green:#0B6E4F;--greensoft:#E7F4EE;--heat:#C2410C}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:900px;background:linear-gradient(180deg,#F6F8FA,#EEF2F7);font:500 17px/1.35 Body;color:var(--ink);position:relative;overflow:hidden}
+header{position:absolute;left:60px;top:44px;right:60px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:64px}
+.word{display:grid;line-height:1}.word b{font:760 36px/1 Display;letter-spacing:.08em;color:var(--navy)}.word small{justify-self:end;font:700 15px Display;color:var(--ai);margin-top:4px}
+h1{font:700 34px Display;letter-spacing:-.02em}h1 span{color:var(--muted);font-weight:500}
+.col{position:absolute;top:140px;display:flex;flex-direction:column;gap:22px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgb(11 34 64/.07)}
+.box h2{font:700 19px Display;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tag{font:600 12px Body;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:7px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:15.5px}
+.db{display:grid;gap:8px}.db div{display:flex;gap:10px;align-items:flex-start;font:500 14.5px/1.3 ui-monospace,Consolas,monospace;color:#33465E;padding:8px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.db div i{flex:none;width:10px;height:14px;border-radius:3px 3px 5px 5px;border:2px solid #8D99A8;margin-top:2px}
+.db .priced{background:#FFF4EC;border-color:#F8D3B8;color:var(--heat)}
+.agents{background:#0F2240;border-color:#1B3A63;color:#fff;padding:20px}
+.agents h2{color:#fff}.agents .tag{background:#13294A;border-color:#2A4A75;color:#BFD0F8}
+.agent{display:grid;grid-template-columns:42px 1fr;gap:4px 12px;align-items:center;background:#13294A;border:1px solid #23436E;border-radius:14px;padding:12px 14px;margin-top:10px}
+.agent .n{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#0E7490;font:760 18px Display}
+.agent b{font:700 18px Display}.agent small{font-size:13.5px;color:#BFD0F8}
+.agent.llm{border-color:var(--cyan);box-shadow:0 0 0 3px rgb(34 211 238/.18)}
+.agent.llm small b{color:var(--cyan);font:600 13.5px Body}
+.aa{border-color:#B7E3EC}.aa h2{color:var(--ai)}
+.state{display:flex;gap:8px;margin-top:4px}.state span{font-size:13.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--soft)}
+.human{background:var(--navy);color:#fff;border:0}.human h2{color:#fff}
+.btns{display:flex;gap:8px}.btns span{padding:8px 14px;border-radius:10px;font-weight:600;font-size:15px;background:#fff;color:var(--ink)}.btns span:first-child{background:var(--blue);color:#fff}
+.out{border-color:#BFE3D2}.out h2{color:var(--green)}
+.out .chip{background:var(--greensoft);border-color:#BFE3D2}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+footer{position:absolute;left:60px;right:60px;bottom:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+footer div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+footer b{display:block;font:700 16px Display;margin-bottom:3px}
+footer .ai b{color:var(--ai)}
+svg{position:absolute;left:0;top:0;width:1920px;height:900px;pointer-events:none;overflow:visible}
+</style>
+<header>
+ <div class="brand"><img src="../../web/app/icon.svg" alt=""><span class="word"><b>BRÉVANE</b><small>Sentinel</small></span></div>
+ <h1>AI architecture flow <span>· the technician speaks, the agents prepare, a person validates</span></h1>
+</header>
+
+<div class="col" style="left:60px;width:440px">
+ <div class="box" id="phone"><h2>Technician phone <span class="tag">PWA</span></h2>
+  <div class="chips"><span class="chip">Voice note</span><span class="chip">Text</span><span class="chip">Nameplate photo</span></div></div>
+ <div class="box" id="db"><h2>Supabase Postgres <span class="tag">schema brevane · 18 tables</span></h2>
+  <div class="db">
+   <div id="t1"><i></i>scheduled_interventions · interventions · parts_used</div>
+   <div id="t2"><i></i>equipment · parts_catalog · warranty_claims</div>
+   <div id="t3"><i></i>quotes · clients · contracts</div>
+   <div id="t4"><i></i>van_stock · warehouse_stock · technicians · technician_roster</div>
+   <div id="t5" class="priced"><i></i>v_unbilled_priced (2026 price list applied)</div>
+  </div></div>
+</div>
+
+<div class="col" style="left:640px;width:520px">
+ <div class="box agents" id="agents"><h2>Next.js server · 6 agents <span class="tag">run in parallel · plain SQL + rules</span></h2>
+  <div class="agent llm" id="a1"><span class="n">1</span><b>Voice report</b><small><b>Claude Sonnet 5.5</b> + rules → report /100, invoice, warranty, quote</small></div>
+  <div class="agent" id="a2"><span class="n">2</span><b>Billing</b><small>finished jobs with no invoice → invoice ready</small></div>
+  <div class="agent" id="a3"><span class="n">3</span><b>Warranties</b><small>parts still under warranty → claim before deadline</small></div>
+  <div class="agent" id="a4"><span class="n">4</span><b>Quotes</b><small>quotes to send / unanswered → quote + message</small></div>
+  <div class="agent" id="a5"><span class="n">5</span><b>Parts</b><small>missing part → warehouse or colleague on duty</small></div>
+  <div class="agent" id="a6"><span class="n">6</span><b>Customer service</b><small>today's visits → arrival SMS + tracking link</small></div>
+ </div>
+</div>
+
+<div class="col" style="left:1300px;width:560px">
+ <div class="box aa" id="aa"><h2>agent_actions <span class="tag">deduplicated on source row</span></h2>
+  <div class="state"><span>pending</span><span>✓ validated</span><span>✕ ignored</span></div>
+  <p class="note">Each action: amount, priority, due date, source row.</p></div>
+ <div class="box human" id="human"><h2>Human validation · office</h2>
+  <div class="btns"><span>✓ Valider</span><span>✎ Modifier</span><span>✕ Ignorer</span></div>
+  <p class="note" style="color:#BFD0F8">Nothing leaves without a click. Who and when is logged.</p></div>
+ <div class="box out" id="out"><h2>Validated → sent</h2>
+  <div class="chips"><span class="chip">Invoice</span><span class="chip">Warranty claim</span><span class="chip">Quote</span><span class="chip">Arrival SMS + /suivi link</span><span class="chip">Client report</span></div></div>
+</div>
+
+<footer>
+ <div class="ai"><b>AI where it matters</b>Claude reads the dictation and the nameplate photo.</div>
+ <div><b>Rules where they are safer</b>Prices, warranty periods, F-gas thresholds: deterministic code.</div>
+ <div><b>Server recomputes every amount</b>The AI never decides a price. Rule-based fallback if the AI is down.</div>
+ <div><b>≈ €0.03 per AI report</b>Every figure in the app links to the query that produced it.</div>
+</footer>
+
+<svg id="wires"></svg>
+<script>
+const S=document.getElementById('wires'),r=id=>document.getElementById(id).getBoundingClientRect()
+S.innerHTML='<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D99A8"/></marker><marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0E7490"/></marker></defs>'
+function wire(a,b,col='#9FB3C8',w=2,dash=''){const A=r(a),B=r(b),x1=A.right,y1=A.top+A.height/2,x2=B.left-2,y2=B.top+B.height/2,mx=(x1+x2)/2
+ S.innerHTML+=`<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="'+dash+'"':''} marker-end="url(#${col==='#0E7490'?'mc':'m'})"/>`}
+function down(a,b,col='#0E7490'){const A=r(a),B=r(b),x=A.left+A.width/2
+ S.innerHTML+=`<path d="M${x} ${A.bottom}L${x} ${B.top-2}" stroke="${col}" stroke-width="3" marker-end="url(#mc)"/>`}
+wire('phone','a1','#0E7490',3)
+;[['t1','a1'],['t2','a1'],['t3','a1'],['t5','a2'],['t1','a3'],['t2','a3'],['t3','a4'],['t1','a5'],['t4','a5'],['t1','a6'],['t3','a6']].forEach(([a,b])=>wire(a,b,'#9FB3C8',1.6,'5 6'))
+;['a1','a2','a3','a4','a5','a6'].forEach(a=>wire(a,'aa','#0E7490',2.2))
+down('aa','human');down('human','out','#0B6E4F')
+</script>
