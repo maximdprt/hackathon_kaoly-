@@ -211,8 +211,9 @@ export const builderbaseFields = [
 ];
 
 export const backendStatus = [
-  { label: "Schéma Postgres `brevane` (tables, index, sécurité RLS)", state: "en cours" },
-  { label: "Nettoyage des 20 fichiers (Paris + Lyon unifiés)", state: "en cours" },
+  { label: "Schéma Postgres `brevane` : 18 tables, index, RLS, accès public coupé", state: "fait" },
+  { label: "Nettoyage Paris + Lyon unifiés (54k visites, 41k factures, 28k machines, 5,4k clients ; seuls 326 doublons exacts retirés)", state: "fait" },
+  { label: "Vues prêtes : visites enrichies, interventions non facturées, impayés", state: "fait" },
   { label: "Mails, Teams, appels avec recherche plein texte en français (141 405 lignes, 0 perdue)", state: "fait" },
   { label: "Chargement dans Supabase", state: "bloqué" },
 ];

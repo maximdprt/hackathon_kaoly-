@@ -9,3 +9,7 @@ build/
 Thumbs.db
 __pycache__/
 .venv/
+
+# backend data (generated, may contain personal data) and secrets
+backend/out/
+backend/.env*
