@@ -412,3 +412,65 @@ export const frontIdeas = [
     body: "60 secondes d'audio pour Marion chaque lundi : ce qui a été récupéré, ce qui coince, ce qu'on lui demande de décider.",
   },
 ];
+
+export const interfaceIdeas: Idea[] = [
+  {
+    id: "ui-telephone",
+    title: "1. Le téléphone du technicien (faux WhatsApp)",
+    pitch: "Une page qui imite un téléphone. Le technicien envoie un vocal, un texte ou une photo ; la réponse arrive en français simple : « C'est noté. Facture prête, garantie Polarys détectée, pièce à commander. »",
+    pros: ["Colle au persona imposé (45 ans, un téléphone, pas d'ordi)", "Le moment « waouh » de la démo en 10 secondes", "Zéro formation : tout le monde sait utiliser WhatsApp"],
+    cons: ["Le vrai WhatsApp demande un compte Business validé : on simule dans le navigateur", "La reconnaissance vocale doit marcher en live (prévoir un texte de secours)"],
+  },
+  {
+    id: "ui-fil",
+    title: "2. Le fil d'actions du bureau",
+    pitch: "Pas d'onglets ni de tableaux : une pile de cartes préparées par les agents. Chaque carte = une action, ses euros, sa source, et trois boutons : Valider, Modifier, Ignorer. Le CRM se remplit tout seul derrière.",
+    pros: ["Montre l'humain dans la boucle (aucun poste remplacé)", "Chaque carte vient d'une vraie ligne de la base : vérifiable par le jury", "Très différent d'un CRM classique"],
+    cons: ["Il faut des cartes variées et justes (facture, garantie, relance, renouvellement, F-gas)"],
+  },
+  {
+    id: "ui-pipeline",
+    title: "3. Le pipeline du cash",
+    pitch: "Un tableau en colonnes, comme un pipeline commercial, mais pour l'argent récupéré : Détecté → Préparé → Validé → Encaissé. On voit les euros avancer de colonne en colonne.",
+    pros: ["Parle directement à la DAF et à l'administratrice judiciaire", "Montre le modèle payé au succès (on se paie sur la dernière colonne)"],
+    cons: ["Ressemble à un outil de suivi : doit rester branché sur des actions réelles"],
+  },
+  {
+    id: "ui-plan",
+    title: "4. Le simulateur du plan de sauvegarde",
+    pitch: "Marion déplace des curseurs (« facturer tout Lyon », « 80 % des contrats renouvelés », « F-gas proposé à tous ») et voit son résultat 2027 remonter vers l'objectif de +1 M€ exigé par le tribunal.",
+    pros: ["Répond à sa vraie échéance : le plan avant le 30/06/2027", "Fin de pitch très forte : « voici votre plan, chiffré sur vos données »", "Facile à construire, chiffres déjà calculés"],
+    cons: ["C'est de la projection : à présenter comme une estimation, pas un résultat"],
+  },
+  {
+    id: "ui-carte",
+    title: "5. La carte vivante Paris + Lyon",
+    pitch: "Une carte avec les camions, les interventions du jour (1er-5 décembre) et les fuites d'argent en points rouges. On clique sur un point, l'action s'ouvre.",
+    pros: ["Très visuel sur un écran de scène", "Montre enfin Paris et Lyon dans une seule vue"],
+    cons: ["Les données n'ont pas de coordonnées GPS : il faut géocoder les codes postaux", "Risque de « joli mais inutile »"],
+  },
+  {
+    id: "ui-avant-apres",
+    title: "6. L'écran avant / après",
+    pitch: "La même intervention racontée deux fois côte à côte. À gauche Brévane 1.0 : bon papier, ressaisie le vendredi, facture 3 semaines plus tard ou jamais. À droite Brévane 2.0 : un vocal, facture le jour même.",
+    pros: ["Le jury comprend le problème et la solution en 15 secondes", "Parfait pour l'ouverture de la vidéo de démo"],
+    cons: ["C'est un écran de narration, pas un outil de travail : à utiliser en plus d'un autre"],
+  },
+  {
+    id: "ui-zero-ecran",
+    title: "7. Le bureau sans écran",
+    pitch: "Personne n'ouvre de logiciel : chaque salarié reçoit ses actions là où il est déjà (WhatsApp pour les techniciens, Teams pour le bureau, mail pour Marion) et répond « ok » ou « non ».",
+    pros: ["L'idée la plus futuriste : le logiciel disparaît", "Répond à Marion : « pas un outil de plus que personne n'ouvre »"],
+    cons: ["Difficile à montrer sur une URL web aux juges", "Intégrations Teams / WhatsApp réelles hors de portée en 6 h"],
+  },
+  {
+    id: "ui-fiche",
+    title: "8. La fiche client qui se tient toute seule",
+    pitch: "Une page par client, fusionnée Paris + Lyon : ses machines, son contrat, ses pannes, ses impayés, son score, et la prochaine meilleure action proposée par les agents.",
+    pros: ["Résout les doublons Paris / Lyon", "Utile au service client (« sous contrat ? » en 1 s)"],
+    cons: ["C'est le plus proche d'un CRM classique", "Moins de « waouh »"],
+  },
+];
+
+export const interfaceReco =
+  "Reco : 3 écrans pour une seule histoire. Le téléphone du technicien (1) envoie son vocal → les cartes apparaissent dans le fil d'actions du bureau (2) → Marion voit les euros avancer et son plan de sauvegarde remonter (3 ou 4). L'écran avant / après (6) ouvre la vidéo de démo.";

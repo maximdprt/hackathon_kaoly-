@@ -1,8 +1,9 @@
-import { frontIdeas, recap, fgasExplainer, modules, productPrinciple, scoringCriteria, voiceAgent, teamIdeas, agentIdeas, backendStatus, builderbaseFields, demoLoop, supabaseOptions, urgent, claims, company, contractExamples, contractMust, deliverables, jury, kaolyLayers, leaks, quotes, scoring, swot, timeline, traps } from "@/lib/content";
+import { interfaceIdeas, interfaceReco, frontIdeas, recap, fgasExplainer, modules, productPrinciple, scoringCriteria, voiceAgent, teamIdeas, agentIdeas, backendStatus, builderbaseFields, demoLoop, supabaseOptions, urgent, claims, company, contractExamples, contractMust, deliverables, jury, kaolyLayers, leaks, quotes, scoring, swot, timeline, traps } from "@/lib/content";
 import { AgentPicker, Countdown, IdeaBoard, Notes, OfferCalculator, PitchTimer, RaiseBlock } from "./tools";
 
 const nav = [
   ["recap", "Compte rendu"],
+  ["interfaces", "Interfaces"],
   ["urgent", "Urgent"],
   ["produit", "Produit"],
   ["regles", "Règles"],
@@ -99,6 +100,11 @@ export default function Page() {
               </div>
             ))}
           </div>
+        </Section>
+
+        <Section id="interfaces" title="Quelle interface ? 8 idées à départager" intro="Pas un CRM de plus. Chacun note de 0 à 5 ; les votes et les notes restent dans ce navigateur.">
+          <div className="mb-6 rounded-lg border border-ice-700 bg-ice-50 p-5 text-[15px] leading-relaxed">{interfaceReco}</div>
+          <IdeaBoard items={interfaceIdeas} />
         </Section>
 
         <Section id="urgent" title="À faire tout de suite sur BuilderBase" intro="Vu sur le tableau de bord de l'équipe à 11:00.">
