@@ -40,6 +40,11 @@ export const AGENT_LABELS: Record<string, string> = {
   fgas: 'Agent F-gas',
   bon_vocal: 'Agent Bon vocal',
   service_client: 'Agent Service client',
+  avoirs: 'Agent Avoirs',
+  pieces: 'Agent Pièces',
+  devis: 'Agent Devis',
+  kit_camion: 'Agent Kit camion',
+  pannes_repetees: 'Agent Pannes répétées',
 }
 
 /** Main d'œuvre facturée : par demi-heure entamée, 1 heure minimum. */

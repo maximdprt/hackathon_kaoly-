@@ -65,10 +65,13 @@ export const TECH_LEVEL = { junior: 'Junior', 'confirmé': 'Confirmé', senior: 
 export const AGENT = {
   facturation: 'Agent Facturation', garanties: 'Agent Garanties', relances: 'Agent Relances',
   renouvellements: 'Agent Renouvellements', radar: 'Agent Radar commercial', fgas: 'Agent F-gas', bon_vocal: 'Agent Bon vocal', service_client: 'Agent Service client',
+  avoirs: 'Agent Avoirs', pieces: 'Agent Pièces', devis: 'Agent Devis', kit_camion: 'Agent Kit camion', pannes_repetees: 'Agent Pannes répétées',
 } as const;
 export const AGENT_KIND = {
   facture_oubliee: 'Facture oubliée', reclamation_garantie: 'Réclamation garantie', relance_impaye: 'Relance impayé',
   renouvellement: 'Renouvellement', offre_contrat: 'Offre de contrat', controle_fgas: 'Contrôle F-gas', bon_intervention: "Bon d'intervention",
+  sms_arrivee: "SMS d'arrivée", facture_a_tort: 'Facturé à tort', transfert_piece: 'Transfert de pièce', envoi_devis: 'Envoi de devis',
+  relance_devis: 'Relance de devis', commande_kit: 'Commande kit camion', alerte_panne_repetee: 'Panne répétée',
 } as const;
 export const AGENT_STATUS = { en_attente: 'À valider', validee: 'Validée', ignoree: 'Ignorée' } as const;
 

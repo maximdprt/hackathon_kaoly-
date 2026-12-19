@@ -1,6 +1,6 @@
-import {ReceiptText,ShieldCheck,Mail,RefreshCw,Mic,Radar,Snowflake,type LucideIcon,MessageSquareText} from 'lucide-react'
+import {ReceiptText,ShieldCheck,Mail,RefreshCw,Mic,Radar,Snowflake,type LucideIcon,MessageSquareText,Undo2,PackageCheck,FilePen,Truck,Siren} from 'lucide-react'
 // Utilisable côté serveur et côté client (pas de 'use client')
-export const AGENT_ICONS:Record<string,LucideIcon>={facturation:ReceiptText,garanties:ShieldCheck,relances:Mail,renouvellements:RefreshCw,radar:Radar,fgas:Snowflake,bon_vocal:Mic,service_client:MessageSquareText}
+export const AGENT_ICONS:Record<string,LucideIcon>={facturation:ReceiptText,garanties:ShieldCheck,relances:Mail,renouvellements:RefreshCw,radar:Radar,fgas:Snowflake,bon_vocal:Mic,service_client:MessageSquareText,avoirs:Undo2,pieces:PackageCheck,devis:FilePen,kit_camion:Truck,pannes_repetees:Siren}
 export const SOURCE_KIND:Record<string,string>={interventions:'Bon',scheduled_interventions:'Bon',invoices:'Facture',contracts:'Contrat',equipment:'Machine',clients:'Client',warranty_claims:'Garantie'}
 export function AgentIcon({agent,size=20,className=''}:{agent:string,size?:number,className?:string}){
 const Icon=AGENT_ICONS[agent]||ReceiptText
