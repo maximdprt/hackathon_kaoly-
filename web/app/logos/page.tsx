@@ -3,8 +3,8 @@ import Replay from './Replay'
 export const metadata={title:'Logos · Sentinel'}
 const V:[LogoVariant,string,string,string][]=[
   [1,'Version 1 · Deux cercles','logo.jpeg','Géométrique et aéré, six points cerclés. Propre en grand, un peu fin à 16 px.'],
-  [2,'Version 2 · Infini allongé','logo2.jpeg','Courbe fluide, piste intérieure, dix points. Élégant en grand, les points deviennent du bruit en petit.'],
-  [3,'Version 3 · Bande épaisse','logo3.jpeg','Massif, points blancs dans la matière. Le plus lisible en petit et au projecteur.'],
+  [2,'Version 2 · Infini allongé','logo2.jpeg','Tracé directement depuis l’image : courbe fluide, reflets, points de tailles variées.'],
+  [3,'Version 3 · Bande épaisse','logo3.jpeg','Tracé directement depuis l’image : bande épaisse, points blancs dans la matière.'],
 ]
 const Cell=({label,children}:{label:string,children:React.ReactNode})=><div className="grid content-start gap-2"><small>{label}</small><div className="flex min-h-[72px] flex-wrap items-center gap-4 rounded-lg border border-line bg-[#FAFAFA] p-3">{children}</div></div>
 export default function Logos(){
@@ -15,7 +15,7 @@ export default function Logos(){
       <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div className="grid content-start gap-4">
           <Cell label="Image d’origine"><img src={'/illustrations/'+src} alt={'Logo d’origine, '+title} className="h-auto w-full rounded"/></Cell>
-          <Cell label="Redessiné en SVG"><div className="grid w-full place-items-center py-3"><Logo variant={v} size={84} title={title}/></div></Cell>
+          <Cell label={v===1?'Redessiné en SVG':'Tracé en SVG depuis l’image'}><div className="grid w-full place-items-center py-3"><Logo variant={v} size={84} title={title}/></div></Cell>
         </div>
         <div className="grid content-start gap-4 sm:grid-cols-2">
           <Cell label="Barre latérale (26 px)"><div className="brand h-auto! p-0!"><Logo variant={v} size={26}/><span className="wordmark">Sentinel<small>Brévane · Paris + Lyon</small></span></div></Cell>

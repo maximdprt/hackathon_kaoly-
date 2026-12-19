@@ -338,3 +338,8 @@ button.ai:hover,.btn.ai:hover{background:var(--ai-light);border-color:var(--ai-l
 .ai-check path{stroke-dashoffset:0}.boot .sheen::after{width:100%;transform:none}
 }
 .brand .wordmark{color:var(--ink)}
+/* Logos tracés (versions 2 et 3) : au chargement, le logo apparaît de Paris vers Lyon */
+.logo-mark.traced.draw .logo-fill{animation:logo-wipe .9s var(--ease) both}
+.logo-mark.traced.draw .logo-r .logo-fill{animation-delay:.25s}
+@keyframes logo-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.logo-mark.traced.draw .logo-fill{animation:none}}
