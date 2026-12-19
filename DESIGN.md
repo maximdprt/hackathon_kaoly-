@@ -3,6 +3,7 @@
 > Charte de design de tout le front (`web/`). Adaptée à ce qui est déjà construit le 19/12/2026.
 > Le produit s'appelle **Sentinel** ; le client est **Brévane Froid & Cuisine** (Paris + Lyon).
 > Jetons dans `web/app/globals.css`, logo dans `web/components/Logo.tsx`.
+> **Logo retenu : version 2 « infini allongé »** (`web/public/illustrations/logo2.jpeg`), vectorisé dans `web/components/logo-sprite.ts` ; comparaison des trois versions sur `/logos`.
 
 ---
 
@@ -108,7 +109,7 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 
 | Composant | Fichier | Rôle |
 |---|---|---|
-| `Logo` | `components/Logo.tsx` | Boucle en 8 SVG. Props `site` (`idf`/`lyon`), `mode` (`static`/`draw`/`busy`) |
+| `Logo` | `components/Logo.tsx` | Logo version 2 (`LOGO_VARIANT`). Props `site` (`idf`/`lyon`), `mode` (`static`/`draw`/`busy`). La forme est injectée une fois par page (`LogoSprite` dans `app/layout.tsx`) |
 | `PageHero`, `Empty` | `components/PageHero.tsx` | Bandeau illustré de chaque page, état vide illustré |
 | `Decision` | `components/Decision.tsx` | Action d'agent : Valider / Modifier / Ignorer, brouillon, source |
 | `AgentIcon`, `DueChip` | `components/AgentIcon.tsx` | Icône cyan par agent, échéance J-n |
@@ -137,7 +138,7 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 
 | Animation | Où | Signification |
 |---|---|---|
-| Le logo se dessine puis ses points s'allument, un point parcourt la boucle | `app/loading.tsx` | Le système démarre / charge |
+| L'infini se construit le long de la boucle en 1,8 s, chaque point apparaît quand le tracé l'atteint, puis un point cyan parcourt la boucle | `app/loading.tsx` | Le système démarre / charge |
 | Reflet nuit → cyan sur une barre fine | Chargement | Cohérence de marque |
 | Points cyan du logo qui pulsent + « ✦ Un agent travaille… » | Barre latérale, pendant tout appel `/api/agents/*` | Un agent travaille |
 | Boucle gauche / droite / les deux allumées | Filtre Paris / Lyon / Groupe | Unification des sites |

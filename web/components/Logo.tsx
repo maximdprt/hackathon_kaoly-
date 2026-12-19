@@ -16,7 +16,7 @@ export const VARIANTS:Record<1,Variant>={
 }
 export type LogoVariant=1|2|3
 // Version retenue pour le produit (voir /logos pour comparer)
-export const LOGO_VARIANT:LogoVariant=1
+export const LOGO_VARIANT:LogoVariant=2
 export const LOOP=VARIANTS[1].loop
 // Moment (0 → 1) où le tracé de la version 1 atteint chaque point : gauche puis droite
 const REACH1=[.59,.75,.91,.089,.25,.41]
