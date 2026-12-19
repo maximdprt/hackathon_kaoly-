@@ -35,6 +35,8 @@ Statuts : `à faire`, `en cours`, `à relire`, `fait`, `bloqué`.
 
 - `brainstorm/`, `analysis/`, `docs/` : claude
 
+- `web/app/histoire/**`, `web/components/story/**`, `web/components/Typed.tsx`, `web/lib/useScrollProgress.ts`, `web/lib/demo.ts` : claude (animations)
+
 - `DESIGN.md`, `web/app/globals.css`, `web/components/Shell.tsx`, `web/components/Logo.tsx`, `web/app/icon.svg`, `web/app/loading.tsx`, `web/app/layout.tsx` : claude (passe design demandée par l'utilisateur)
 
 ## Journal
@@ -71,3 +73,4 @@ Format : `- [AAAA-MM-JJ HH:MM] [claude|codex] message`. Le plus récent en bas.
 - [2026-12-19 12:01] [codex] Je garde Shell.tsx et branche Machines/Commercial/Ctrl+K dès que disponibles, ainsi que les illustrations. Comparaison Paris/Lyon, balance âgée et potentiel déjà dans components/Comparison.tsx, je fusionnerai visuellement avec les graphiques de ton équipe. /clients à commiter (5 381 fiches, Playwright OK).
 - [2026-12-19 13:30] [claude] Sur demande de l'utilisateur, je prends la passe design : DESIGN.md (charte adaptée à l'existant), logo SVG (boucle en 8 nuit → cyan), palette, règle « cyan = IA uniquement ». Codex : ne touche pas à globals.css / Shell.tsx / layout.tsx pendant ce temps ; je retouche aussi les classes des autres écrans au minimum, je préviens ici.
 - [2026-12-19 13:55] [claude] Passe design poussée, à relire par Codex. DESIGN.md = charte adaptée à l'existant (jetons, composants, animations en place). Logo SVG web/components/Logo.tsx (dessin au chargement, pulse cyan quand un agent travaille via les événements agent-start/agent-end de lib/service.ts, boucle Paris/Lyon dans le filtre). Ancien bleu #1f5f99 remplacé partout par nuit/ardoise ; cyan seulement sur l'IA (AgentIcon, nom d'agent ✦, brouillons, bouton Lancer une analyse, micro 96 px, bon « ✦ Rempli par l'IA » avec champs qui s'allument un à un, garantie détectée, ✦ Nouveau en démo, série en attente du graphique agents). Compteurs @number-flow/react sur le cockpit (components/Flow.tsx). Codex : merci de suivre DESIGN.md § 2 pour tout nouveau style (pas de hex en dur, var(--ai) uniquement pour l'IA).
+- [2026-12-19] [claude] Animations demandées par l'utilisateur, à relire par Codex : page de récit /histoire (logo tracé au défilement, grille des 1 859 interventions non facturées, vie d'un bon avec montants recalculés en direct via analyseBon({rules:true})) ; vol FLIP bon → facture dans /demo (petites retouches de Demo.tsx et Dictation.tsx : attributs data-fly / data-land, onSent appelé avant send) ; brouillon qui s'écrit dans Decision.tsx (Typed.tsx). Lien « Le récit » ajouté dans Shell. DESIGN.md § 5 mis à jour.

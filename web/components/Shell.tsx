@@ -1,5 +1,5 @@
 'use client'
-import {Gauge,Menu,Users,Mic,Wallet,Workflow,FileText,MonitorPlay,Search,X,Refrigerator,Megaphone,Presentation,ChevronsUpDown,FileSignature,PackageSearch,FileClock} from 'lucide-react'
+import {Gauge,Menu,Users,Mic,Wallet,Workflow,FileText,MonitorPlay,Search,X,Refrigerator,Megaphone,Presentation,BookOpen,ChevronsUpDown,FileSignature,PackageSearch,FileClock} from 'lucide-react'
 import Link from 'next/link'
 import {usePathname,useRouter,useSearchParams} from 'next/navigation'
 import {useState,useEffect} from 'react'
@@ -10,12 +10,12 @@ const groups=[
 ['Pilotage',[['/','Cockpit',Gauge],['/agents','Agents IA',Workflow]]],
 ['Clients',[['/clients','Clients',Users],['/machines','Parc machines',Refrigerator],['/commercial','Commercial',Megaphone]]],
 ['Opérations',[['/technicien','Technicien',Mic],['/cash','Cash',Wallet],['/atelier','Atelier',PackageSearch],['/devis','Devis',FileClock]]],
-['Présenter',[['/demo','Démo',MonitorPlay],['/offre','L’offre',FileText],['/contrat','Contrat',FileSignature],['/pitch','Pitch',Presentation]]],
+['Présenter',[['/demo','Démo',MonitorPlay],['/offre','L’offre',FileText],['/contrat','Contrat',FileSignature],['/histoire','Le récit',BookOpen],['/pitch','Pitch',Presentation]]],
 ] as const
 const roles={Marion:['Marion','PDG','/'],Sandrine:['Sandrine','Bureau','/cash'],Technicien:['Technicien','Terrain','/technicien']} as const
 type Role=keyof typeof roles
 // Sans site : pages de présentation (le filtre n'y a pas de sens)
-const unscoped=['/demo','/contrat','/pitch','/technicien','/logos']
+const unscoped=['/demo','/contrat','/pitch','/histoire','/technicien','/logos']
 export default function Shell({children}:{children:React.ReactNode}){
 const path=usePathname(),params=useSearchParams(),router=useRouter()
 const [open,set]=useState(false),[role,change]=useState<Role>('Marion'),[busy,setBusy]=useState(0)
@@ -23,7 +23,7 @@ const [open,set]=useState(false),[role,change]=useState<Role>('Marion'),[busy,se
 useEffect(()=>{const f=(e:Event)=>setBusy(b=>Math.max(0,b+(e.type==='agent-start'?1:-1)));addEventListener('agent-start',f);addEventListener('agent-end',f);return()=>{removeEventListener('agent-start',f);removeEventListener('agent-end',f)}},[])
 useEffect(()=>{const r=localStorage.role;change(r in roles?r:'Marion');set(false)},[path])
 const site=params.get('site')||'',suffix=site?'?site='+site:''
-if(path==='/technicien'||path.startsWith('/pitch'))return <>{children}<CommandPalette/></>
+if(path==='/technicien'||path.startsWith('/pitch')||path==='/histoire')return <>{children}<CommandPalette/></>
 const [name,title]=roles[role]
 const active=(href:string)=>href==='/'?path==='/':path===href||path.startsWith(href+'/')
 return <>

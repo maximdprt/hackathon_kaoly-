@@ -3,19 +3,52 @@ import Phone from './Phone'
 import Decision,{Action} from './Decision'
 import {post,useAgent} from '@/lib/service'
 import {useRouter} from 'next/navigation'
-import {useState,useTransition} from 'react'
+import {useLayoutEffect,useRef,useState,useTransition} from 'react'
 import {RotateCcw,ArrowRight,Check,Inbox,LoaderCircle} from 'lucide-react'
 import s from './demo.module.css'
 
+// Le bon devient la facture : au moment où le technicien valide son bon, les lignes « Facture prête » et
+// « Garantie détectée » du téléphone (data-fly) sont copiées ; quand leurs cartes arrivent au bureau (data-land),
+// la copie vole de l'une à l'autre puis s'efface. Les cartes arrivent après un aller-retour serveur, d'où ce vol
+// plutôt qu'une View Transition (qui figerait la page pendant l'attente).
+type Flight={agent:string,rect:DOMRect,ghost:HTMLElement,at:number}
+function fly({rect,ghost}:Flight,target:HTMLElement){
+  const to=target.getBoundingClientRect()
+  if(to.bottom<0||to.top>innerHeight)return
+  Object.assign(ghost.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',margin:'0',zIndex:'200',pointerEvents:'none',boxSizing:'border-box',overflow:'hidden',background:'var(--surface)',borderRadius:'10px',boxShadow:'0 0 0 3px var(--ai-line),var(--shadow-lg)'})
+  document.body.appendChild(ghost)
+  const duration=700
+  target.style.animationDelay=duration*.8+'ms'
+  target.animate([{opacity:0},{opacity:0,offset:.75},{opacity:1}],{duration})
+  ghost.animate([
+    {left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',opacity:1},
+    {opacity:1,offset:.75},
+    {left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px',opacity:0},
+  ],{duration,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).finished.finally(()=>ghost.remove())
+}
+
 export default function Demo({team,example,list,rows}:{team:Action[],example:Action,list:Action[],rows:Action[]}){
   const [ids,track]=useState<string[]>([]),[version,reset]=useState(0),[busy,wait]=useState(false),[error,set]=useState(''),[pending,start]=useTransition()
-  const router=useRouter(),ready=useAgent('demo/reset')
+  const router=useRouter(),ready=useAgent('demo/reset'),flights=useRef<Flight[]>([])
   const job=list.find(j=>j.planned_id===example.planned_id)!
   const name=team[0]?.full_name||'la technicienne'
   const history=rows.filter(a=>a.source_table==='bon_vocal'&&a.source_id===job.planned_id&&(!ids.length||ids.includes(String(a.id)))).sort((a,b)=>Number(b.agent==='facturation')-Number(a.agent==='facturation'))
   const received=history.length>0,validated=history.some(a=>a.agent==='facturation'&&a.status==='validee')
   const stage=validated?3:received?2:ids.length?1:0
   const steps=['Bon dicté dans le camion','Reçu au bureau','Facture validée']
+
+  function sent(next:string[]){
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      flights.current=Array.from(document.querySelectorAll<HTMLElement>('[data-fly]'),el=>{const ghost=el.cloneNode(true) as HTMLElement;ghost.removeAttribute('data-fly');ghost.setAttribute('aria-hidden','true');return {agent:el.dataset.fly!,rect:el.getBoundingClientRect(),ghost,at:Date.now()}})
+    track(next)
+  }
+  useLayoutEffect(()=>{
+    flights.current=flights.current.filter(f=>Date.now()-f.at<8000)
+    for(const f of flights.current){
+      const target=document.querySelector<HTMLElement>(`[data-land="${f.agent}"]`)
+      if(target){flights.current=flights.current.filter(x=>x!==f);fly(f,target)}
+    }
+  })
 
   async function replay(){
     wait(true);set('')
@@ -30,7 +63,7 @@ export default function Demo({team,example,list,rows}:{team:Action[],example:Act
     {error&&<p role="alert" className="loss p-3 rounded-lg">{error}</p>}
 
     <div className={s.grid}>
-      <Phone key={version} split initial={list} team={team} example={example} onSent={track}/>
+      <Phone key={version} split initial={list} team={team} example={example} onSent={sent}/>
 
       <section className={s.desk} aria-label="Bureau de Lyon">
         <div className={s.window}>
@@ -54,7 +87,7 @@ export default function Demo({team,example,list,rows}:{team:Action[],example:Act
           <small>La facture et la réclamation de garantie apparaîtront ici après « Valider le bon ». Rien n’est envoyé au client sans validation.</small>
         </div>}
 
-        {history.map(a=><div key={a.id} className={ids.includes(String(a.id))?s.fresh:undefined}>
+        {history.map(a=><div key={a.id} data-land={ids.includes(String(a.id))?a.agent:undefined} className={ids.includes(String(a.id))?s.fresh:undefined}>
           {ids.includes(String(a.id))&&<span className={s.badge}>✦ Nouveau</span>}
           <Decision a={a}/>
         </div>)}
