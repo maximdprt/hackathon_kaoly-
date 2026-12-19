@@ -105,3 +105,38 @@
 /* Téléphone en portrait : le deck reste en 16:9, on invite à tourner l’écran */
 .rotate{display:none}
 @media(orientation:portrait) and (max-width:700px){.rotate{display:flex;position:fixed;top:16px;left:16px;right:16px;z-index:101;align-items:center;gap:10px;font-size:14px;color:var(--ink-3);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.rotate svg{width:18px;height:18px;flex:none;color:var(--slate);transform:rotate(90deg)}}
+
+/* ── Deck v2 : très peu de texte, 2-3 chiffres clés par slide ── */
+.mark{display:inline-flex;align-items:center;gap:1.1cqw;color:var(--ink)}
+.markWord{display:grid;line-height:1}
+.markWord b{font:700 2.1cqw/1 var(--font-display);letter-spacing:.08em}
+.markWord small{justify-self:end;font:600 1.05cqw/1.2 var(--font-display);color:var(--ai-ink);margin-top:.35cqw}
+.markBig{gap:2.4cqw}
+.markBig .markWord b{font-size:8cqw;letter-spacing:.07em}
+.markBig .markWord small{font-size:2.6cqw;margin-top:.8cqw}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:3cqw}
+.keys{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3.4cqw;margin-top:auto;margin-bottom:auto}
+.key{display:flex;flex-direction:column;gap:1cqw;border-top:.3cqw solid var(--ink);padding-top:1.6cqw}
+.key strong{font:650 6.4cqw/1 var(--font-display);letter-spacing:-.04em}
+.key span{font-size:1.9cqw;font-weight:500;color:var(--ink-3)}
+.key small{font-size:1.25cqw;color:var(--muted)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+.tierBox{border:1px solid var(--line);border-radius:.8cqw;padding:1.6cqw 1.8cqw;display:flex;flex-direction:column;gap:.5cqw}
+.tierBox.on{border:.22cqw solid var(--ink)}
+.tierBox span{font-size:1.4cqw;font-weight:600;color:var(--muted)}
+.tierBox strong{font:650 3.2cqw/1.05 var(--font-display);letter-spacing:-.03em}
+.tierBox small{font-size:1.2cqw;color:var(--muted)}
+.costs{width:100%;border-collapse:collapse;font-size:1.55cqw}
+.costs td{padding:.75cqw 0;border-bottom:1px solid var(--line-soft)}
+.costs td:last-child{text-align:right;font-weight:600}
+.costs td small{color:var(--muted);font-size:1.15cqw;margin-left:.8cqw}
+.costs tr.sum td{border-top:.22cqw solid var(--ink);border-bottom:0;font-size:2.2cqw;font-weight:700;padding-top:1.1cqw}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:5cqw;align-items:center;flex:1;min-height:0}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;position:relative}
+.road::before{content:'';position:absolute;left:0;right:0;top:.9cqw;height:.2cqw;background:var(--line)}
+.step{position:relative;display:flex;flex-direction:column;gap:.5cqw;padding-top:2.6cqw}
+.step::before{content:'';position:absolute;top:0;left:0;width:2cqw;height:2cqw;border-radius:50%;background:var(--surface);border:.3cqw solid var(--ink)}
+.step b{font-size:1.4cqw;color:var(--muted);font-weight:600}
+.step strong{font:650 2.6cqw/1.05 var(--font-display);letter-spacing:-.03em}
+.step span{font-size:1.3cqw;color:var(--ink-3)}
+.center{flex:1;display:grid;place-items:center}

@@ -1,124 +1,108 @@
-import {Mic,Sparkles,UserCheck,Handshake,TrendingUp,Rocket} from 'lucide-react'
 import Deck,{type Slide} from '@/components/pitch/Deck'
 import PitchVideo from '@/components/pitch/PitchVideo'
+import Mark from '@/components/pitch/Mark'
 import s from '@/components/pitch/pitch.module.css'
-import {n} from '@/lib/format'
 import {pitchData} from '@/lib/queries/pitch'
 import P from '@/lib/config/pitch-numbers.json'
 
 export const dynamic='force-dynamic'
 export const metadata={title:'Pitch · Brévane Sentinel'}
 
-// Pitch de la finale (3 min, en anglais, à deux voix) : déroulé et texte dans PITCH.md.
-// Chiffres Brévane : calculés en direct sur la base. Business plan, coûts, prix et levée :
-// lib/config/pitch-numbers.json, copie de docs/pitch-numbers.json que régénère docs/business-plan.py.
+// Pitch de la finale (3 min, en anglais, à deux voix). Règle : 2-3 chiffres clés par slide, presque aucun texte ;
+// tout le reste se dit à l'oral (notes du présentateur : touche N). Comment défendre chaque chiffre : PITCH.md.
+// Chiffres Brévane : calculés en direct sur la base. Business plan, prix et levée : lib/config/pitch-numbers.json,
+// copie de docs/pitch-numbers.json (docs/business-plan.py).
 const v=(k:keyof typeof P)=>P[k].value
 const en=(x:number,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d})
-const eur=(x:unknown)=>{const a=Number(x),sign=a<0?'−':'';const b=Math.abs(a);return sign+'€'+(b>=1e9?en(b/1e9,2)+'B':b>=1e6?en(b/1e6,b>=1e7?0:2)+'M':b>=1e4?en(b/1e3)+'k':en(b))}
+const eur=(x:unknown)=>{const a=Number(x),sign=a<0?'−':'';const b=Math.abs(a);return sign+'€'+(b>=1e9?en(b/1e9,2)+'B':b>=1e6?en(b/1e6,b>=1e7?1:2)+'M':b>=1e4?en(b/1e3)+'k':en(b))}
 const pct=(x:number)=>en(x*100)+'%'
+
+// Coût de production du palier Pilotage pour Brévane (62 techniciens), € par an : docs/business-plan.md § 8.3,
+// prix publics vérifiés le 19/12/2026 (Vercel, Supabase, Sentry, Claude, Resend, Twilio) et support à 48,87 €/h.
+const COSTS:[string,string,number][]=[
+  ['Hosting + database + monitoring','Vercel, Supabase, Sentry',1032],
+  ['AI job reports','26,292 reports × €0.03',794],
+  ['Voice transcription','2 min per report',158],
+  ['AI quotes, reminders, warranties','Claude API',243],
+  ['Customer SMS + e-mails','Twilio, Resend',2437],
+  ['Safety margin','+20% on usage',933],
+  ['Support & maintenance','8 h / month',4692],
+]
 
 export default async function Pitch(){
   const d=await pitchData(),g=d.groupe
-  const warrantyBase=Number(g.eligible)-Number(g.still_open),claimedPct=warrantyBase?100-Number(g.missed)/warrantyBase*100:0
-  const firms=Math.round(v('sam_arr')/v('arr_per_client'))
-  const tiers=[
-    {name:'Terrain',what:'The technician app: voice job report, invoice the same day',k:'terrain'},
-    {name:'Pilotage',what:'+ the agents: cash, quotes, warranties, renewals',k:'pilotage',star:true},
-    {name:'Croissance',what:'+ 10% of new money only (F-gas checks, contracts)',k:'croissance'},
-  ] as {name:string,what:string,k:string,star?:boolean}[]
-  const t=(k:string,f:string)=>v((k+'_'+f) as keyof typeof P)
-  const plan=[2027,2028,2029].map(y=>({y,clients:v(`plan_${y}_clients` as keyof typeof P),arr:v(`plan_${y}_arr` as keyof typeof P),ebitda:v(`plan_${y}_ebitda` as keyof typeof P)}))
+  const costYear=COSTS.reduce((t,c)=>t+c[2],0)
+  const roadmap=[
+    {when:'6 months',what:'Brévane live',figure:`${en(d.volumes.team)} technicians`,sub:'Lyon, then Paris'},
+    {when:'1 year',what:`${v('plan_2027_clients')} clients`,figure:eur(v('plan_2027_arr'))+' ARR',sub:'refrigeration, France'},
+    {when:'2 years',what:`${v('plan_2028_clients')} clients`,figure:eur(v('plan_2028_arr'))+' ARR',sub:`break-even 2029 · ${v('plan_2029_clients')} clients`},
+  ]
 
   const slides:Slide[]=[
     {title:'Opening film',seconds:60,
-      say:`MAXIM: "This is Brévane. 150 people, two sites, under court protection. They need one million euros a year. They can't hire. They can't fire." CORENTIN: "So we opened their data. ${en(Number(g.unbilled_count))} jobs done, and never invoiced. ${en(Number(g.missed))} warranty claims missed. Quotes sent within 2 days: ${pct(v('quotes_fast_accept'))} signed. Later: ${pct(v('quotes_slow_accept'))}." MAXIM: "Meet Sentinel. The technician has no PC, just his phone. He talks for thirty seconds. Sentinel writes the report, finds the warranty, prices the invoice, prepares the quote. The office validates in one click. Nobody replaced." CORENTIN: "Every intervention, billed."`,
+      say:`Film, 60 s. Let it play. It ends on the question: "Great. But what does it really change for Brévane?" → next slide.`,
       body:<PitchVideo src="/video/sentinel-pitch.mp4" poster="/video/sentinel-pitch.jpg"/>},
 
     {title:'The problem',seconds:25,
-      say:`CORENTIN: "Brévane is not an exception. In France, ${en(v('market_firms'))} refrigeration companies work the same way. The technician writes on paper, the invoice lives in another tool, and nobody connects the two. The money leaks between the van and the invoice. We start with refrigeration; every field-service trade has the same leak."`,
+      say:`CORENTIN: "Brévane's money is leaking. Three numbers, all from their own database. One: ${en(Number(g.unbilled_count))} jobs were done and never invoiced. That's ${eur(g.unbilled_estimated_eur)} of work given away. Two: quotes. Sent within two days, ${pct(v('quotes_fast_accept'))} get signed. Sent later, ${pct(v('quotes_slow_accept'))}. And most of them are sent late. Three: ${en(Number(g.missed))} parts were under manufacturer warranty, and nobody claimed them, so Brévane paid for them. Nobody is lazy here: the information never gets from the van to the office."`,
       body:<>
-        <h1 className={s.title}>The money leaks between the van and the invoice.</h1>
-        <p className={s.lead}>Brévane’s own data, Paris + Lyon, as of 1 December 2026.</p>
-        <div className={`${s.proofs} ${s.push}`} style={{gridTemplateColumns:'repeat(4,minmax(0,1fr))'}}>
-          <div className={s.proof}><span className={`${s.figure} ${s.loss}`}>{en(Number(g.unbilled_count))}</span><span className={s.figureLabel}>jobs done, never invoiced</span><span className={s.small}>{eur(g.unbilled_estimated_eur)} excl. VAT</span></div>
-          <div className={s.proof}><span className={`${s.figure} ${s.loss}`}>{en(claimedPct)}%</span><span className={s.figureLabel}>of warranty claims filed</span><span className={s.small}>{en(Number(g.missed))} parts never claimed</span></div>
-          <div className={s.proof}><span className={`${s.figure} ${s.loss}`}>{eur(g.overdue_ttc)}</span><span className={s.figureLabel}>overdue, never chased</span><span className={s.small}>{en(Number(g.overdue_count))} invoices incl. VAT</span></div>
-          <div className={s.proof}><span className={s.figure}>{eur(v('fgas_overdue_revenue'))}</span><span className={s.figureLabel}>F-gas checks never offered</span><span className={s.small}>per year</span></div>
-        </div>
-        <div className={s.band}><TrendingUp aria-hidden/>{en(v('market_firms'))} refrigeration companies in France, {eur(v('market_revenue'))} of revenue. Same leak in every field-service trade.</div>
-      </>},
-
-    {title:'Business plan',seconds:30,
-      say:`MAXIM: "For Brévane, year one: ${eur(v('value_prudent'))} if it goes badly, ${eur(v('value_central'))} in our central case, ${eur(v('value_high'))} if it goes well. That's a third of their target, without a single hire. For us: ${plan[0].clients} clients in 2027, ${plan[2].clients} in 2029, about ${eur(plan[2].arr)} of recurring revenue, profitable in 2029. Every number on our screens opens to the query behind it."`,
-      body:<>
-        <h1 className={s.title}>A third of Brévane’s target, in year one. Without a single hire.</h1>
-        <div className={`${s.model} ${s.push}`}>
-          <div className={s.col}><h3>Value for Brévane, year 1</h3>
-            <div className={s.line}>Prudent<b>{eur(v('value_prudent'))}</b></div>
-            <div className={`${s.line} ${s.total}`}>Central<b>{eur(v('value_central'))}</b></div>
-            <div className={s.line}>High<b>{eur(v('value_high'))}</b></div>
-            <span className={`${s.ratio} ${s.gain}`}>{pct(v('target_share_central'))}</span>
-            <p className={s.small}>of the €1M/year safeguard target · extra operating profit</p>
-          </div>
-          <div className={s.col}><h3>Our plan</h3>
-            {plan.map(p=><div key={p.y} className={`${s.line} ${p.y===2029?s.total:''}`}><span>{p.y} · {p.clients} clients</span><b>{eur(p.arr)} ARR</b></div>)}
-            {plan.map(p=><div key={'e'+p.y} className={s.line}><span>Operating result {p.y}</span><b className={p.ebitda<0?s.loss:s.gain}>{eur(p.ebitda)}</b></div>)}
-          </div>
-          <div className={s.col}><h3>Market</h3>
-            <div className={s.line}>Refrigeration firms, France<b>{en(v('market_firms'))}</b></div>
-            <div className={s.line}>With 20+ employees<b>{en(firms)}</b></div>
-            <div className={`${s.line} ${s.total}`}>Addressable ARR<b>{eur(v('sam_arr'))}</b></div>
-            <p className={s.small}>Next: every field-service trade.</p>
-          </div>
+        <div className={s.head}><h1 className={s.title}>Brévane’s money is leaking.</h1><Mark/></div>
+        <div className={s.keys}>
+          <div className={s.key}><strong className={s.loss}>{eur(g.unbilled_estimated_eur)}</strong><span>Never invoiced</span><small>{en(Number(g.unbilled_count))} jobs done</small></div>
+          <div className={s.key}><strong className={s.loss}>−{en((v('quotes_fast_accept')-v('quotes_slow_accept'))*100)} pts</strong><span>Quotes sent late</span><small>signed: {pct(v('quotes_fast_accept'))} within 2 days, {pct(v('quotes_slow_accept'))} later</small></div>
+          <div className={s.key}><strong className={s.loss}>{en(Number(g.missed))}</strong><span>Warranties missed</span><small>{eur(g.missed_eur)} paid by Brévane</small></div>
         </div>
       </>},
 
-    {title:'Costs and pricing',seconds:30,
-      say:`CORENTIN: "Running Sentinel for Brévane costs us about ${eur(t('pilotage','cost_month'))} a month: hosting, AI, SMS, and mostly human support. AI is the cheap part: ${en(v('ai_cost_per_report')*100)} cents per job report. We sell three tiers: Terrain, ${eur(t('terrain','price_month'))} a month. Pilotage, ${eur(t('pilotage','price_month'))}. Croissance, ${eur(t('croissance','price_month'))} plus 10% of new money only. Set-up stays under the court's €10k cap. On Pilotage, Brévane gets back ${en(t('pilotage','roi_central'),1)} times what it pays in year one."`,
+    {title:'Business model',seconds:30,
+      say:`MAXIM: "Our model is a monthly subscription, per company, three tiers. Terrain, ${eur(v('terrain_price_month'))}: the technician app. Pilotage, ${eur(v('pilotage_price_month'))}: plus the agents. That's the one we recommend to Brévane. Croissance: plus ten percent of new money only. One forecast for Brévane, our central case: ${eur(v('value_central'))} of extra profit in year one. That's a third of the one million they need. And zero hires, zero job cuts: Sentinel supports the technicians and the office, it replaces nobody."`,
       body:<>
-        <h1 className={s.title}>AI costs {en(v('ai_cost_per_report')*100)} cents per job report. Brévane gets back {en(t('pilotage','roi_central'),1)}× what it pays.</h1>
-        <div className={`${s.model} ${s.push}`}>
-          {tiers.map(x=><div key={x.k} className={s.col} style={x.star?{outline:'2px solid var(--ink)',outlineOffset:'1cqw',borderRadius:'.4cqw'}:undefined}>
-            <h3>{x.name}{x.star?' · recommended':''}</h3>
-            <p className={s.small}>{x.what}</p>
-            <div className={`${s.line} ${s.total}`}>Price / month<b>{eur(t(x.k,'price_month'))}</b></div>
-            <div className={s.line}>One-time set-up<b>{eur(t(x.k,'setup'))}</b></div>
-            <div className={s.line}>Our full cost / month<b>{eur(t(x.k,'cost_month'))}</b></div>
-            <div className={s.line}>Gross margin<b>{pct(t(x.k,'gross_margin'))}</b></div>
-            <span className={`${s.ratio} ${s.gain}`}>{en(t(x.k,'roi_central'),1)}×</span>
-            <p className={s.small}>value for Brévane ÷ year-1 fee</p>
-          </div>)}
+        <div className={s.head}><h1 className={s.title}>Subscription. Zero hires, zero job cuts.</h1><Mark/></div>
+        <div className={s.tiers}>
+          <div className={s.tierBox}><span>Terrain</span><strong>{eur(v('terrain_price_month'))}<small> /month</small></strong><small>technician app</small></div>
+          <div className={`${s.tierBox} ${s.on}`}><span>Pilotage · for Brévane</span><strong>{eur(v('pilotage_price_month'))}<small> /month</small></strong><small>+ AI agents</small></div>
+          <div className={s.tierBox}><span>Croissance</span><strong>{eur(v('croissance_price_month'))}<small> /month</small></strong><small>+ 10% of new money</small></div>
         </div>
-        <p className={s.small}>Costs from public prices (Vercel, Supabase, Claude, Twilio, Resend) + support at a loaded engineer day of {eur(v('engineer_day_cost'))}. Set-up always under the €10k court cap.</p>
+        <div className={s.keys}>
+          <div className={s.key}><strong className={s.gain}>+{eur(v('value_central'))}</strong><span>Profit for Brévane, year 1</span><small>central case</small></div>
+          <div className={s.key}><strong>{pct(v('target_share_central'))}</strong><span>of the €1M target</span><small>safeguard plan</small></div>
+          <div className={s.key}><strong>0</strong><span>Hires · job cuts</span><small>{en(d.volumes.team)} technicians supported</small></div>
+        </div>
       </>},
 
-    {title:'The ask',seconds:25,
-      say:`MAXIM: "We're raising ${eur(v('raise_amount'))} at ${eur(v('pre_money'))} pre-money. That buys 18 months of runway. Our target is ${plan[2].clients} clients and about ${eur(plan[2].arr)} of recurring revenue in 2029, the year we turn profitable. From Kaoly we're asking for more than money: introductions to the companies in your portfolio that send technicians into the field."`,
+    {title:'What it costs to run',seconds:25,
+      say:`CORENTIN: "What does Sentinel cost to run for Brévane? About ${eur(costYear)} a year, so ${eur(costYear/12)} a month. Hosting and the database: ${eur(COSTS[0][2])} a year. The AI is the cheap part: three cents per job report. The biggest line is people: eight hours of support a month. Brévane pays ${eur(v('pilotage_price_month'))} a month, so our gross margin is about ${pct(v('pilotage_gross_margin'))}. And the set-up, ${eur(v('pilotage_setup'))}, stays under the ten-thousand-euro limit of the court administrator."`,
       body:<>
-        <h1 className={s.title}>We’re raising {eur(v('raise_amount'))}.</h1>
-        <div className={`${s.offer} ${s.push}`}>
-          <ol>
-            <li><span><Rocket aria-hidden/></span><div><b>{eur(v('raise_amount'))} at {eur(v('pre_money'))} pre-money.</b> 18 months of runway.</div></li>
-            <li><span><TrendingUp aria-hidden/></span><div><b>{plan[2].clients} clients, {eur(plan[2].arr)} ARR in 2029</b>, the year we turn profitable.</div></li>
-            <li><span><Handshake aria-hidden/></span><div><b>Kaoly as a distribution partner:</b> {pct(v('kaoly_share'))} of first-year recurring revenue for each client you bring.</div></li>
-          </ol>
-          <div className={s.ask}>
-            <h3>The ask</h3>
-            <span className={s.askFigure}>{eur(v('raise_amount'))}</span>
-            <p>and introductions to the field-service companies in your portfolio.</p>
+        <div className={s.head}><h1 className={s.title}>Running cost for Brévane</h1><Mark/></div>
+        <div className={s.split}>
+          <table className={s.costs}><tbody>
+            {COSTS.map(([l,sub,x])=><tr key={l}><td>{l}<small>{sub}</small></td><td>€{en(x)}/yr</td></tr>)}
+            <tr className={s.sum}><td>Total</td><td>€{en(costYear)}/yr</td></tr>
+          </tbody></table>
+          <div className={s.keys} style={{gridAutoFlow:'row'}}>
+            <div className={s.key}><strong>{eur(costYear/12)}</strong><span>per month</span></div>
+            <div className={s.key}><strong>€0.03</strong><span>AI per job report</span></div>
           </div>
+        </div>
+      </>},
+
+    {title:'The ask',seconds:30,
+      say:`MAXIM: "Brévane today: ${eur(d.revenue12.ht)} of revenue invoiced in twelve months, and a plan that needs one million euros more a year. With Sentinel: ${eur(v('value_central'))} of extra profit in year one. We're raising ${eur(v('raise_amount'))}, at ${eur(v('pre_money'))} pre-money: that's 18 months of runway. The roadmap: in six months, Brévane live with its ${en(d.volumes.team)} technicians. In one year, ${v('plan_2027_clients')} clients. In two years, ${v('plan_2028_clients')} clients and ${eur(v('plan_2028_arr'))} of recurring revenue; we break even in 2029. And from Kaoly: introductions to the field-service companies in your portfolio."`,
+      body:<>
+        <div className={s.head}><h1 className={s.title}>We’re raising <span className={s.accent}>{eur(v('raise_amount'))}</span></h1><Mark/></div>
+        <div className={s.keys} style={{marginTop:0,marginBottom:0}}>
+          <div className={s.key}><strong>{eur(d.revenue12.ht)}</strong><span>Brévane revenue today</span><small>12 months, invoiced</small></div>
+          <div className={s.key}><strong className={s.gain}>+{eur(v('value_central'))}</strong><span>with Sentinel, year 1</span><small>extra profit</small></div>
+          <div className={s.key}><strong>{eur(v('pre_money'))}</strong><span>pre-money</span><small>18 months of runway</small></div>
+        </div>
+        <div className={`${s.road} ${s.push}`}>
+          {roadmap.map(r=><div key={r.when} className={s.step}><b>{r.when}</b><strong>{r.figure}</strong><span>{r.what} · {r.sub}</span></div>)}
         </div>
       </>},
 
     {title:'Close',seconds:10,
-      say:`CORENTIN: "Marion, let's start Monday, in Lyon." MAXIM: "${en(d.volumes.team)} technicians. One phone each. Every intervention, billed."`,
-      body:<div className={s.hook} style={{alignItems:'center'}}>
-        <div className={s.hookText}>
-          <h1 className={s.huge}><span>Marion, let’s start Monday, in Lyon.</span><span className={s.accent}>Every intervention, billed.</span></h1>
-          <div className={s.band}><Mic aria-hidden/>{en(d.volumes.team)} technicians · one phone each <Sparkles aria-hidden/>agents prepare <UserCheck aria-hidden/>the office validates</div>
-          <p className={s.small}>brevane-os.vercel.app</p>
-        </div>
-      </div>},
+      say:`CORENTIN: "Marion, let's start Monday, in Lyon." MAXIM: "Brévane Sentinel. Every intervention, billed."`,
+      body:<div className={s.center}><Mark big/></div>},
   ]
   return <Deck slides={slides}/>
 }

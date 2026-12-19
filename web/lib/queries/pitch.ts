@@ -27,8 +27,12 @@ const lyonGaps=()=>sql`select count(*)::int as visits,
   round(100.0 * count(*) filter (where equipment_id is null) / nullif(count(*), 0), 0) as no_machine_pct
 from brevane.interventions where site = 'lyon' and visit_date <= date '2026-12-01'`
 
+// Chiffre d'affaires facturé par Brévane sur les 12 derniers mois (HT), Paris + Lyon.
+const revenue12=()=>sql`select coalesce(sum(amount_ht),0)::float8 as ht, count(*)::int as n from brevane.invoices
+where invoice_date > date '2025-12-01' and invoice_date <= date '2026-12-01'`
+
 export async function pitchData(){
-  const [all,[group],[lyon],[ex],[gaps]]=await Promise.all([indicators(),volumes(null),volumes('lyon'),demo(),lyonGaps()])
+  const [all,[group],[lyon],[ex],[gaps],[rev]]=await Promise.all([indicators(),volumes(null),volumes('lyon'),demo(),lyonGaps(),revenue12()])
   const g=all.groupe as Record<string,string>, l=all.lyon as Record<string,string>
   return {
     groupe:g, lyon:l,
@@ -36,6 +40,7 @@ export async function pitchData(){
     parts:{gas:Number(g.annual_eur), contracts:Number(g.expired_12m_eur), unbilled:Number(g.annual_unbilled)},
     volumes:{team:Number(group.team), visits:Number(group.visits), reminders:Number(group.reminders), lyonTeam:Number(lyon.team)},
     demo:ex?{...ex}:null,
+    revenue12:{ht:Number(rev?.ht),invoices:Number(rev?.n)},
     lyonGaps:{visits:Number(gaps?.visits), noMachinePct:Number(gaps?.no_machine_pct)},
   }
 }

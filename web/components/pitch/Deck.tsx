@@ -41,7 +41,7 @@ export default function Deck({slides}:{slides:Slide[]}){
     <section className={s.stage} onClick={click} aria-roledescription="présentation" aria-label={`Slide ${i+1} sur ${slides.length} : ${slide.title}`}>
       <div key={i} className={s.slide}>{slide.body}</div>
       <footer className={s.footer} onClick={e=>e.stopPropagation()}>
-        <span className={s.brand}><Logo size={18}/>Sentinel</span>
+        <span className={s.brand}><Logo size={18}/>Brévane Sentinel</span>
         <span>Brévane figures computed live on its database · data as of 1 Dec 2026</span>
         <nav className={s.dots} aria-label="Slides">{slides.map((x,k)=><button key={k} aria-label={`Aller à la slide ${k+1} : ${x.title}`} aria-current={k===i} onClick={()=>go(k)}/>)}</nav>
         <button className={s.nav} onClick={()=>go(i-1)} disabled={i===0} aria-label="Slide précédente"><ChevronLeft/></button>
