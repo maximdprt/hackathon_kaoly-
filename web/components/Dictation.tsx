@@ -1,5 +1,5 @@
 'use client'
-import {Mic,Square,FileText,ShieldCheck,FileOutput,Check,CheckCheck,Pencil,Link2,LoaderCircle,CircleCheck,ClipboardList,Snowflake,Camera,X,Copy,ScanLine,TriangleAlert,Gauge,Mail} from 'lucide-react'
+import {Mic,Square,FileText,ShieldCheck,FileOutput,Check,CheckCheck,Pencil,Link2,LoaderCircle,CircleCheck,ClipboardList,Snowflake,Camera,X,Copy,ScanLine,TriangleAlert,Gauge,Mail,BellRing,Calculator} from 'lucide-react'
 import {useRef,useState,useEffect} from 'react'
 import {post,useAgent} from '../lib/service'
 import {euro,n,siteName} from '../lib/format'
@@ -87,7 +87,7 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
     finally{wait(false)}
   }
 
-  const b=preview?.bon,g=preview?.garantie,f=preview?.facture,ph=preview?.photo,sc=preview?.score,cr:string|undefined=preview?.compte_rendu_client
+  const dv=preview?.devis,est=dv?.estimation,b=preview?.bon,g=preview?.garantie,f=preview?.facture,ph=preview?.photo,sc=preview?.score,cr:string|undefined=preview?.compte_rendu_client
   const context=<div className={s.context}><span className={s.tile}><Snowflake/></span><span><b>{job.client_name}</b><span className={s.muted}>{[job.equipment_type,job.brand,job.model].filter(Boolean).join(' ')}</span></span></div>
   const mine=asked&&<div className={s.bubbleOut}>
     {spoken>0&&<div className={s.wave} aria-hidden="true">{BARS.map((h,i)=><i key={i} style={{transform:`scaleY(${h})`,background:'white'}}/>)}</div>}
@@ -103,6 +103,9 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
     <div className={s.sentList}>
       {f?.a_facturer&&<div><Check/><span><b>Facture prête, envoyée au bureau pour validation</b><br/>{euro(f.montant_ht)} HT</span></div>}
       {g?.eligible&&<div><Check/><span><b>Réclamation de garantie {g.fabricant} préparée</b><br/>{euro(g.montant_eur)} HT à récupérer auprès du fabricant</span></div>}
+      {dv?.necessaire&&<div><Calculator/><span><b>{est?'Devis préparé : '+euro(est.montant_ht)+' HT, envoyé au bureau':'Devis à chiffrer, envoyé au bureau'}</b><br/>{est?'Médiane de '+n(est.comparables)+' devis « '+est.work_type+' »':'Aucun devis comparable en base'}</span></div>}
+      <div><Mail/><span><b>Compte rendu client prêt</b><br/>{preview?.contact?.email?'Par e-mail à '+preview.contact.email:'Adresse à compléter par le bureau'} · part après validation</span></div>
+      {dv?.necessaire&&<div><BellRing/><span><b>Relance du devis prévue à J+2</b><br/>Préparée, envoyée seulement si le bureau valide</span></div>}
       <div><Check/><span><b>Bon d’intervention enregistré</b><br/>{label(OUTCOME,b?.resultat)} · {duration(b?.temps_min||0)}</span></div>
     </div>
     <button className={s.primary+' w-full mt-2'} onClick={done}><ClipboardList size={20}/>Mes interventions</button>
@@ -143,7 +146,10 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
         <small>{f?.a_facturer?'Part au bureau pour validation dès que tu valides le bon.':f?.motif}</small>
         {f?.a_facturer&&f.lignes?.length>0&&<span className={s.lines}>{f.lignes.map((l:Row,i:number)=><span key={i} className={s.line}><span>{l.label}</span><b>{euro(l.montant)}</b></span>)}</span>}
       </span></div>
-      {preview?.devis?.necessaire&&<div className={s.flag}><ClipboardList/><span><b>Devis à faire</b><small>{preview.devis.motif}</small></span></div>}
+      {dv?.necessaire&&<div className={s.flag}><Calculator/><span>
+        <b>{est?'Devis préparé · '+euro(est.montant_ht)+' HT':'Devis à faire'}</b>
+        <small>{est?'Médiane de '+n(est.comparables)+' devis « '+est.work_type+' » '+(est.perimetre==='site'?'de ton agence':'du groupe')+' (la moitié entre '+euro(est.bas_ht)+' et '+euro(est.haut_ht)+'). Part au bureau quand tu valides.':dv.motif+' · aucun devis comparable : le bureau le chiffre.'}</small>
+      </span></div>}
       {ph?.jointe&&<div className={s.flag}>{ph.correspond===false?<TriangleAlert style={{color:'var(--loss)'}}/>:<ScanLine/>}<span>
         <b>{ph.lue?(ph.correspond===false?'Plaque différente de la machine prévue':'Lu sur ta photo'):'Photo jointe'}</b>
         {ph.lue&&<span className={s.lines}>

@@ -40,12 +40,7 @@ begin
   end if;
 end $$;
 
--- Agent « service client » : SMS d'heure d'arrivée (ajouté le 19/12).
-alter table brevane.agent_actions drop constraint if exists agent_actions_agent_check;
-alter table brevane.agent_actions add constraint agent_actions_agent_check
-  check (agent in ('facturation','garanties','relances','renouvellements','radar','fgas','bon_vocal','service_client'));
-
--- Agents avoirs, pièces, devis, kit camion, pannes répétées (ajoutés le 19/12).
+-- Agents ajoutés le 19/12 : service client (SMS d'heure d'arrivée), avoirs, pièces, devis, kit camion, pannes répétées (ajoutés le 19/12).
 alter table brevane.agent_actions drop constraint if exists agent_actions_agent_check;
 alter table brevane.agent_actions add constraint agent_actions_agent_check
   check (agent in ('facturation','garanties','relances','renouvellements','radar','fgas','bon_vocal','service_client',

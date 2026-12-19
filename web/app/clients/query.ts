@@ -62,3 +62,37 @@ export async function clientKpis(site:string|null){const [r]=await sql.unsafe(KP
 
 export const SEGMENTS_SQL=`select segment,count(*)::int n from brevane.clients where segment is not null and ($1::text is null or site=$1) group by 1 order by n desc`
 export const clientSegments=(site:string|null)=>sql.unsafe(SEGMENTS_SQL,[site])
+
+// Carte (?vue=carte) : mêmes filtres que la liste (étiquette, recherche, secteur, contrat, score, site), sans tri ni pagination.
+// Position = centre de la commune du code postal (brevane.postal_geo, géocodé via geo.api.gouv.fr), puis un léger
+// décalage déterministe en tournesol (rang du client dans son code postal, par identifiant) pour que les points
+// d'une même commune ne se superposent pas. Le rang est calculé sur tous les clients : un point ne bouge pas quand on filtre.
+export const POINTS_SQL=(tag:string)=>{
+const filter=tag==='gaz'?queries.checks:tag==='convertir'?queries.conversion:tag==='renouveler'?queries.renewals:null
+const extra=filter?'and c.client_id in (select client_id from ('+filter+') as targets)':tag==='relancer'?'and f.late>0':''
+return `with ${SCORE_CTE}, pos as (
+select cc.client_id, g.commune, g.lat, g.lon,
+  row_number() over (partition by g.postal_code order by cc.client_id) - 1 as rk
+from brevane.clients cc join brevane.postal_geo g on g.postal_code = trim(cc.postal_code)),
+l as (
+select c.client_id,c.name,c.site,c.city,k.tier,coalesce(f.late,0) late,coalesce(c5.s,0) ca12,
+coalesce(c1.n,0)::int breakdowns,coalesce(c2.n,0)::int fgas_due,coalesce(c3.r,false) contract_at_risk,
+(${SCORE_EXPR})::int score,
+case when pos.lat is null then null else pos.lat + 0.0011*sqrt(pos.rk)*cos(pos.rk*2.39996) end lat,
+case when pos.lon is null then null else pos.lon + 0.0016*sqrt(pos.rk)*sin(pos.rk*2.39996) end lon
+${BASE}
+left join pos on pos.client_id = c.client_id
+where ($1::text is null or c.site=$1) and c.name_key ilike '%'||$2::text||'%' ${extra}
+  and ($3::text is null or c.segment=$3::text)
+  and ($4::text is null or ($4='sous')=(k.tier is not null)))
+select * from l where ($5::int is null or score between $5::int and $6::int)`}
+
+export type MapPoint={id:string,name:string,city:string,site:string,tier:string|null,late:number,ca12:number,fgas:number,tags:string[],lat:number,lon:number}
+export async function clientPoints(f:Omit<Filters,'tri'|'limit'|'offset'>){
+const [lo,hi]=f.score?SCORES[f.score]:[null,null]
+const rows=await sql.unsafe(POINTS_SQL(f.tag),[f.site,toNameKey(f.q),f.segment,f.contrat,lo,hi])
+const points:MapPoint[]=[];let unplaced=0
+for(const r of rows){if(r.lat==null){unplaced++;continue}
+const tags=[Number(r.late)>0&&'relancer',r.fgas_due>0&&'gaz',r.breakdowns>=3&&!r.tier&&'convertir',r.contract_at_risk&&'renouveler'].filter(Boolean) as string[]
+points.push({id:r.client_id,name:r.name,city:r.city,site:r.site,tier:r.tier,late:Number(r.late),ca12:Number(r.ca12),fgas:r.fgas_due,tags,lat:Number(r.lat),lon:Number(r.lon)})}
+return {points,unplaced,total:rows.length}}
