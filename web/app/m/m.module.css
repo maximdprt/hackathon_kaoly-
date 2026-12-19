@@ -471,3 +471,27 @@ a.row:active { background: var(--sunken); }
 .msgTag { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--ai-ink); background: var(--ai-tint); border-radius: 999px; padding: 3px 10px; }
 .msgState { font-size: 14px; font-weight: 600; color: var(--pending); }
 .msgState[data-done="true"] { color: var(--gain); }
+
+/* ── Refonte « Chaîne du froid » : terrain, une main, plein soleil ───────── */
+.headRow h1, .heroTime, .heroClient, .welcome h2, .big { font-family: var(--font-display); letter-spacing: -.02em; }
+.headRow h1 { font-size: 19px; font-weight: 650; }
+.head { background: rgb(255 255 255 / .94); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); }
+.heroTime { font-size: 34px; font-weight: 700; letter-spacing: -.035em; }
+.heroClient { font-size: 27px; font-weight: 680; letter-spacing: -.025em; line-height: 1.08; }
+.hero { border-radius: 20px; box-shadow: var(--inner), var(--shadow-card); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--action), var(--ai)); }
+.day { border-radius: 14px; }
+.day[aria-current="date"] { background: var(--action); border-color: var(--action); color: var(--on-action); box-shadow: 0 6px 14px -6px rgb(26 79 214 / .55); }
+.tabs { background: rgb(255 255 255 / .96); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); }
+.tab { position: relative; isolation: isolate; color: var(--muted); }
+.tab[aria-current="page"] { color: var(--action); }
+.tab[aria-current="page"] svg { color: var(--action); }
+.tab[aria-current="page"]:not(.tabCenter)::before { content: ""; position: absolute; top: 7px; left: 50%; width: 52px; height: 32px; margin-left: -26px; border-radius: 99px; background: var(--action-soft); z-index: -1; }
+.tabCenter[aria-current="page"] .tabFab { box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--ai); }
+.welcome h2 { font-size: 30px; font-weight: 680; }
+.role[aria-expanded] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.role[aria-expanded] small { color: rgb(255 255 255 / .72) !important; }
+.role[aria-expanded] .roleIcon { background: rgb(255 255 255 / .12); }
+.role[aria-expanded] .roleIcon svg, .role[aria-expanded] > svg { color: #fff !important; }
+.role[aria-expanded]:hover { background: var(--brand-2); border-color: var(--brand-2); }
+.role[aria-expanded="true"] { border-color: var(--brand); }

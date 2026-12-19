@@ -7,6 +7,16 @@
 
 ---
 
+## Refonte « Chaîne du froid » (branche `claude/refonte-design`) — prime sur les sections suivantes
+
+- **Idée** : l'écran d'accueil raconte le problème avant de montrer l'outil. « Le travail est fait. L'argent ne rentre pas. » Puis la chaîne de l'argent (bon → facture → garantie → paiement → contrat) avec la fuite chiffrée à chaque étape, puis comment Sentinel la referme (le technicien parle, les agents préparent, vous validez), puis les décisions à valider.
+- **Couleurs** (jetons dans `web/app/globals.css`) : fond clair `--bg #F2F5F8` avec un léger halo bleu/cyan, cartes **blanches** `--surface #FFF`. Bleu nuit `--brand` = marque ; bleu glace `--action` = l'action à faire ; cyan `--ai` = l'IA uniquement ; **orange chaleur `--loss #C2410C` = l'argent qui fuit** (dans le froid, ce qui chauffe est perdu) ; vert `--gain` = sécurisé ; ambre `--pending` = en attente.
+- **Typographie** : titres et grands chiffres en **Bricolage Grotesque** (`--font-display`), texte en **Instrument Sans** (`--font-body`), chiffres tabulaires.
+- **Navigation web** : barre du haut à **4 entrées** (Accueil, À valider avec pastille du nombre en attente, Argent, Clients) + filtre Paris/Lyon/Groupe + bouton « App technicien » (`/app` sur PC, `/m` sur téléphone). Tout le reste (analyse détaillée, impact, parc, atelier, démo, offre, contrat, pitch, récit) est rangé dans le menu **Plus**. Sur téléphone : onglets en bas (les 4 entrées + Plus en feuille).
+- **App technicien** (`/m`) : mêmes jetons ; heure et client en police d'affichage, jour choisi en bleu, onglet actif en pastille, carte de l'intervention soulignée bleu → cyan.
+
+---
+
 ## 0. Prompt à donner à l'agent de code
 
 ```

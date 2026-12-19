@@ -44,9 +44,9 @@ const tiles:[string,string,string,string][]=[
 const groups:{day:string,items:typeof rows}[]=[]
 for(const a of rows){const d=sort==='date'?day(a.created_at):'',g=groups.at(-1);if(g&&g.day===d)g.items.push(a);else groups.push({day:d,items:[a]})}
 const agents=Object.keys(AGENT),H=(agents.length-1)*PITCH+ROW
-const field='h-10! min-h-0! py-0! text-sm'
+const field='h-10! min-h-0! py-0! text-sm max-sm:flex-1 max-sm:basis-[calc(50%-4px)]'
 return <>
-<PageHero art="agents" eyebrow="Agents IA" title="Journal des agents IA" sub={<>{s?siteName(s)+' · ':''}Rien ne part sans validation humaine.</>}><Run site={s} agent={agent||undefined}/></PageHero>
+<PageHero art="agents" eyebrow="À valider" title="Ce que les agents ont préparé" sub={<>{s?siteName(s)+' · ':''}Factures, garanties, relances, renouvellements : chaque action attend votre accord. Rien ne part sans validation humaine.</>}><Run site={s} agent={agent||undefined}/></PageHero>
 
 <section aria-label="Compteurs" className="grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-xs)] xl:grid-cols-4">
 {tiles.map(([l,v,sub,tone],i)=><div key={l} className={'border-line px-5 py-4 '+(i<2?'max-xl:border-b ':'')+(i%2===0?'border-r ':'xl:border-r ')+(i===3?'xl:border-r-0':'')}>

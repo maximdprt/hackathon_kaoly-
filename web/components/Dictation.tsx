@@ -11,7 +11,8 @@ type Row=Record<string,any>
 
 // Étapes purement visuelles, affichées pendant l'attente réelle de la réponse de l'agent.
 const STEPS=['Je retrouve la machine…','Je cherche les pièces…','Je vérifie la garantie…','Je prépare la facture…']
-const BARS=Array.from({length:23},(_,i)=>.35+.6*Math.abs(Math.sin(i*1.7)))
+// Arrondi : même valeur au rendu serveur et client (sinon écart d'hydratation)
+const BARS=Array.from({length:23},(_,i)=>Math.round((.35+.6*Math.abs(Math.sin(i*1.7)))*1000)/1000)
 const now=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
 const mmss=(t:number)=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
 const duration=(m:number)=>m<60?n(m)+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'')

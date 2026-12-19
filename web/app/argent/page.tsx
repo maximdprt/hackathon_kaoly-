@@ -14,7 +14,7 @@ const p=await searchParams,s=scope(p),tab:Tab=Object.hasOwn(TABS,p.tab??'')?p.ta
 const link=(path:string,extra:Record<string,string>={})=>{const u=new URLSearchParams(extra);if(s)u.set('site',s);const q=u.toString();return path+(q?'?'+q:'')}
 const items=await t.load(s)
 return <>
-<PageHero art="cash" eyebrow="Espace Admin" title="Argent" sub={<>Ce qui reste à facturer, à encaisser et à vendre · {siteName(s??'')} · au 1er décembre 2026</>}/>
+<PageHero art="cash" eyebrow="Argent à récupérer" title="Argent" sub={<>Ce qui reste à facturer, à encaisser et à vendre · {siteName(s??'')} · au 1er décembre 2026</>}/>
 <div className="flex flex-wrap items-center justify-between gap-3">
 <nav className="segments ml-0!" aria-label="Rubriques de l’argent">{(Object.keys(TABS) as Tab[]).map(k=>{const T=TABS[k];return <a key={k} href={link('/argent',{tab:k})} className={'flex items-center gap-2 '+(k===tab?'chosen':'')} aria-current={k===tab?'page':undefined}><T.Icon size={16} aria-hidden/>{T.label}</a>})}</nav>
 <a href={link('/')} className="flex items-center gap-1.5 text-sm font-medium"><Target size={16} aria-hidden/>Plan de sauvegarde et décisions du jour<ArrowUpRight size={15} aria-hidden/></a>
