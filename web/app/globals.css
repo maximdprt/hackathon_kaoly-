@@ -25,3 +25,13 @@ main{max-width:1280px;margin:auto;padding:32px;display:grid;gap:26px}.card{backg
 
 .split{display:grid;grid-template-columns:390px 1fr;gap:32px}.split .phone{height:min(844px,78dvh)}@media(max-width:930px){.split{grid-template-columns:1fr}.split .phone{height:auto;max-height:85dvh;margin:auto}}
 
+
+.lookup{display:flex;flex:1;max-width:380px}.lookup input{flex:1;border-radius:6px 0 0 6px;border-right:none}.lookup button{border-radius:0 6px 6px 0}.gridlist{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}.gridlist>a,.fields{display:grid;grid-template-columns:2fr .65fr 1.4fr .7fr .9fr 1fr;align-items:center;gap:12px;padding:12px 16px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--line);overflow-wrap:anywhere}.fields{background:var(--accent-soft)}.gridlist>a:hover{background:#fafbfc;text-decoration:none}.gridlist>a>b,.fields b:last-child{text-align:right}
+@media(max-width:1019px){.gridlist>a{grid-template-columns:1fr 1fr}.gridlist .fields{display:none}}
+@media(max-width:767px){.lookup{order:3;flex-basis:100%;max-width:none}header small{display:none}.lookup input,.lookup button{min-height:40px}}
+
+
+progress{appearance:none;display:block;margin:8px 0;height:9px;border-radius:20px;overflow:hidden;background:var(--line)}progress::-webkit-progress-bar{background:#e8edf2}progress::-webkit-progress-value{background:var(--accent);border-radius:20px}.compare{display:grid;grid-template-columns:1.55fr repeat(3,1fr);font-size:14px;align-items:center;border-top:1px solid var(--line)}.compare>div{padding:10px 12px}.compare>div:last-child{background:var(--accent-soft);font-weight:600}.compare p{white-space:nowrap}.compare:has(details[open])>div:first-child{grid-column:1/-1}.compare:has(details[open]){grid-template-columns:repeat(3,1fr)}.kpi{font-size:40px}.card{padding:20px}.decision:hover{border-color:#9bbbd6}a.item{color:var(--ink)}a.item:hover{background:var(--accent-soft)}a.item b{color:var(--accent)}.decision{padding:16px}.decision h3{line-height:1.35}.decision .badge{font-weight:500}.source{font-weight:500}
+@media(max-width:1100px){.compare{grid-template-columns:repeat(3,1fr)}.compare>div:first-child{grid-column:1/-1}.compare p{white-space:normal}}
+@media(max-width:767px){.compare>div{padding:8px 3px}.compare{font-size:13px}.card{padding:16px}.kpi{font-size:30px}header small{display:block}.compare p{overflow-wrap:anywhere}}
+

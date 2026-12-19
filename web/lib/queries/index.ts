@@ -1,6 +1,31 @@
 import 'server-only'
 import {sql} from '../db'
 export const queries={
+billable:`with v as (
+  select
+    ie.*,
+    (exists (select 1 from brevane.parts_used p where p.intervention_id = ie.intervention_id)
+       or (cardinality(ie.part_refs_in_notes) > 0 and ie.outcome = 'resolu')) as has_parts  -- refs in notes of an
+                                                       -- unresolved visit are parts to order, not parts fitted
+  from brevane.v_interventions_enriched ie
+  where ie.status in ('terminee', 'client_absent')
+    and ie.visit_type in ('depannage', 'revisite', 'controle_etancheite')
+    and ie.visit_date <= date '2026-12-01' - 42
+),
+b as (
+  select v.*,
+    case
+      when v.coverage_tier is null                       then true
+      when v.status = 'client_absent'                    then false
+      when v.visit_type = 'controle_etancheite'          then false
+      when v.coverage_tier = 'Premium'                   then false
+      when v.coverage_tier = 'Essentiel' and v.visit_type = 'depannage' then true
+      else v.has_parts
+    end as billable
+  from v
+)
+select coalesce(site,'groupe') scope,count(*)::int billable from b where billable group by grouping sets((site),())`,
+revenue:`select coalesce(site,'groupe') scope,sum(amount_ttc) revenue from brevane.invoices where invoice_date>date '2026-12-01'-365 and invoice_date<=date '2026-12-01' group by grouping sets((site),())`,
 unbilled:`select coalesce(site,'groupe') scope,count(*)::int unbilled_count,round(sum(estimated_amount_ht)) unbilled_estimated_eur,sum(estimated_amount_ht) filter(where visit_date>date '2026-12-01'-366) annual_unbilled from brevane.v_unbilled_priced group by grouping sets ((site),())`,
 overdue:`select case when grouping(site) = 1 then 'groupe' else coalesce(site, 'sans_site') end as scope,
        count(*) filter (where days_overdue > 0)::int as overdue_count,
