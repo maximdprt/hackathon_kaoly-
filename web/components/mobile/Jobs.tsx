@@ -3,6 +3,7 @@ import {MapPin,Snowflake,Wrench,ChevronRight,Navigation,Phone,Mic,History,FileTe
 import {date,n} from '@/lib/format'
 import {label,PRIORITY,VISIT_TYPE,SCHEDULED_STATUS,OUTCOME} from '@/lib/labels'
 import s from '@/app/m/m.module.css'
+import BriefAudio from '@/components/BriefAudio'
 type Row=Record<string,any>
 export const hhmm=(v?:unknown)=>v?String(v).slice(0,5):''
 export const tone=(p?:string)=>p==='P1'?s.urgent:p==='P2'?s.warn:''
@@ -31,6 +32,7 @@ return <div className={s.stack+' '+s.enter} style={{width:'100%'}}>
 {j.phone?<a className={s.btn} href={'tel:'+String(j.phone).replace(/\s/g,'')}><Phone/>Appeler</a>:<span/>}
 </div>
 <Link href={dictate} className={s.btnPrimary+' '+s.full}><Mic/>Dicter mon bon</Link>
+{j.planned_id&&<BriefAudio id={j.planned_id}/>}
 </section>
 <section className={s.card+' '+s.stack}>
 <p className={s.meta} style={{color:'var(--ink)',fontWeight:600}}><Snowflake style={{color:'var(--accent)'}}/>{[j.equipment_type,j.brand,j.model].filter(Boolean).join(' · ')||'Machine à identifier'}</p>

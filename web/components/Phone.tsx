@@ -5,6 +5,7 @@ import {jobs} from '../lib/queries/technician'
 import {date,n,siteName} from '../lib/format'
 import {VISIT_TYPE,PRIORITY,SCHEDULED_STATUS,OUTCOME,label} from '../lib/labels'
 import Dictation from './Dictation'
+import BriefAudio from './BriefAudio'
 import s from './phone.module.css'
 import Logo from './Logo'
 type Row=Record<string,any>
@@ -105,6 +106,7 @@ export default function Phone({team,example,split=false,initial=[],onSent}:{team
             <p className={s.meta}><MapPin/>{[job.address,[job.postal_code,job.city].filter(Boolean).join(' ')].filter(Boolean).join(', ')}</p>
             {job.contact_name&&<p className={s.meta}><PhoneIcon/>{job.contact_name}{job.phone?' · '+job.phone:''}</p>}
           </div>
+          <BriefAudio id={job.planned_id}/>
           <div className={s.panel}>
             <div className={s.machine}><span className={s.tile}><Snowflake/></span><span><b>{job.equipment_type||'Machine à identifier'}</b><br/><span className={s.muted}>{[job.brand,job.model].filter(Boolean).join(' ')}</span></span></div>
             <dl className={s.facts}>

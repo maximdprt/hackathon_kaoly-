@@ -5,6 +5,7 @@ import s from '@/components/pitch/pitch.module.css'
 import {business as b} from '@/lib/config/business'
 import {n,euro} from '@/lib/format'
 import {queries,type Query} from '@/lib/queries'
+import Evidence from '@/components/Evidence'
 import {pitchData,pitchFacts as f} from '@/lib/queries/pitch'
 
 export const dynamic='force-dynamic'
@@ -58,9 +59,9 @@ export default async function Pitch(){
         <h1 className={s.title}>L’argent se perd entre le camion et le bureau.</h1>
         <p className={s.lead}>{day(ex?.scheduled_date)}, {clockTime(ex?.slot_start)} : <b>{tech}</b>, technicienne à Lyon, intervient sur {machine?'une '+String(ex?.equipment_type).toLowerCase():'une machine'}. Son compte rendu part sur un bon papier, ressaisi des semaines plus tard. Paris et Lyon tournent sur deux CRM et deux facturations jamais fusionnés.</p>
         <div className={`${s.proofs} ${s.push}`}>
-          <div className={s.proof}><span className={`${s.figure} ${s.loss}`}>{big(g.unbilled_estimated_eur)}</span><span className={s.figureLabel}>{n(g.unbilled_count)} interventions jamais facturées</span><span className={s.small}>dont {n(l.unbilled_count)} à Lyon · montant HT estimé, stock sur 23 mois</span></div>
-          <div className={s.proof}><span className={`${s.figure} ${s.loss}`}>{big(g.overdue_ttc)}</span><span className={s.figureLabel}>{n(g.overdue_count)} factures impayées en retard</span><span className={s.small}>TTC, échues au 1er décembre 2026</span></div>
-          <div className={s.proof}><span className={`${s.figure} ${s.loss}`}>{n(warrantyMissedPct,0)} %</span><span className={s.figureLabel}>des garanties fabricant ratées</span><span className={s.small}>{n(g.missed)} pièces non réclamées dans les 60 jours · {big(g.missed_eur)} HT</span></div>
+          <div className={s.proof}><span className={`${s.figure} ${s.loss}`}>{big(g.unbilled_estimated_eur)}</span><span className={s.figureLabel}>{n(g.unbilled_count)} interventions jamais facturées <Evidence kind="mesure" note="Montant estimé avec la grille tarifaire sur les interventions sans facture."/></span><span className={s.small}>dont {n(l.unbilled_count)} à Lyon · montant HT estimé, stock sur 23 mois</span></div>
+          <div className={s.proof}><span className={`${s.figure} ${s.loss}`}>{big(g.overdue_ttc)}</span><span className={s.figureLabel}>{n(g.overdue_count)} factures impayées en retard <Evidence kind="prouve"/></span><span className={s.small}>TTC, échues au 1er décembre 2026</span></div>
+          <div className={s.proof}><span className={`${s.figure} ${s.loss}`}>{n(warrantyMissedPct,0)} %</span><span className={s.figureLabel}>des garanties fabricant ratées <Evidence kind="mesure"/></span><span className={s.small}>{n(g.missed)} pièces non réclamées dans les 60 jours · {big(g.missed_eur)} HT</span></div>
         </div>
       </>},
 
@@ -126,8 +127,8 @@ export default async function Pitch(){
             <p className={s.small} style={{marginTop:'.8cqw'}}>Hypothèses unitaires, hors salaires et accompagnement.</p>
           </div>
           <div className={s.col}><h3>Ce que ça rapporte</h3>
-            <div className={s.line}>Potentiel identifié<b>{big(d.potential)}/an</b></div>
-            <div className={s.line}>Si {capture} % est encaissé<b>{big(captured)}</b></div>
+            <div className={s.line}><span>Potentiel identifié <Evidence kind="mesure"/></span><b>{big(d.potential)}/an</b></div>
+            <div className={s.line}><span>Si {capture} % est encaissé <Evidence kind="simule"/></span><b>{big(captured)}</b></div>
             <div className={s.line}>Prix total, succès inclus<b>{big(price)}</b></div>
             <span className={`${s.ratio} ${s.gain}`}>× {n(captured/price,1)}</span>
             <p className={s.small}>Scénario prudent, avant coûts d’intervention. Aucun encaissement garanti.</p>

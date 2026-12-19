@@ -1,5 +1,5 @@
 'use client'
-import {Gauge,Menu,Users,Mic,Wallet,Workflow,FileText,MonitorPlay,Search,X,Refrigerator,Megaphone,Presentation,ChevronsUpDown,FileSignature} from 'lucide-react'
+import {Gauge,Menu,Users,Mic,Wallet,Workflow,FileText,MonitorPlay,Search,X,Refrigerator,Megaphone,Presentation,ChevronsUpDown,FileSignature,PackageSearch,FileClock} from 'lucide-react'
 import Link from 'next/link'
 import {usePathname,useRouter,useSearchParams} from 'next/navigation'
 import {useState,useEffect} from 'react'
@@ -9,7 +9,7 @@ import Logo from './Logo'
 const groups=[
 ['Pilotage',[['/','Cockpit',Gauge],['/agents','Agents IA',Workflow]]],
 ['Clients',[['/clients','Clients',Users],['/machines','Parc machines',Refrigerator],['/commercial','Commercial',Megaphone]]],
-['Opérations',[['/technicien','Technicien',Mic],['/cash','Cash',Wallet]]],
+['Opérations',[['/technicien','Technicien',Mic],['/cash','Cash',Wallet],['/atelier','Atelier',PackageSearch],['/devis','Devis',FileClock]]],
 ['Présenter',[['/demo','Démo',MonitorPlay],['/offre','L’offre',FileText],['/contrat','Contrat',FileSignature],['/pitch','Pitch',Presentation]]],
 ] as const
 const roles={Marion:['Marion','PDG','/'],Sandrine:['Sandrine','Bureau','/cash'],Technicien:['Technicien','Terrain','/technicien']} as const

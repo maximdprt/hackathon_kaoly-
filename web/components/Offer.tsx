@@ -4,6 +4,7 @@ import {business as b} from '@/lib/config/business'
 import {euro,n} from '@/lib/format'
 import {Printer,Check,UserCheck,Users,FileSearch,HandCoins} from 'lucide-react'
 import s from './offer.module.css'
+import Evidence from './Evidence'
 
 export default function Offer({team,visits,reminders,potential}:{team:number,visits:number,reminders:number,potential:number}){
   const [part,set]=useState(b.capture[0])
@@ -26,14 +27,14 @@ export default function Offer({team,visits,reminders,potential}:{team:number,vis
     </section>
 
     <section className={s.price} aria-label="Proposition commerciale hors taxes">
-      <div><span className={s.label}>Abonnement</span><span className={s.big}>{euro(monthly)}<small> HT/mois</small></span><span className={s.note}>{n(team)} techniciens au planning × {euro(b.monthly)} par mois</span></div>
+      <div><span className={s.label}>Abonnement <Evidence kind="mesure" note="Nombre de techniciens lu dans le planning."/></span><span className={s.big}>{euro(monthly)}<small> HT/mois</small></span><span className={s.note}>{n(team)} techniciens au planning × {euro(b.monthly)} par mois</span></div>
       <div><span className={s.label}>Mise en place unique</span><span className={s.mid}>{euro(b.setup)}</span><span className={s.note}>Une seule fois, au démarrage du pilote.</span></div>
       <div><span className={s.label}>Part au succès</span><span className={s.mid}>{n(100*b.share)} %</span><span className={s.note}>Uniquement sur les sommes effectivement encaissées grâce aux actions validées.</span></div>
     </section>
 
     <div className={s.two}>
       <section className={s.panel}>
-        <h2>Notre coût réel sur un an</h2>
+        <h2>Notre coût réel sur un an <Evidence kind="simule" note="Coûts unitaires supposés, appliqués aux volumes mesurés."/></h2>
         <div className={s.table}>
           {costs.map(([l,v])=><div key={l}><span>{l}</span><b>{euro(v)}</b></div>)}
           <div className={s.total}><span>Total annuel</span><b>{euro(cost)}</b></div>
@@ -44,10 +45,10 @@ export default function Offer({team,visits,reminders,potential}:{team:number,vis
 
       <section className={s.panel}>
         <h2>Retour sur investissement, première année</h2>
-        <p className={s.note}>{euro(potential)} HT de potentiel annuel : contrôles, contrats échus et non-facturé. Quelle part sera encaissée ?</p>
+        <p className={s.note}>{euro(potential)} HT de potentiel annuel <Evidence kind="mesure"/> : contrôles, contrats échus et non-facturé. Quelle part sera encaissée ?</p>
         <div className={s.seg} role="group" aria-label="Part encaissée">{b.capture.map(v=><button key={v} aria-pressed={part===v} onClick={()=>set(v)}>{v} %</button>)}</div>
         <div className={s.table}>
-          <div><span>Encaissements simulés</span><b>{euro(captured)}</b></div>
+          <div><span>Encaissements simulés <Evidence kind="simule" note="Dépend de la part encaissée choisie ci-dessus."/></span><b>{euro(captured)}</b></div>
           <div><span>Prix annuel, mise en place et succès inclus</span><b>{euro(price)}</b></div>
         </div>
         <div className={s.ratio}><strong>{n(captured/price,2)} €</strong><span>encaissés par euro payé</span></div>
