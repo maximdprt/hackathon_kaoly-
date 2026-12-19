@@ -289,7 +289,7 @@ background-image:linear-gradient(rgb(59 84 112/.06) 1px,transparent 1px),linear-
 
 /* ── Charte nuit → cyan (DESIGN.md) ─────────────────────── */
 /* Logo : boucle en 8 */
-.logo-mark{display:block;flex:none;overflow:visible;--dur:1.8s}
+.logo-mark{display:block;flex:none;overflow:visible;--dur:.9s}
 .logo-mark .logo-node{transform-box:fill-box;transform-origin:center}
 .logo-mark .logo-l,.logo-mark .logo-r{transition:opacity 250ms var(--ease)}
 .logo-mark.site-idf .logo-r,.logo-mark.site-lyon .logo-l{opacity:.18}

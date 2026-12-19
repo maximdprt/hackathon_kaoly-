@@ -139,7 +139,7 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 
 | Animation | Où | Signification |
 |---|---|---|
-| L'infini se construit le long de la boucle en 1,8 s, chaque point apparaît quand le tracé l'atteint, puis un point cyan parcourt la boucle | `app/loading.tsx` | Le système démarre / charge |
+| L'infini se construit le long de la boucle en 0,9 s, chaque point apparaît quand le tracé l'atteint, puis un point cyan parcourt la boucle | `app/loading.tsx` | Le système démarre / charge |
 | Reflet nuit → cyan sur une barre fine | Chargement | Cohérence de marque |
 | Points cyan du logo qui pulsent + « ✦ Un agent travaille… » | Barre latérale, pendant tout appel `/api/agents/*` | Un agent travaille |
 | Boucle gauche / droite / les deux allumées | Filtre Paris / Lyon / Groupe | Unification des sites |

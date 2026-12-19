@@ -53,7 +53,7 @@ export default function Logo({size=32,site=null,mode='static',className='',title
     {v.track&&<path d={v.over} stroke="#fff" strokeOpacity=".55" strokeWidth="1.1" className="logo-over"/>}
     <g className="logo-l">{v.left.map((n,i)=>node(n,i,false,i))}</g>
     <g className="logo-r">{v.right.map((n,i)=>node(n,i+v.left.length,true,i))}</g>
-    {mode==='draw'&&<circle r={3.2} fill="#22D3EE" opacity="0" className="logo-runner"><set attributeName="opacity" to="1" begin="1.9s"/><animateMotion dur="2.4s" repeatCount="indefinite" path={v.loop} begin="1.9s"/></circle>}
+    {mode==='draw'&&<circle r={3.2} fill="#22D3EE" opacity="0" className="logo-runner"><set attributeName="opacity" to="1" begin="1s"/><animateMotion dur="1.4s" repeatCount="indefinite" path={v.loop} begin="1s"/></circle>}
   </svg>
 }
 
@@ -80,7 +80,7 @@ function Traced({variant,size,site,mode,className,title,id}:{variant:2|3,size:nu
     {site?<><g className="logo-l">{shape(l)}</g><g className="logo-r">{shape(r)}</g></>:<g mask={draw?`url(#${m})`:undefined}><use href={`#sl${variant}-shape`}/>{points}</g>}
     <g className="logo-l">{left.map((n,i)=>ring(n,i,false))}</g>
     <g className="logo-r">{right.map((n,i)=>ring(n,i,true))}</g>
-    {draw&&<circle r={t.dot} fill="#22D3EE" opacity="0" className="logo-runner"><set attributeName="opacity" to="1" begin="1.9s"/><animateMotion dur="2.4s" repeatCount="indefinite" path={t.center} begin="1.9s"/></circle>}
+    {draw&&<circle r={t.dot} fill="#22D3EE" opacity="0" className="logo-runner"><set attributeName="opacity" to="1" begin="1s"/><animateMotion dur="1.4s" repeatCount="indefinite" path={t.center} begin="1s"/></circle>}
   </svg>
 }
 
