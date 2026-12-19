@@ -1,4 +1,8 @@
-# Sentinel — Every job, billed.
+# BRÉVANE Sentinel — Every intervention, billed. (v3)
+
+v3 : Brévane (ce qu'ils font) → la fuite modélisée → 3 chiffres → BRÉVANE Sentinel, la V2 de Brévane → photo / voix / texte → rapport, devis, scoring, fiche, facture → app technicien, devis, validation, 6 agents, scoring → fin sur la marque et « Great. But what does it really change for Brévane? ». Captures à jour : `node capture.cjs` (serveur local sur :3200), puis `python score.py`, `node render.cjs`, `python verify.py`.
+
+## Version précédente
 
 La trame orange matérialise les 1 859 interventions terminées sans facture. Elle revient en vert et se rassemble pour former le potentiel annuel estimé. Le montant de 850 k€ agrège les leviers du pitch. Il ne correspond pas à la seule facturation des 1 859 interventions.
 

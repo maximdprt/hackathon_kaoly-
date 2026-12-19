@@ -1,4 +1,4 @@
-# Sentinel · Pitch (finale Kaoly, 19/12/2026, 19:00)
+# Brévane Sentinel · Pitch (finale Kaoly, 19/12/2026, 19:00)
 
 > **3 minutes de pitch + 2 minutes de questions, en anglais, à deux voix (Maxim · Corentin).**
 > Slides : https://brevane-os.vercel.app/pitch (flèches, N = notes du présentateur avec ce texte, F = plein écran). Chaque chiffre vient de `docs/pitch-numbers.json`, que `python docs/business-plan.py` régénère à partir de la base Brévane et de prix publics sourcés (détail dans `docs/business-plan.md` § 8).
@@ -111,3 +111,29 @@ These assumptions are named in `docs/business-plan.py`; none of them has a sourc
 - clients the size of Brévane.
 
 The quote figure is an observed correlation, not a proven effect. Twilio's SMS price is an upper bound.
+
+
+---
+
+## Deck v3 (6 slides épurées) : comment défendre chaque chiffre
+
+Règle : sur les slides, 2-3 chiffres clés et des mots-clés ; tout le reste se dit. Texte exact dans les notes (touche N sur /pitch).
+Nom : **BRÉVANE Sentinel**. Ce n'est pas un nouvel éditeur : c'est la V2 de Brévane, rattachée à Brévane.
+
+| Slide | Chiffre | D'où il vient | Si le jury demande « pourquoi ? » |
+|---|---|---|---|
+| 1 Film (60 s) | 1 859, 398 k€, 42 % → 32 %, 158 | base Brévane au 01/12/2026 | Ce sont les mêmes chiffres que la slide 2, calculés en direct. |
+| 2 Problème | **398 k€** jamais facturés | 1 859 interventions terminées sans facture, chiffrées avec la grille tarifaire 2026 (vue `v_unbilled_priced`) | Stock sur 23 mois ; sur 12 mois seulement : 137 k€. C'est du travail déjà fait, donc 100 % de marge. |
+| 2 | **−10 pts** de devis signés | 42,2 % signés si envoyés en 2 jours ou moins (813 devis), 32,0 % au-delà (3 939) | Corrélation, pas preuve : on n'en garde que 25 % dans le cas central. 1 940 devis partis en retard sur 12 mois. |
+| 2 | **158** garanties ratées | pièces sous garantie fabricant jamais réclamées dans les délais (36 k€) | Seulement ~30 % des pièces éligibles sont réclamées. Le fabricant aurait payé. |
+| 3 Modèle | **1 400 / 2 900 / 3 600 €/mois** | coût complet × 1/(1−70 %), arrondi (business-plan § 8.4) | Abonnement par entreprise. Pilotage recommandé : 5,9× sa valeur en année 1. |
+| 3 | **+326 k€** pour Brévane, année 1 | cas central : non facturé récupéré (69 k€) + garanties (6 k€) + F-gas (76 k€) + contrats (14 k€) + devis envoyés à temps (162 k€) | Prudent 98 k€, haut 542 k€. On ne compte pas les 1,94 M€ d'impayés : la relance ne change pas le taux de paiement. |
+| 3 | **33 %** de l'objectif | 326 k€ / 1 M€ du plan de sauvegarde | Sentinel ne fait pas tout le plan : un tiers, sans embaucher. |
+| 3 | **0** embauche, 0 licenciement | choix de conception | Les agents préparent, un humain valide chaque action. Les heures rendues servent à absorber les contrôles F-gas vendus. |
+| 4 Coûts | **857 €/mois** (10 290 €/an) | prix publics : Vercel, Supabase, Sentry (1 032 €), IA des bons (794 €), transcription (158 €), IA devis/relances/garanties (243 €), SMS + e-mails (2 437 €), marge 20 % (933 €), support 8 h/mois (4 692 €) | Le premier poste est humain (support), pas l'IA. |
+| 4 | **0,03 €** d'IA par bon | 6 000 tokens en entrée + 1 500 en sortie, Claude Sonnet | Majorant. 26 292 bons par an = 794 €. |
+| 5 Levée | **14,0 M€** de CA Brévane | factures émises sur 12 mois, en direct (comptes 2026 : 14,15 M€) | Base de comparaison. |
+| 5 | **250 k€** demandés | burn 18 mois 165 k€ + 25 % de marge, arrondi | Couvre l'équipe jusqu'au point mort de 2029. |
+| 5 | **1,42 M€** pre-money | 15 % de dilution pour 250 k€ | Prudent : la médiane européenne pre-seed est à 6 M€, mais nous n'avons pas encore de revenu. |
+| 5 Roadmap | 6 mois : 62 techniciens · 1 an : 4 clients, 142 k€ d'ARR · 2 ans : 12 clients, 426 k€ | plan2() du business plan, 35,5 k€ d'ARR moyen par client | Point mort en 2029 avec 28 clients (995 k€). Kaoly : 15 % du récurrent de la 1re année par client apporté. |
+| 6 Fin | logo BRÉVANE Sentinel | | « Marion, on démarre lundi à Lyon. » |
