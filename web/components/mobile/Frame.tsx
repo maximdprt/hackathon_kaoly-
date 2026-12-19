@@ -3,6 +3,7 @@ import {ChevronLeft,type LucideIcon} from 'lucide-react'
 import Logo from '../Logo'
 import s from '@/app/m/m.module.css'
 import Remember from './Remember'
+import ViewSwitch from './ViewSwitch'
 export type Tab={key:string,label:string,Icon:LucideIcon,href:string,badge?:number,center?:boolean}
 // Cadre natif de l'app mobile : en-tête compact, zone défilante, barre d'onglets collée à la zone sûre
 export default function Frame({title,subtitle,back,initials,profile,tabs,active,children}:{title:string,subtitle?:string,back?:string,initials?:string,profile?:string,tabs?:Tab[],active?:string,children:React.ReactNode}){
@@ -10,6 +11,7 @@ return <>
 <header className={s.head}><div className={s.headRow}>
 {back?<Link href={back} className={s.back} aria-label="Retour"><ChevronLeft size={26}/></Link>:<span className={s.logo} aria-hidden><Logo size={14}/></span>}
 <div className={s.headText}><h1>{title}</h1>{subtitle&&<small>{subtitle}</small>}</div>
+{profile?.startsWith('/m/tech/')&&<ViewSwitch path={profile}/>}
 {initials&&tabs&&<Link href={tabs[tabs.length-1].href} className={s.avatar} aria-label="Mon profil">{initials}</Link>}
 </div></header>
 <main className={s.body}><div className={s.inner}>{children}</div></main>

@@ -496,3 +496,10 @@ a.row:active { background: var(--sunken); }
 .role[aria-expanded] .roleIcon svg, .role[aria-expanded] > svg { color: #fff !important; }
 .role[aria-expanded]:hover { background: var(--brand-2); border-color: var(--brand-2); }
 .role[aria-expanded="true"] { border-color: var(--brand); }
+
+/* Bascule « 2.5D | Complète » dans l'en-tête de l'app */
+.viewSwitch { display: inline-flex; flex: none; gap: 2px; padding: 2px; border-radius: 10px; background: var(--sunken); }
+.viewSwitch button { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; height: 32px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; box-shadow: none; color: var(--ink-3); font-size: 12.5px; font-weight: 600; }
+.viewSwitch button svg { width: 14px; height: 14px; }
+.viewSwitch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); cursor: default; }
+@media (max-width: 430px) { .viewSwitch button span { display: none; } .viewSwitch button { padding: 0 8px; } }

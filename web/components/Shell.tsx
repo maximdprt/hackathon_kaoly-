@@ -1,5 +1,5 @@
 'use client'
-import {Home,ListChecks,Wallet,Users,Search,Smartphone,LayoutGrid,X,PanelLeftClose,PanelLeftOpen,LineChart,Presentation,Wrench,ShieldCheck} from 'lucide-react'
+import {Home,ListChecks,Wallet,Users,Search,Smartphone,Box,Maximize2,LayoutGrid,X,PanelLeftClose,PanelLeftOpen,LineChart,Presentation,Wrench,ShieldCheck} from 'lucide-react'
 import Link from 'next/link'
 import {usePathname,useSearchParams,useRouter} from 'next/navigation'
 import {useState,useEffect} from 'react'
@@ -7,7 +7,7 @@ import {siteName} from '../lib/format'
 import {pendingCount} from '../app/pending'
 import CommandPalette from './CommandPalette'
 import Logo from './Logo'
-import {getSpace,setSpace,techHome,adminHome,type Space} from '../lib/space'
+import {getSpace,setSpace,techHome,adminHome,setView,view25d,type Space} from '../lib/space'
 // Espace Admin (plateforme du bureau) : six rubriques, les sous-pages n'apparaissent que dans la rubrique ouverte.
 // Espace Technicien : l'app /m (journée, bon, pièces, clients). Chaque espace ne voit que ses écrans (lib/space.ts).
 type Section={href:string,label:string,Icon:typeof Home,also?:string[],sub?:[string,string][],tab?:boolean}
@@ -29,7 +29,7 @@ const site=params.get('site')||'',suffix=site?'?site='+site:''
 useEffect(()=>{const f=(e:Event)=>setBusy(b=>Math.max(0,b+(e.type==='agent-start'?1:-1)));addEventListener('agent-start',f);addEventListener('agent-end',f);return()=>{removeEventListener('agent-start',f);removeEventListener('agent-end',f)}},[])
 useEffect(()=>{setMore(false);pendingCount(site||null).then(setPending).catch(()=>{})},[path,site,busy])
 // Espace Technicien choisi : la plateforme du bureau ne lui est pas montrée, on le renvoie vers son app
-useEffect(()=>{const v=getSpace();if(v==='tech'&&!path.startsWith('/m')){router.replace(techHome());return}setSpaceState(v||'admin')},[path,router])
+useEffect(()=>{const v=getSpace();if(v==='tech'&&!path.startsWith('/m')&&!path.startsWith('/app')){router.replace(techHome());return}setSpaceState(v||'admin')},[path,router])
 const choose=(v:Space)=>{setSpace(v);setSpaceState(v);setMore(false);router.push(v==='tech'?techHome():adminHome())}
 // Barre latérale repliée en rail d'icônes : mémorisée sur ce poste
 useEffect(()=>{try{setRail(localStorage.navRail==='1')}catch{}},[])
@@ -47,6 +47,11 @@ const segments=(logo:boolean)=><div className="segments" role="group" aria-label
 const badge=pending?<span className="count-badge" aria-label={pending+' en attente'}>{pending>999?'999+':pending.toLocaleString('fr-FR')}</span>:null
 const search=<button type="button" className="search" onClick={()=>window.dispatchEvent(new Event('open-command-palette'))} aria-label="Rechercher (Ctrl K)" title="Rechercher (Ctrl K)"><Search aria-hidden/><span>Client, facture, machine…</span><kbd>Ctrl K</kbd></button>
 const brand=<Link href={'/'+suffix} className="brand" aria-label="Sentinel, accueil"><Logo size={28} site={site||null} mode={busy?'busy':'static'}/><span className="wordmark">Sentinel{busy?<small className="working" role="status">✦ Un agent travaille…</small>:<small>Brévane · Paris + Lyon</small>}</span></Link>
+// Version téléphone : l'app dans un téléphone 2.5D (/app) ou en plein écran (/m), au choix
+const openView=(v:'25d'|'full')=>{setView(v);setMore(false);router.push(v==='25d'?view25d(space==='tech'?techHome():''):(space==='tech'?techHome():'/m/admin'))}
+const phoneViews=<div className="phone-views"><small><Smartphone aria-hidden/><span>Version téléphone</span></small><div>
+<button type="button" onClick={()=>openView('25d')} title="L’app dans un téléphone 2.5D, avec le parcours guidé"><Box aria-hidden/><span>2.5D</span></button>
+<button type="button" onClick={()=>openView('full')} title="L’app complète dans le navigateur"><Maximize2 aria-hidden/><span>Complète</span></button></div></div>
 const spaceSwitch=<div className="space-switch" role="group" aria-label="Espace">{([['admin','Admin',ShieldCheck],['tech','Technicien',Wrench]] as const).map(([v,l,I])=><button key={v} type="button" aria-pressed={space===v} onClick={()=>choose(v)} title={'Espace '+l}><I aria-hidden/><span>{l}</span></button>)}</div>
 return <>
 {/* Ordinateur : barre latérale */}
@@ -61,7 +66,7 @@ return <>
 </nav>
 <div className="side-foot">
 {spaceSwitch}
-<Link href={space==='tech'?'/m?espace=tech':'/m/admin'} className="btn phonebtn" title="Version téléphone"><Smartphone aria-hidden/><span>Version téléphone</span></Link>
+{phoneViews}
 <small className="asof"><i aria-hidden/><span>Données au 1er décembre 2026</span></small>
 </div>
 </aside>
@@ -76,7 +81,7 @@ return <>
 <nav className="tabbar" aria-label="Navigation principale">{NAV.filter(x=>x.tab).map(x=><Link key={x.href} href={to(x.href)} aria-current={current===x?'page':undefined}><x.Icon aria-hidden/>{x.label}{x.href==='/agents'&&badge}</Link>)}
 <button type="button" aria-expanded={more} onClick={()=>setMore(!more)}>{more?<X aria-hidden/>:<LayoutGrid aria-hidden/>}Plus</button></nav>
 {more&&<><button className="more-scrim" aria-label="Fermer" tabIndex={-1} onClick={()=>setMore(false)}/>
-<div className="more-pop" role="dialog" aria-label="Plus de pages"><h4>Espace</h4>{spaceSwitch}
+<div className="more-pop" role="dialog" aria-label="Plus de pages"><h4>Espace</h4>{spaceSwitch}{phoneViews}
 {NAV.filter(x=>x.sub).map(x=><div key={x.href}><h4>{x.label}</h4>{x.sub!.map(([h,l])=><Link key={h} href={to(h)} onClick={()=>setMore(false)}>{l}</Link>)}</div>)}</div></>}
 <CommandPalette/>
 </>}
