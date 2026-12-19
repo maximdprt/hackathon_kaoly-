@@ -4,7 +4,7 @@ import ClientMap from '@/components/map/MapView'
 import Pager,{pageNumber} from '@/components/Pager'
 import PageHero,{Empty} from '@/components/PageHero'
 import {Kpi,KpiRow,Select,More} from '@/components/machines/ui'
-import {clientList,clientKpis,clientSegments,clientPoints,SCORES,LIST_SQL,KPI_SQL,POINTS_SQL} from './query'
+import {clientList,clientKpis,clientSegments,clientPoints,SCORES} from './query'
 const TAGS=[['relancer','À relancer'],['gaz','Obligation F-gas'],['convertir','À convertir'],['renouveler','À renouveler']] as const
 const TONE:Record<string,string>={relancer:'bg-[var(--loss-soft)] text-[var(--loss)] ring-[var(--loss-line)]',gaz:'bg-[var(--sunken)] text-[var(--slate)] ring-[var(--accent-line)]',convertir:'bg-[var(--pending-soft)] text-[var(--pending)] ring-[var(--pending-line)]',renouveler:'bg-[var(--pending-soft)] text-[var(--pending)] ring-[var(--pending-line)]'}
 const COLS='md:grid-cols-[minmax(0,2.4fr)_minmax(0,1.2fr)_96px_104px_minmax(0,1fr)_16px]'
@@ -21,12 +21,11 @@ const state:Record<string,string>={};for(const [k,v] of Object.entries({site:s,q
 const link=(over:Record<string,string>)=>{const u=new URLSearchParams({...state,...over});for(const [k,v] of [...u])if(!v)u.delete(k);const q=u.toString();return '/clients'+(q?'?'+q:'')}
 const filtered=!!(p.q||tag||segment||contrat||score)
 return <>
-<PageHero art="clients" eyebrow="Clients" title={<><span className="tabular-nums">{n(kpi.total)}</span> fiches clients</>} sub={<>{s?siteName(s):'Paris et Lyon'} · les doublons entre agences restent signalés sur la fiche.</>}/>
-<KpiRow label="Indicateurs clients">
+<PageHero art="clients" eyebrow={<><span className="tabular-nums">{n(kpi.total)}</span> fiches</>} title="Clients" sub={s?siteName(s):'Paris et Lyon'}/>
+<KpiRow label="Indicateurs clients" cols={3}>
 <Kpi href={link({tag:'relancer',tri:'retard'})} active={tag==='relancer'} label="À relancer" kind="prouve" tone="loss" value={large(kpi.late_ttc)} sub={<>{n(kpi.to_chase)} clients en retard de paiement</>}/>
 <Kpi href={link({tag:'gaz'})} active={tag==='gaz'} label="Obligation F-gas" kind="mesure" value={n(kpi.fgas)} sub="clients avec un contrôle en retard"/>
-<Kpi href={link({contrat:'hors'})} active={contrat==='hors'} label="Sans contrat actif" kind="prouve" value={n(kpi.no_contract)} sub={<>sur {n(kpi.total)} clients</>}/>
-<Kpi href={link({score:'haut',tri:'score'})} active={score==='haut'} label="Prioritaires" kind="mesure" value={n(kpi.priority)} sub="score de 60 ou plus" source={<details className="source"><summary>Source ↗</summary><pre className="soft mt-2 max-h-80 overflow-auto rounded-md p-3 whitespace-pre-wrap break-all text-xs">{KPI_SQL}</pre></details>}/>
+<Kpi href={link({score:'haut',tri:'score'})} active={score==='haut'} label="Prioritaires" kind="mesure" value={n(kpi.priority)} sub="score de 60 ou plus"/>
 </KpiRow>
 <section className="rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgb(16_24_40/.04)]">
 <form className="flex flex-wrap items-center gap-2 border-b border-line p-3" aria-label="Filtres"><input type="checkbox" id="fx-clients" className="fx-toggle" defaultChecked={!!(segment||contrat||score)}/>{s&&<input name="site" type="hidden" value={s}/>}{tag&&<input name="tag" type="hidden" value={tag}/>}{carte&&<input name="vue" type="hidden" value="carte"/>}
@@ -40,7 +39,7 @@ return <>
 <span className="ml-auto text-[13px] text-muted tabular-nums">{n(total)} client{total>1?'s':''}{filtered?' filtrés':''}{geo&&geo.unplaced>0?<> · {n(geo.points.length)} sur la carte</>:null}</span>
 <span role="group" aria-label="Affichage" className="inline-flex rounded-md bg-[var(--sunken)] p-0.5">{([['','Liste',List],['carte','Carte',MapIcon]] as const).map(([k,l,I])=><a key={k} href={link({vue:k,plus:''})} aria-current={vue===k?'page':undefined} className={'inline-flex min-h-8 items-center gap-1.5 rounded-[5px] px-2.5 text-[13px] font-medium hover:no-underline! '+(vue===k?'bg-[var(--surface)] text-[var(--ink)]! shadow-[0_1px_2px_rgb(15_23_42/.08)]':'text-[var(--muted)]! hover:text-[var(--ink)]!')}><I size={15} aria-hidden/>{l}</a>)}</span></nav>
 {geo?<><ClientMap points={geo.points} unplaced={geo.unplaced} tag={tag} site={s} query={link({q:'',tag:'',segment:'',contrat:'',score:''})}/>
-<details className="source border-t border-line px-4 py-2.5 text-[13px]"><summary>Source ↗</summary><pre className="soft mt-2 max-h-80 overflow-auto rounded-md p-3 whitespace-pre-wrap break-all text-xs">{POINTS_SQL(tag)}</pre></details></>:<>
+</>:<>
 <div role="table" aria-label="Clients" className="border-t border-line">
 <div role="row" className={'hidden gap-3 bg-[var(--subtle)] px-4 py-2.5 text-xs font-medium text-muted md:grid '+COLS}><span role="columnheader">Client</span><span role="columnheader">Secteur</span><span role="columnheader">Contrat</span><span role="columnheader">Score</span><span role="columnheader" className="text-right">Impayés TTC</span><span/></div>
 {rows.map(r=>{const tags=[Number(r.late)>0&&'relancer',r.fgas_due>0&&'gaz',r.breakdowns>=3&&!r.tier&&'convertir',r.contract_at_risk&&'renouveler'].filter(Boolean) as string[]
@@ -56,6 +55,6 @@ return <a role="row" key={r.client_id} href={'/clients/'+r.client_id+(s?'?site='
 {!rows.length&&<Empty art="clients" title="Aucun client trouvé."><a href={s?'/clients?site='+s:'/clients'} className="text-sm">Effacer les filtres</a></Empty>}
 </div>
 {!plus&&<More href={link({plus:'1'})} shown={rows.length} total={total}/>}
-<details className="source border-t border-line px-4 py-2.5 text-[13px]"><summary>Source ↗</summary><pre className="soft mt-2 max-h-80 overflow-auto rounded-md p-3 whitespace-pre-wrap break-all text-xs">{LIST_SQL(tag,tri)}</pre></details></>}
+</>}
 </section>
 {plus&&<Pager p={{...state,plus:'1',...(p.page?{page:p.page}:{})}} total={total}/>}</>}

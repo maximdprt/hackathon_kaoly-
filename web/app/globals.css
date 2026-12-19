@@ -550,3 +550,5 @@ main{padding-top:18px;gap:20px}
 :root[data-nav=rail] .space-switch{grid-template-columns:1fr}
 :root[data-nav=rail] .phonebtn{padding:0}
 }
+/* Analyse, dernière rubrique du menu : posée tout en bas, séparée du reste */
+.side-main>.side-sec:last-child{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}

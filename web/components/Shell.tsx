@@ -1,5 +1,5 @@
 'use client'
-import {Home,ListChecks,Wallet,Users,Search,Smartphone,LayoutGrid,X,PanelLeftClose,PanelLeftOpen,LineChart,Presentation,Wrench,ShieldCheck} from 'lucide-react'
+import {LayoutDashboard,Bot,CirclePlus,Users,Search,Smartphone,LayoutGrid,X,PanelLeftClose,PanelLeftOpen,LineChart,Wrench,ShieldCheck} from 'lucide-react'
 import Link from 'next/link'
 import {usePathname,useSearchParams,useRouter} from 'next/navigation'
 import {useState,useEffect} from 'react'
@@ -10,14 +10,13 @@ import Logo from './Logo'
 import {getSpace,setSpace,techHome,adminHome,type Space} from '../lib/space'
 // Espace Admin (plateforme du bureau) : six rubriques, les sous-pages n'apparaissent que dans la rubrique ouverte.
 // Espace Technicien : l'app /m (journée, bon, pièces, clients). Chaque espace ne voit que ses écrans (lib/space.ts).
-type Section={href:string,label:string,Icon:typeof Home,also?:string[],sub?:[string,string][],tab?:boolean}
+type Section={href:string,label:string,Icon:typeof Users,also?:string[],sub?:[string,string][],tab?:boolean}
 const NAV:Section[]=[
-{href:'/',label:'Accueil',Icon:Home,tab:true},
-{href:'/agents',label:'À valider',Icon:ListChecks,tab:true},
-{href:'/argent',label:'Argent',Icon:Wallet,also:['/cash','/devis','/commercial'],tab:true},
+{href:'/',label:'Dashboard',Icon:LayoutDashboard,tab:true},
+{href:'/agents',label:'Agents',Icon:Bot,tab:true},
 {href:'/clients',label:'Clients',Icon:Users,sub:[['/clients','Fiches clients'],['/machines','Parc machines'],['/atelier','Atelier et pièces']],tab:true},
-{href:'/admin',label:'Analyse',Icon:LineChart,sub:[['/admin','Pertes et comparaison'],['/impact','Ce que Sentinel rapporte'],['/agents?status=validee','Décisions prises']]},
-{href:'/demo',label:'Présenter',Icon:Presentation,sub:[['/demo','Démo en direct'],['/app','App en vitrine'],['/offre','L’offre'],['/contrat','Contrat'],['/pitch','Pitch'],['/histoire','Le récit']]},
+{href:'/demo',label:'Plus',Icon:CirclePlus,sub:[['/demo','Démo en direct'],['/app','App en vitrine'],['/offre','L’offre'],['/contrat','Contrat'],['/pitch','Pitch'],['/histoire','Le récit']]},
+{href:'/argent',label:'Analyse',Icon:LineChart,also:['/cash','/devis','/commercial'],sub:[['/argent','Argent en jeu'],['/admin','Pertes et comparaison'],['/impact','Ce que Sentinel rapporte'],['/agents?status=validee','Décisions prises']],tab:true},
 ]
 // Sans filtre d'agence : pages de présentation
 const unscoped=['/demo','/contrat','/pitch','/histoire','/technicien','/logos','/offre','/app']
@@ -41,7 +40,7 @@ const inSection=(x:Section)=>on(x.href)||(x.also||[]).some(on)||(x.sub||[]).some
 // Rubrique ouverte (« Décisions prises » relève d'Analyse, pas de « À valider »)
 const current=NAV.find(x=>x.href==='/agents'?path==='/agents'&&params.get('status')!=='validee':inSection(x))
 const scoped=!unscoped.includes(path)
-// « À valider » ouvre directement les actions en attente
+// « Agents » ouvre directement les actions en attente
 const to=(href:string)=>href==="/agents"?"/agents?status=en_attente"+(site?"&site="+site:""):href+(href.includes("?")?(site?"&site="+site:""):suffix)
 const segments=(logo:boolean)=><div className="segments" role="group" aria-label="Agence">{logo&&<Logo size={18} site={site} halo="var(--sunken)"/>}{['idf','lyon',''].map(s=>{const p=new URLSearchParams(params);if(s)p.set('site',s);else p.delete('site');p.delete('page');const q=p.toString();return <Link key={s} href={path+(q?'?'+q:'')} className={site===s?'chosen':''} aria-current={site===s?'true':undefined} title={siteName(s)} data-short={siteName(s).slice(0,2)}><span>{siteName(s)}</span></Link>})}</div>
 const badge=pending?<span className="count-badge" aria-label={pending+' en attente'}>{pending>999?'999+':pending.toLocaleString('fr-FR')}</span>:null
