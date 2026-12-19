@@ -32,7 +32,8 @@ const COSTS:[string,string,number][]=[
 export default async function Pitch(){
   const d=await pitchData(),g=d.groupe
   // Un seul abonnement : notre coût complet (palier Pilotage, business-plan.md § 8.3) ÷ techniciens ÷ (1 − 70 % de marge visée), arrondi à l'euro supérieur.
- const perTech=Math.ceil(v('pilotage_cost_month')/d.volumes.team/(1-0.7)),monthly=perTech*d.volumes.team,roi=v('pilotage_value_central')/(monthly*12+v('pilotage_setup'))
+ const perTech=Math.ceil(v('pilotage_cost_month')/d.volumes.team/(1-0.7)),monthly=perTech*d.volumes.team,roi=v('pilotage_value_central')/(monthly*12+v('pilotage_setup')),costTech=v('pilotage_cost_month')/d.volumes.team,valueTech=v('pilotage_value_central')/d.volumes.team/12,payback=(monthly*12+v('pilotage_setup'))/(v('pilotage_value_central')/12)
+ const eur2=(x:number)=>'€'+en(x,2)
  const costYear=COSTS.reduce((t,c)=>t+c[2],0)
   const roadmap=[
     {when:'6 months',what:'Brévane live',figure:`${en(d.volumes.team)} technicians`,sub:'Lyon, then Paris'},
@@ -57,17 +58,18 @@ export default async function Pitch(){
       </>},
 
     {title:'Business model',seconds:30,
-      say:`MAXIM: "One subscription, priced per technician: ${eur(perTech)} per technician per month, everything included: the technician app, the six agents, SMS, support. For Brévane's ${en(d.volumes.team)} technicians that's ${eur(monthly)} a month, plus a one-time set-up of ${eur(v('pilotage_setup'))}, under the court's ten-thousand-euro cap. How we priced it: our real cost to run Brévane is ${eur(v('pilotage_cost_month'))} a month, we divide by the technicians and keep a seventy percent software margin. And Brévane gets back ${eur(v('pilotage_value_central'))} of profit in year one, about ${en(roi,1)} times what it pays. Zero hires, zero job cuts."`,
+      say:`MAXIM: "One subscription, priced per technician: ${eur(perTech)} per technician per month, everything included: the technician app, the six agents, SMS, support. Why forty-seven? Our real cost is ${eur2(costTech)} per technician; we add a standard seventy percent software margin. The value for Brévane is ${eur(valueTech)} per technician per month: they keep ${pct(1-perTech/valueTech)} of it. For Brévane's ${en(d.volumes.team)} technicians that's ${eur(monthly)} a month, plus a one-time set-up of ${eur(v('pilotage_setup'))}, under the court's ten-thousand-euro cap. How we priced it: our real cost to run Brévane is ${eur(v('pilotage_cost_month'))} a month, we divide by the technicians and keep a seventy percent software margin. And Brévane gets back ${eur(v('pilotage_value_central'))} of profit in year one, about ${en(roi,1)} times what it pays. Zero hires, zero job cuts."`,
       body:<>
         <div className={s.head}><h1 className={s.title}>One subscription. Zero hires, zero job cuts.</h1><Mark/></div>
         <div className={s.tiers} style={{gridTemplateColumns:'1fr'}}>
           <div className={`${s.tierBox} ${s.on}`}><span>Sentinel · everything included</span><strong>{eur(perTech)}<small> /technician /month</small></strong><small>technician app · 6 AI agents · SMS · support — for Brévane: {eur(monthly)}/month ({en(d.volumes.team)} technicians) + {eur(v('pilotage_setup'))} set-up</small></div>
         </div>
         <div className={s.keys}>
-          <div className={s.key}><strong className={s.gain}>+{eur(v('pilotage_value_central'))}</strong><span>Profit for Brévane, year 1</span><small>central case</small></div>
-          <div className={s.key}><strong>{en(roi,1)}×</strong><span>what Brévane pays</span><small>year 1, set-up included</small></div>
-          <div className={s.key}><strong>0</strong><span>Hires · job cuts</span><small>{en(d.volumes.team)} technicians supported</small></div>
+          <div className={s.key}><strong>{eur2(costTech)}</strong><span>Our real cost</span><small>per technician / month · hosting, AI, SMS, support</small></div>
+          <div className={s.key}><strong className={s.gain}>{eur(perTech)}</strong><span>Our price = cost ÷ 0.30</span><small>standard 70% software margin</small></div>
+          <div className={s.key}><strong>{eur(valueTech)}</strong><span>Value for Brévane</span><small>per technician / month · {eur(v('pilotage_value_central'))} profit in year 1</small></div>
         </div>
+        <p style={{marginTop:'1.2rem',fontSize:'1.15rem',opacity:.85}}>Brévane keeps <b>{pct(1-perTech/valueTech)}</b> of the value it gets back, and is paid back in <b>{en(payback,1)} months</b>.</p>
       </>},
 
     {title:'What it costs to run',seconds:25,
