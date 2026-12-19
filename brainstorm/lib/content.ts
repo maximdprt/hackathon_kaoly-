@@ -85,22 +85,22 @@ export const company = [
 export type Leak = { name: string; amount: string; kind: "perdu" | "à vendre" | "cash"; detail: string; confidence: string };
 
 export const leaks: Leak[] = [
-  { name: "Contrôles fluides (F-gas) jamais proposés", amount: "549 k€/an", kind: "à vendre", detail: "3 481 machines hors contrat soumises à contrôle obligatoire, aucun contrôle depuis 12 mois. 2 233 clients.", confidence: "moyenne-haute" },
+  { name: "Contrôles fluides (F-gas) jamais proposés", amount: "568 k€/an", kind: "à vendre", detail: "3 553 machines hors contrat soumises au contrôle obligatoire et en retard (12 mois, 6 mois si ≥ 50 t CO2eq). 2 267 clients. Chiffre d'affaires à vendre, pas du résultat.", confidence: "moyenne-haute" },
   { name: "Visites de retour", amount: "428 k€/an", kind: "perdu", detail: "≈ 5 600 retours par an, déplacement jamais refacturé, ≈ 9 500 h de technicien. 94 % des pièces manquantes ne sont pas dans le kit de 2019.", confidence: "moyenne" },
-  { name: "Contrats non renouvelés", amount: "144 k€/an", kind: "perdu", detail: "Renouvellement exprès : 49 % seulement renouvelés. 111 contrats perdus en 12 mois ; 177 de ces clients ont rappelé pour des pannes.", confidence: "haute" },
-  { name: "Interventions jamais facturées", amount: "124 k€/an", kind: "perdu", detail: "Lyon : 10,5 % des interventions facturables, tous les trimestres (102 k€). Paris : passé de 7 % à 0,7 % grâce à l'appli.", confidence: "haute (Paris), moyenne (Lyon)" },
+  { name: "Contrats non renouvelés", amount: "144 k€/an", kind: "perdu", detail: "Renouvellement exprès : 59,6 % seulement renouvelés sur 12 mois. 111 contrats perdus (144 380 €/an de chiffre d'affaires) ; 177 de ces clients ont rappelé pour des pannes.", confidence: "haute" },
+  { name: "Interventions jamais facturées", amount: "137 k€/an", kind: "perdu", detail: "1 859 interventions sans facture : 398 378 € HT de stock sur ~23 mois, ≈ 137 k€ HT sur les 12 derniers mois. Lyon : 10,5 % des interventions facturables. Paris : passé de 7 % à 0,7 % grâce à l'appli.", confidence: "haute (Paris), moyenne (Lyon)" },
   { name: "Clients sous contrat facturés à tort (Lyon)", amount: "48 k€/an", kind: "perdu", detail: "630 factures erronées, 624 mails de réclamation à compta@. Litiges = retards de paiement.", confidence: "haute" },
-  { name: "Garanties fabricants non réclamées", amount: "21 k€/an", kind: "perdu", detail: "71 % des garanties ratées (Inoxa : 10 % réclamées). Minimum, car 46 % des bons de Lyon n'ont pas d'ID machine.", confidence: "moyenne" },
-  { name: "Impayés en retard", amount: "1,95 M€", kind: "cash", detail: "DSO réel ≈ 67 jours. 1 952 petites factures < 500 € jamais relancées = 467 k€. 498 k€ impayés depuis plus d'un an.", confidence: "haute" },
-  { name: "Clients hors contrat avec ≥ 3 pannes/an", amount: "1,7 à 3,1 M€", kind: "à vendre", detail: "1 932 clients à convertir en contrat Essentiel ou Confort. C'est du pipeline, pas de l'argent perdu.", confidence: "basse-moyenne" },
+  { name: "Garanties fabricants non réclamées", amount: "36 k€", kind: "perdu", detail: "29 % seulement réclamées : 72 pièces sur 247 éligibles. 158 ratées (délai de 60 j dépassé, ≈ 36 k€), 17 encore réclamables (Inoxa : 10 % réclamées). Minimum, car 46 % des bons de Lyon n'ont pas d'ID machine.", confidence: "moyenne" },
+  { name: "Impayés en retard", amount: "1,94 M€", kind: "cash", detail: "2 339 factures échues, 1 935 922 € TTC au 01/12/2026. DSO réel ≈ 67 jours. 1 947 petites factures < 500 € = 464 k€. 458 686 € impayés depuis plus d'un an.", confidence: "haute" },
+  { name: "Clients hors contrat avec ≥ 3 pannes/an", amount: "1,73 M€", kind: "à vendre", detail: "1 955 clients à convertir en contrat Essentiel ou Confort. C'est du pipeline (chiffre d'affaires), pas de l'argent perdu.", confidence: "basse-moyenne" },
 ];
 
 export const claims = [
   { claim: "« On répare 9 pannes sur 10 à la première visite » (planificateur Paris)", truth: "68,9 % à Paris, 68 % à Lyon." },
   { claim: "« Lyon a deux fois moins de retours que Paris » (directeur Lyon)", truth: "34 % à Lyon contre 33,5 % à Paris : identique." },
-  { claim: "« Je suis sûre qu'on facture tout ce qu'on fait » (PDG)", truth: "Lyon oublie 10,5 % des interventions, ≈ 100 k€ par an." },
-  { claim: "« Notre DSO tourne autour de 50 jours » (DAF)", truth: "≈ 67 jours ; 498 k€ impayés depuis plus d'un an." },
-  { claim: "« J'ai l'impression qu'on en rate la moitié » (acheteuse garanties)", truth: "On en rate 71 %." },
+  { claim: "« Je suis sûre qu'on facture tout ce qu'on fait » (PDG)", truth: "Lyon oublie 10,5 % des interventions : ≈ 89 k€ HT sur les 12 derniers mois." },
+  { claim: "« Notre DSO tourne autour de 50 jours » (DAF)", truth: "≈ 67 jours ; 458 686 € impayés depuis plus d'un an." },
+  { claim: "« J'ai l'impression qu'on en rate la moitié » (acheteuse garanties)", truth: "Pire : 29 % seulement réclamées (72 sur 247) ; 158 ratées pour de bon." },
   { claim: "« On perd un appel sur trois le lundi matin » (resp. SAV)", truth: "Confirmé : 32 % d'appels perdus le lundi 8h-10h." },
 ];
 
@@ -132,7 +132,7 @@ export const ideas: Idea[] = [
     id: "revenus",
     title: "D. Nouvelles lignes de revenus",
     pitch: "F-gas « compliance-as-a-service », alertes canicule prédictives, conversion des clients à 3 pannes par an en contrats.",
-    pros: ["549 k€/an de F-gas jamais proposés", "Vision « nouvelle entreprise » forte pour le score créativité"],
+    pros: ["568 k€/an de chiffre d'affaires F-gas jamais proposé", "Vision « nouvelle entreprise » forte pour le score créativité"],
     cons: ["Moins de « wow » côté technicien", "À combiner avec une autre piste"],
   },
 ];
@@ -143,7 +143,7 @@ export const teamIdeas: Idea[] = [
     title: "E. Bon d'intervention vocal → facture le jour même",
     pitch: "Le technicien dicte en français dans son camion. L'IA remplit le bon (machine, pièces, gaz F, temps passé) et prépare la facture dans un format unique Paris + Lyon. Bonus : rapprocher interventions et factures pour chiffrer ce qui n'a jamais été facturé.",
     pros: [
-      "Le chiffre bonus existe déjà : 124 k€/an jamais facturés (Lyon 10,5 % des visites), vérifiable",
+      "Le chiffre bonus existe déjà : 398 378 € HT jamais facturés (stock ~23 mois, ≈ 137 k€ sur 12 mois), vérifiable",
       "Supprime la ressaisie du vendredi à Lyon, encaissement plus rapide : vital en sauvegarde",
       "Colle au persona du technicien dans son camion",
     ],
@@ -166,9 +166,9 @@ export const teamIdeas: Idea[] = [
   {
     id: "equipe-revenus",
     title: "G. Nouveau chiffre d'affaires",
-    pitch: "À partir des 28 580 machines (âge, pannes, gaz réglementés), repérer les clients à risque parmi les 5 259, générer les offres de contrat préventif ou de mise en conformité F-gas, et chiffrer le potentiel.",
+    pitch: "À partir des 28 580 machines (âge, pannes, gaz réglementés), repérer les clients à risque parmi les 5 381 fiches clients, générer les offres de contrat préventif ou de mise en conformité F-gas, et chiffrer le potentiel.",
     pros: [
-      "Chiffres déjà calculés : 549 k€/an de contrôles F-gas jamais proposés, 1 932 clients à ≥ 3 pannes/an sans contrat",
+      "Chiffres déjà calculés : 568 k€/an de contrôles F-gas jamais proposés (CA), 1 955 clients à ≥ 3 pannes/an sans contrat",
       "« On vous fait gagner de l'argent sans embaucher » : le message le plus fort pour une boîte en perte",
       "Le plus ambitieux : score créativité",
     ],
@@ -232,18 +232,18 @@ export const agentIdeas: AgentIdea[] = [
   { id: "plaque", layer: "Terrain", name: "Photo de plaque", does: "Photo de la plaque → machine, contrat, garantie, charge de fluide retrouvés.", why: "Parc incomplet, surtout à Lyon." },
   { id: "cerveau", layer: "Cerveau", name: "Cerveau Brévane", does: "Un seul client, une seule machine, un seul contrat entre Paris et Lyon. « Sous contrat ? » en 1 s.", why: "1 à 2 min × 40 appels/jour par conseiller ; doublons Paris/Lyon.", top: true },
   { id: "contradictions", layer: "Cerveau", name: "Chasseur de contradictions", does: "Confronte ce que disent les équipes aux données.", why: "8 écarts déjà trouvés ; demande n°1 de la PDG." },
-  { id: "facturation", layer: "Agents", name: "Agent facturation", does: "Facture brouillon le jour même, couverture du contrat vérifiée.", why: "124 k€ non facturés + 48 k€ de litiges/an.", top: true },
-  { id: "garanties", layer: "Agents", name: "Agent garanties", does: "Repère la pièce sous garantie, pré-remplit la réclamation, surveille les 60 jours.", why: "71 % des garanties ratées.", top: true },
+  { id: "facturation", layer: "Agents", name: "Agent facturation", does: "Facture brouillon le jour même, couverture du contrat vérifiée.", why: "398 k€ HT non facturés (≈ 137 k€ sur 12 mois) + 48 k€ de litiges/an.", top: true },
+  { id: "garanties", layer: "Agents", name: "Agent garanties", does: "Repère la pièce sous garantie, pré-remplit la réclamation, surveille les 60 jours.", why: "29 % seulement des garanties réclamées ; 158 ratées.", top: true },
   { id: "renouv", layer: "Agents", name: "Agent renouvellement", does: "Proposition 60 j avant l'échéance ; relance des 177 clients partis qui appellent encore.", why: "144 k€/an perdus.", top: true },
-  { id: "recouvrement", layer: "Agents", name: "Agent recouvrement", does: "Relances graduées, y compris les petites factures jamais relancées.", why: "1,95 M€ en retard, dont 467 k€ en factures < 500 €.", top: true },
+  { id: "recouvrement", layer: "Agents", name: "Agent recouvrement", does: "Relances graduées, y compris les petites factures jamais relancées.", why: "1,94 M€ en retard, dont 464 k€ en factures < 500 €.", top: true },
   { id: "eta", layer: "Agents", name: "Agent « il arrive quand ? »", does: "Prévient le client par SMS/WhatsApp de l'heure d'arrivée.", why: "19 à 38 % des appels ; 32 % perdus le lundi matin.", top: true },
   { id: "standard", layer: "Agents", name: "Standard vocal", does: "Décroche, identifie le client et son contrat, crée l'intervention P1/P2/P3.", why: "Remplace les 2 postes refusés par le tribunal." },
   { id: "kit", layer: "Agents", name: "Agent kit camion", does: "Recalcule le stock de chaque camion selon les pièces qui causent des retours.", why: "94 % des pièces manquantes absentes du kit de 2019 ; ≈ 5 600 retours/an.", top: true },
   { id: "devis", layer: "Agents", name: "Agent devis express", does: "La note du technicien devient un devis de remplacement.", why: "D'une semaine à le jour même." },
   { id: "dispatch", layer: "Agents", name: "Agent planification", does: "Affecte les P1 selon distance, marque maîtrisée, pièces dans le camion.", why: "Aujourd'hui « à l'œil », sans règle écrite." },
-  { id: "fgas", layer: "Revenus", name: "Agent F-gas", does: "Propose et planifie le contrôle d'étanchéité obligatoire.", why: "3 481 machines concernées ; 549 k€/an.", top: true },
+  { id: "fgas", layer: "Revenus", name: "Agent F-gas", does: "Propose et planifie le contrôle d'étanchéité obligatoire.", why: "3 553 machines concernées ; 568 k€/an de chiffre d'affaires.", top: true },
   { id: "canicule", layer: "Revenus", name: "Agent canicule", does: "Météo → pannes probables → préventif et stock avant la vague de chaleur.", why: "Été 2026 : préventif sacrifié, 3 clients Confort menacent de partir." },
-  { id: "conversion", layer: "Revenus", name: "Agent conversion", does: "Offre « vous avez payé X, le contrat coûte Y » aux clients à pannes répétées.", why: "1 932 clients avec ≥ 3 pannes/an sans contrat." },
+  { id: "conversion", layer: "Revenus", name: "Agent conversion", does: "Offre « vous avez payé X, le contrat coûte Y » aux clients à pannes répétées.", why: "1 955 clients avec ≥ 3 pannes/an sans contrat." },
   { id: "brief", layer: "PDG", name: "Brief du lundi de Marion", does: "€ récupérés par les agents, décisions qui attendent son accord.", why: "Elle garde la main ; parle au tribunal.", top: true },
 ];
 
@@ -271,7 +271,7 @@ export const modules = [
       "Ligne du registre des fluides si gaz manipulé",
     ],
     helps: "62 techniciens ; l'assistante de Lyon qui ressaisit les bons le vendredi ; l'assistante facturation",
-    proof: "Lyon oublie 10,5 % des facturations (≈ 102 k€/an) ; 46 % des bons de Lyon sans ID machine",
+    proof: "Lyon oublie 10,5 % des facturations (≈ 89 k€ HT sur 12 mois) ; 46 % des bons de Lyon sans ID machine",
   },
   {
     n: "2",
@@ -286,7 +286,7 @@ export const modules = [
       "Tableau « récupéré cette semaine » pour Marion et la DAF",
     ],
     helps: "La seule chargée de recouvrement pour 2 sites ; l'acheteuse garanties ; le gestionnaire des contrats ; la DAF",
-    proof: "1,95 M€ en retard ; 71 % des garanties ratées ; 49 % des contrats seulement renouvelés",
+    proof: "1,94 M€ en retard ; 29 % seulement des garanties réclamées ; 59,6 % des contrats exprès renouvelés",
   },
   {
     n: "3",
@@ -300,7 +300,7 @@ export const modules = [
       "Le commercial reçoit sa liste du lundi, triée par € potentiels",
     ],
     helps: "Les 9 commerciaux terrain ; la responsable QHSE ; le service client",
-    proof: "1 932 clients à ≥ 3 pannes/an sans contrat ; 3 481 machines soumises au contrôle F-gas jamais proposé",
+    proof: "1 955 clients à ≥ 3 pannes/an sans contrat ; 3 553 machines soumises au contrôle F-gas jamais proposé",
   },
 ];
 
@@ -318,7 +318,7 @@ export const fgasExplainer = {
   what: "Le règlement européen sur les gaz fluorés oblige l'exploitant d'une machine frigorifique (le restaurant, pas Brévane) à faire contrôler les fuites régulièrement.",
   rule: "Charge en kg × pouvoir de réchauffement du gaz ÷ 1 000 = tonnes équivalent CO2. ≥ 5 t : contrôle tous les 12 mois. ≥ 50 t : tous les 6 mois.",
   example: "Une chambre froide avec 10 kg de R404A : 10 × 3 922 ÷ 1 000 = 39 t → contrôle annuel obligatoire.",
-  gap: "Brévane fait ces contrôles pour ses clients sous contrat, mais ne les propose jamais aux autres. 3 481 machines hors contrat sont concernées, à 135-145 € le contrôle : ≈ 549 k€/an.",
+  gap: "Brévane fait ces contrôles pour ses clients sous contrat, mais ne les propose jamais aux autres. 3 553 machines hors contrat sont en retard (2 267 clients), à 135-145 € le contrôle (double si ≥ 50 t) : ≈ 568 k€/an de chiffre d'affaires.",
   pitch: "Pour le client, ce n'est pas une vente : c'est se mettre en règle avant un contrôle de la DREAL.",
 };
 
@@ -353,7 +353,7 @@ export const recap = [
   {
     title: "Ce qu'on a trouvé dans les données",
     items: [
-      "≈ 765 k€/an perdus (retours, contrats non renouvelés, non facturé, litiges, garanties) + 549 k€/an de F-gas jamais vendus + 1,95 M€ d'impayés en retard.",
+      "Trois familles qu'on n'additionne pas. Résultat perdu : ≈ 137 k€/an non facturés (398 k€ de stock), 158 garanties ratées (≈ 36 k€), retours et litiges. Chiffre d'affaires à reprendre : 144 k€/an de contrats exprès, 568 k€/an de F-gas. Trésorerie : 1,94 M€ d'impayés échus.",
       "8 écarts entre ce que disent les équipes et la réalité (ex. « 9 sur 10 au premier passage » → 69 %).",
     ],
   },

@@ -3,19 +3,22 @@
 Finale : 3 min de pitch + 2 min de questions. Jury : Yanis Grigy (Fleuret AI), Ludovic Granger (Leadbay, YC), Amaury de Thibault (Stakha), Julien Chiboune (JAB), Tom Voire et Abhinav Singh (Kaoly).
 Règle éliminatoire : **les deux équipiers** savent expliquer l'architecture et les choix. « Si vous sous-vendez ou sur-vendez, on vous demandera pourquoi. »
 
-Méthode à l'oral : un chiffre, sa source, sa limite. Si on ne sait pas : « on ne l'a pas mesuré, voilà comment on le mesurerait ». Ne jamais arrondir vers le haut.
+Méthode à l'oral : un chiffre, sa source, sa limite, **et sa nature** : chiffre d'affaires (F-gas, contrats, conversion), résultat (non facturé, garanties, retours évités) ou trésorerie (impayés). On ne les additionne jamais, et l'objectif de +1 M€/an est du **résultat**. Si on ne sait pas : « on ne l'a pas mesuré, voilà comment on le mesurerait ». Ne jamais arrondir vers le haut.
 
 ## Les chiffres à avoir en tête
+
+Source unique : les requêtes de `docs/spec/02-data-contract.md` § 12 (au 01/12/2026), revérifiées en direct le 19/12 ; ce sont les chiffres de l'app. Les chiffres de l'analyse du matin (`data-findings.md`) sont une première estimation, remplacée.
 
 | Chiffre | Ce que c'est exactement | Source |
 |---|---|---|
 | **1 859 interventions · 398 378 € HT** | Stock non facturé sur ≈ 23 mois (Paris 948 · 204 767 € ; Lyon 911 · 193 611 €). **Pas annuel.** | vue `v_unbilled_priced` |
-| **≈ 137 k€ HT** | Non facturé sur les 12 derniers mois seulement | `/offre` (850 198 − 568 480 − 144 380) |
+| **≈ 137 k€ HT** | Non facturé sur les 12 derniers mois seulement (137 338 € HT) — **résultat** | `/offre` (850 198 − 568 480 − 144 380) |
 | **10,5 %** | Interventions facturables oubliées à Lyon (Paris 0,7 % depuis l'appli) | data-findings |
 | **2 339 factures · 1 935 922 € TTC** (« 1,94 M€ ») | Impayés échus au 01/12/2026 (1 613 268 € HT ; dont 458 686 € TTC à plus d'un an) | `v_receivables` |
-| **59,6 %** | Renouvellement des contrats exprès sur 12 mois (164 renouvelés, 111 échus) ; 111 contrats = **144 380 €/an** perdus | contrat de données § 2.4 |
-| **3 553 machines · 2 267 clients · 568 480 €/an** | Contrôles F-gas hors contrat en retard (règle 12 mois, 6 mois si ≥ 50 t). Borne basse. | § 7.2 et 8.1 |
-| **71 % ratées** | Garanties : 247 pièces éligibles, 72 réclamées. Borne basse. | § 5.4 |
+| **59,6 %** | Renouvellement des contrats exprès sur 12 mois (164 renouvelés, 111 échus) ; 111 contrats = **144 380 €/an** de **chiffre d'affaires** perdu | contrat de données § 2.4 |
+| **3 553 machines · 2 267 clients · 568 480 €/an** | Contrôles F-gas hors contrat en retard (règle 12 mois, 6 mois si ≥ 50 t). **Chiffre d'affaires** à vendre, pas du résultat. Borne basse. | § 7.2 et 8.1 |
+| **247 · 72 (29 %) · 158 · 17** | Garanties : 247 pièces éligibles, 72 réclamées (29 %), 158 ratées car délai de 60 jours dépassé (36 128 €), 17 encore réclamables. **Résultat**, borne basse. Ne plus dire « 71 % ratées » (non réclamées, dont 17 encore ouvertes). | § 5.4 |
+| **1 955 clients** | Hors contrat avec ≥ 3 pannes en 12 mois : potentiel de **chiffre d'affaires** (1 731 180 €/an), pas du résultat | § 8 |
 | **69 %** (68,7 %) | Réparé au premier passage (ils disent 9 sur 10) | § 12 |
 | **≈ 67 jours** | DSO réel (ils croient 50) | data-findings |
 | **32,1 %** | Appels manqués le lundi 8 h-10 h (14,0 % le reste du temps) ; « où est le technicien ? » = 18,8 % des appels | § 12 |
@@ -51,7 +54,7 @@ Coût technique estimé : 1 790 € par an pour tout le groupe. 600 € d'héber
 *Écran :* `/offre`, bloc « Nos coûts techniques estimés ».
 
 **6. « 5,73 € encaissés par euro payé », ce n'est pas trop beau ?**
-C'est une simulation, affichée comme telle : 30 % de 850 198 € de potentiel annuel encaissés, soit 255 060 €, pour un prix total de 44 542 € (fixe + 10 %). Deux limites à dire : c'est du chiffre d'affaires, pas du résultat, et le F-gas (568 480 €) demande des heures de technicien. Le non-facturé et les garanties, en revanche, c'est presque de la marge pure, car le travail est déjà fait. Sur Lyon seul, le ratio tombe à 4,2.
+C'est une simulation, affichée comme telle : 30 % de 850 198 € de potentiel annuel encaissés, soit 255 060 €, pour un prix total de 44 542 € (fixe + 10 %). Ces 850 198 € mélangent deux natures, et on le dit : 712 860 € de **chiffre d'affaires** à vendre (F-gas 568 480 € + contrats exprès 144 380 €), qui demandent des heures de technicien et ne sont pas du résultat, et 137 338 € de **résultat** (non facturé des 12 derniers mois, le travail est déjà fait). Ce total ne se compare donc pas à l'objectif de +1 M€/an de résultat. Les garanties (158 ratées, ≈ 36 k€) n'y sont pas comptées. Sur Lyon seul, le ratio tombe à 4,2.
 
 **7. Sous sauvegarde, Marion peut-elle seulement signer ?**
 Oui pour le pilote : la mise en place (4 900 €) et le pilote de Lyon restent sous le seuil de 10 k€, et c'est de la gestion courante qui rend de l'argent. On propose un abonnement résiliable au mois, pour que l'engagement ne dépasse jamais le seuil. Pour l'extension à Paris, Marion va voir Maître Dorval avec les chiffres validés du pilote, chacun relié à sa ligne source : c'est exactement ce que l'administratrice veut voir avant le plan du 30/06/2027.

@@ -30,13 +30,16 @@
 
 | Ce qu'on nous dit | Ce que montrent les données |
 |---|---|
-| « On facture tout ce qu'on fait » (PDG) | **1 859 interventions jamais facturées** (Paris 948, Lyon 911), soit **398 378 € HT** estimés sur la grille 2026 (stock sur environ 23 mois). Lyon oublie **10,5 %** de ses interventions facturables. |
-| « DSO de 50 jours » | DSO réel **≈ 67 jours**. **2 339 factures échues** au 01/12/2026, **1 935 922 € TTC**. |
-| « On rate la moitié des garanties » | **71 % ratées** : 247 pièces éligibles, 72 réclamées. Délai fabricant de 60 jours. |
+| « On facture tout ce qu'on fait » (PDG) | **1 859 interventions jamais facturées** (Paris 948, Lyon 911), soit **398 378 € HT** estimés sur la grille 2026 (stock sur environ 23 mois), dont **≈ 137 k€ HT** sur les 12 derniers mois. *Résultat : le travail est déjà fait.* Lyon oublie **10,5 %** de ses interventions facturables. |
+| « DSO de 50 jours » | DSO réel **≈ 67 jours**. **2 339 factures échues** au 01/12/2026, **1 935 922 € TTC**, dont **458 686 € TTC** depuis plus d'un an. *Trésorerie ponctuelle, pas du résultat.* |
+| « On rate la moitié des garanties » | Pire : **29 % seulement réclamées** (72 pièces sur 247 éligibles). **158 ratées** car le délai fabricant de 60 jours est passé (**≈ 36 k€**), **17 encore réclamables**. *Résultat, borne basse.* |
 | « 9 sur 10 réparés au premier passage » | **69 %** (Paris 68,9 %, Lyon 68,0 %). |
-| Contrôles F-gas | **3 553 machines** chez **2 267 clients** sans contrôle d'étanchéité proposé : **568 480 €/an** de chiffre d'affaires à vendre. |
-| Contrats à renouvellement exprès | **59,6 %** seulement renouvelés sur 12 mois : les autres meurent faute de proposition. |
+| Contrôles F-gas | **3 553 machines** chez **2 267 clients** sans contrôle d'étanchéité proposé : **568 480 €/an** de **chiffre d'affaires** à vendre (pas du résultat : il faut des heures de technicien). |
+| Contrats à renouvellement exprès | **59,6 %** seulement renouvelés sur 12 mois : les autres meurent faute de proposition. **111 contrats, 144 380 €/an** de **chiffre d'affaires** récurrent perdus. |
+| Clients hors contrat à pannes répétées | **1 955 clients** avec au moins 3 pannes en 12 mois : **chiffre d'affaires** à convertir en contrat (pipeline). |
 | Le téléphone | **32,1 %** d'appels manqués le lundi de 8 h à 10 h ; « où est le technicien ? » représente **18,8 %** de tous les appels. |
+
+*Ces chiffres sont ceux de l'app (requêtes de [`docs/spec/02-data-contract.md`](docs/spec/02-data-contract.md) § 12, au 01/12/2026). On ne les additionne pas : le chiffre d'affaires (F-gas, contrats, conversion) n'est pas du résultat, et seul le résultat (non facturé, garanties, retours évités) compte pour l'objectif de **+1 M€/an de résultat**.*
 
 **Pourquoi un tableau de bord ou un chatbot ne suffit pas :** Marion l'a dit, « je ne veux pas encore un outil que personne n'ouvre ». Ces pertes ne viennent pas d'un manque d'information mais d'un geste que personne n'a le temps de faire (taper le bon, rapprocher la facture, remplir le formulaire Kalda, écrire la relance). Sans pouvoir embaucher, il faut que ce geste soit **préparé à l'avance** et qu'il ne reste qu'à le valider.
 
@@ -210,7 +213,7 @@ Copie publique dans [`db/`](db/README.md) : schéma (`01_core_schema.sql`, `02_c
 - **Pas d'authentification** : les rôles se choisissent dans un menu pour que le jury teste sans identifiant. En production : comptes nominatifs et droits par rôle.
 - **Montants estimés** sur la grille tarifaire 2026 : l'estimation colle aux vraies factures à Paris (ratio 1,00) et un peu moins à Lyon (0,93).
 - **Garanties : borne basse**, car 46 % des bons de Lyon n'ont pas d'identifiant de machine.
-- **Le non-facturé est un stock** sur environ 23 mois, pas un montant annuel. Le potentiel F-gas est du chiffre d'affaires à vendre, pas un gain acquis.
+- **Le non-facturé est un stock** sur environ 23 mois, pas un montant annuel. Le potentiel F-gas (568 480 €/an) et les contrats (144 380 €/an) sont du **chiffre d'affaires** à vendre, pas un gain acquis ni du résultat : on ne les additionne jamais avec l'objectif de +1 M€/an de résultat.
 - **Pas de colonne « Encaissé »** : on ne peut pas prouver qu'un paiement historique vient de l'outil. Le cockpit s'arrête à « Validé ».
 - **Dictée** : la Web Speech API dépend du navigateur (Chrome recommandé) ; la zone de texte sert de secours. Un fichier audio sans service de transcription configuré renvoie une erreur claire.
 - Les agents d'analyse se lancent à la demande, pas encore sur un planning automatique.
