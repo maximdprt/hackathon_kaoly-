@@ -17,3 +17,11 @@ main{max-width:1280px;margin:auto;padding:32px;display:grid;gap:26px}.card{backg
 .tech{display:flex;align-items:center;justify-content:center;gap:64px;min-height:100dvh}.intro{max-width:320px}.phone{width:390px;height:min(844px,92dvh);overflow-y:auto;border-radius:32px;border:7px solid var(--ink);background:var(--bg);scrollbar-width:thin}.phone button,.phone select,.phone input{min-height:48px;font-size:16px}.phone .primary{min-height:56px}.phone .mic{min-height:80px}.phone .visit{display:grid;text-align:left;justify-content:stretch;gap:6px;padding:16px}.visit:hover{border-color:var(--accent)}
 @media(max-width:767px){.tech{padding:0}.intro{display:none}.phone{width:100%;height:auto;border:none;border-radius:0;align-self:start}}
 
+
+.decision{display:grid;gap:8px;padding:16px 20px;transition:background-color .18s ease-out}.approved{background:#ecfdf3;border-color:#a6e2c4}.journal{display:grid;grid-template-columns:1fr 300px;gap:20px}.client h2{margin-bottom:14px}.client .item:last-child{padding-bottom:0}
+@media(max-width:1019px){.journal{grid-template-columns:1fr}.client>div:last-child{grid-row:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+.split{display:grid;grid-template-columns:390px 1fr;gap:32px}.split .phone{height:min(844px,78dvh)}@media(max-width:930px){.split{grid-template-columns:1fr}.split .phone{height:auto;max-height:85dvh;margin:auto}}
+

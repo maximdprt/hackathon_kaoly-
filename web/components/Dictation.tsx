@@ -7,7 +7,7 @@ import {label,OUTCOME} from '../lib/labels'
 import {useRouter} from 'next/navigation'
 type Row=Record<string,any>
 const example="Celtic Nord, la chambre froide Kalda était à 9 degrés au lieu de 3. Le ventilateur de l’évaporateur était mort, je l’ai remplacé, et j’ai changé le joint de porte qui était déchiré. Une heure vingt sur place. Ça refroidit, c’est réglé. Pas touché au gaz."
-export default function Dictation({job,tech,demo,done}:{job:Row,tech:string,demo:boolean,done:()=>void}){
+export default function Dictation({job,tech,demo,done,onSent}:{job:Row,tech:string,demo:boolean,done:()=>void,onSent?:(ids:string[])=>void}){
 const [text,write]=useState(''),[preview,show]=useState<Row>(),[error,warn]=useState(''),[busy,wait]=useState(false),[sent,send]=useState(false),[live,record]=useState(false),[seconds,tick]=useState(0)
 const recognition=useRef<any>(null),router=useRouter(),ready=useAgent('bon'),canConfirm=useAgent('bon/confirm')
 useEffect(()=>()=>recognition.current?.abort(),[])
@@ -25,11 +25,11 @@ try{warn('');tick(0);mic.start();record(true)}catch{mic.onerror()}}
 async function submit(){
 wait(true);warn('')
 const ids={planned_id:job.planned_id,technician_id:tech}
-try{if(preview){await post('bon/confirm',{result:preview,...ids});send(true);router.refresh()}
+try{if(preview){const confirmed=await post('bon/confirm',{result:preview,...ids});send(true);onSent?.(confirmed.actions_creees.map(String));router.refresh()}
 else{const data=new FormData();Object.entries({...ids,text}).forEach(([k,v])=>data.append(k,v));show(await post('bon',data))}}
 catch(e){warn(e instanceof Error&&!(e instanceof TypeError)?e.message:'Connexion interrompue. Réessaie.')}finally{wait(false)}}
 const b=preview?.bon,g=preview?.garantie,f=preview?.facture
-if(sent)return <div className="stack"><h2 className="gain p-4">C’est envoyé. Bonne route.</h2><button onClick={done}>Mes interventions</button></div>
+if(sent)return <div className="stack"><h2 className="gain p-4">C’est envoyé. Bonne route.</h2><button onClick={done}>Mes interventions</button><a className="btn" href="/agents">Voir le journal du bureau</a></div>
 return <><h2>{job.client_name}</h2>
 {b?<><p>J’ai rempli le bon. Vérifie-le avant de l’envoyer.</p><div className="card stack"><b>{b.equipment_label}</b><p>{b.panne}</p><p>{b.travail}</p>{b.pieces?.map((p:Row,i:number)=><div key={i}>{p.quantity} × {p.label} {p.a_commander?'· À commander':''}<br/><small>Réf. {p.part_ref}</small></div>)}<b>{n(b.temps_min)} min · {label(OUTCOME,b.resultat)}</b>
 {f?.lignes?.map((l:Row,i:number)=><div className="row" key={i}>{l.label}<b>{euro(l.montant)}</b></div>)}{g?.eligible&&<p className="soft p-2">Garantie {g.fabricant} détectée · {g.jours_restants} jours restants · {euro(g.montant_eur)} HT</p>}

@@ -1,0 +1,15 @@
+'use client'
+import {useState} from 'react'
+import {business as b} from '@/lib/config/business'
+import {euro,n} from '@/lib/format'
+import {Printer} from 'lucide-react'
+export default function Offer({team,visits,reminders,potential}:{team:number,visits:number,reminders:number,potential:number}){
+const [part,set]=useState(b.capture[0])
+const monthly=team*b.monthly,fixed=b.setup+monthly*12,captured=potential*part/100,price=fixed+captured*b.share,cost=b.hosting*12+b.report*visits+b.reminder*reminders
+return <><div className="row"><p>Chez Brévane, une intervention se termine désormais quand elle est prête à être facturée.</p><button onClick={()=>window.print()}><Printer size={16}/> Imprimer l’offre</button></div>
+<div className="two"><section className="card stack"><h2>Ce que reçoit Brévane</h2><ul className="list-disc pl-5 space-y-2"><li>Un bon dicté ou écrit, relu dans le camion.</li><li>Les factures, garanties et relances prêtes à valider.</li><li>Les contrats à renouveler et contrôles à proposer.</li><li>Une fiche client commune à Paris et Lyon.</li></ul><p>Le bureau garde la décision. Aucun recrutement ni suppression de poste. Marion peut présenter les validations et leurs sources à l’administratrice judiciaire.</p></section>
+<section className="card stack"><h2>Proposition commerciale HT</h2><div className="kpi text-accent">{euro(monthly)}/mois</div><p>{n(team)} techniciens au planning × {euro(b.monthly)} par mois</p><div className="row item">Mise en place unique <b>{euro(b.setup)}</b></div><div className="row">Part au succès <b>{n(100*b.share)} %</b></div><small>Uniquement sur les sommes effectivement encaissées grâce aux actions validées.</small></section></div>
+<div className="two"><section className="card stack"><h2>Nos coûts techniques estimés</h2>{[['Vercel et Supabase · '+euro(b.hosting)+'/mois',b.hosting*12],[n(visits)+' bons × '+euro(b.report),visits*b.report],[n(reminders)+' relances × '+euro(b.reminder),reminders*b.reminder],['Total annuel',cost],['Marge technique hors succès',monthly*12-cost]].map(([l,v])=><div key={l} className="row">{l}<b>{euro(v)}</b></div>)}<small>Hypothèses unitaires appliquées aux visites terminées et aux relances des factures émises sur douze mois. Hors accompagnement et salaires.</small></section>
+<section className="card stack"><h2>Simulation sur la première année</h2><p>{euro(potential)} HT de potentiel annuel · contrôles, contrats échus et non-facturé. Quelle part sera encaissée ?</p>
+<div className="flex gap-2">{b.capture.map(v=><button key={v} aria-pressed={part===v} onClick={()=>set(v)} className={part===v?'primary':''}>{v} %</button>)}</div>
+<div className="row">Encaissements simulés <b>{euro(captured)}</b></div><div className="row">Prix annuel, mise en place et succès inclus <b>{euro(price)}</b></div><strong className="text-xl text-gain">{n(captured/price,2)} € encaissés par euro payé</strong><small>Scénario de chiffre d’affaires, avant coûts d’intervention. Aucun encaissement garanti.</small></section></div></>}
