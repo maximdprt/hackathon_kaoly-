@@ -202,7 +202,7 @@ async function service_client(site: string | null, limit: number): Promise<Actio
     const d = new Date(r.scheduled_date)
     const jour = `${JOURS[d.getDay()]} ${d.getDate()}/${String(d.getMonth() + 1).padStart(2, '0')}`
     const prenom = String(r.technicien ?? 'notre technicien').split(' ')[0]
-    const texte = `Brévane Froid & Cuisine : bonjour, ${prenom} interviendra ${jour} entre ${r.debut} et ${r.fin}${r.equipment_type ? ` pour votre ${String(r.equipment_type).toLowerCase()}` : ''}. Il vous préviendra 30 min avant. Répondez STOP pour ne plus recevoir ces messages.`
+    const texte = `Brévane Froid & Cuisine : bonjour, ${prenom} interviendra ${jour} entre ${r.debut} et ${r.fin}${r.equipment_type ? ` pour votre ${String(r.equipment_type).toLowerCase()}` : ''}. Il vous préviendra 30 min avant. Suivi : https://brevane-os.vercel.app/suivi/${r.planned_id} . Répondez STOP pour ne plus recevoir ces messages.`
     return {
       agent: 'service_client' as AgentName, kind: 'sms_arrivee', site: r.site, client_id: r.client_id,
       title: `Prévenir ${r.client_name ?? r.client_id} : ${prenom} arrive ${jour} entre ${r.debut} et ${r.fin}`,

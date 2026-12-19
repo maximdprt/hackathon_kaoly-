@@ -1,6 +1,6 @@
 'use client'
 import {useEffect,useState,useRef} from 'react'
-import {ArrowLeft,Mic,ChevronRight,Snowflake,Signal,Wifi,BatteryFull,MapPin,Search,History,CalendarX2,Wrench,Phone as PhoneIcon} from 'lucide-react'
+import {ArrowLeft,Mic,ChevronRight,Snowflake,Signal,Wifi,BatteryFull,MapPin,Search,History,CalendarX2,Wrench,Sparkles,Phone as PhoneIcon} from 'lucide-react'
 import {jobs} from '../lib/queries/technician'
 import {date,n,siteName} from '../lib/format'
 import {VISIT_TYPE,PRIORITY,SCHEDULED_STATUS,OUTCOME,label} from '../lib/labels'
@@ -46,7 +46,7 @@ export default function Phone({team,example,split=false,initial=[],onSent}:{team
   let title=<b>Sentinel</b>,sub='Ton planning, tes bons',avatar=<span className={s.avatar+' '+s.avatarLogo}><Logo size={14}/></span>
   if(person&&!job){title=<b>{person.full_name}</b>;sub='Technicien · '+siteName(person.site);avatar=<span className={s.avatar+' '+s.avatarSoft}>{initials(person.full_name)}</span>}
   if(job&&!editing){title=<b>{job.client_name}</b>;sub=hhmm(job.slot_start)+' – '+hhmm(job.slot_end)+' · '+label(VISIT_TYPE,job.visit_type)}
-  if(job&&editing){title=<b>Assistant Sentinel</b>;sub='✦ Remplit le bon de '+job.client_name;avatar=<span className={s.avatar+' '+s.avatarAi}>✦</span>}
+  if(job&&editing){title=<b>Assistant Sentinel</b>;sub='Remplit le bon de '+job.client_name;avatar=<span className={s.avatar+' '+s.avatarAi}><Sparkles aria-hidden size={14} strokeWidth={1.75}/></span>}
 
   return <div className={s.device+(split?' '+s.split:'')}>
     <div className={s.screen}>

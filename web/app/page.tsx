@@ -8,6 +8,7 @@ import {indicators,plan,potential,REFERENCE_DATE} from '../lib/queries/dashboard
 import Proof from '../components/Proof'
 import {Money,Count} from '../components/Flow'
 import Evidence from '../components/Evidence'
+import {ArtIcon} from '../components/PageHero'
 const today=new Date(REFERENCE_DATE+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).replace(/ 1 /,' 1er ')
 // Onglets de l'analyse repliée (?vue=) : rien n'est rendu tant qu'aucun onglet n'est ouvert.
 const VIEWS={dossiers:'Dossiers à traiter',agences:'Paris et Lyon',graphiques:'Graphiques',declarations:'Déclarations'} as const
@@ -26,7 +27,7 @@ const tiles=[
 return <>
 <section className="card welcome min-h-0! py-4!">
 <div><h1>Bonjour, Marion</h1><p className="date">{today[0].toUpperCase()+today.slice(1)} · {s?'Agence de '+siteName(s):'Groupe, Paris et Lyon'}</p></div>
-<img src="/illustrations/2.5d/cockpit.webp" alt="" width={900} height={476} fetchPriority="high" className="h-[96px]! max-sm:hidden!"/>
+<ArtIcon art="cockpit" className="mr-5 max-sm:hidden!"/>
 </section>
 
 <section aria-label="Indicateurs clés" className="four max-sm:grid-cols-2! max-sm:gap-2! max-sm:[&_.card]:p-3! max-sm:[&_.kpi]:text-[22px]! max-sm:[&_.label]:flex-wrap max-sm:[&_.label]:gap-1 max-sm:[&_.label>svg]:hidden">

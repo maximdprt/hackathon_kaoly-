@@ -1,23 +1,30 @@
 import type {ReactNode} from 'react'
+import {LayoutDashboard,Store,Refrigerator,Megaphone,Wallet,Bot,Wrench,FilePenLine,PackageSearch,ChefHat,type LucideIcon} from 'lucide-react'
 
-// Illustrations 2.5D (isométriques) par module, dans public/illustrations/2.5d.
-export const ART={
-  cockpit:['/illustrations/2.5d/cockpit.webp',900,476],
-  clients:['/illustrations/2.5d/clients.webp',790,635],
-  machines:['/illustrations/2.5d/machines.webp',746,632],
-  commercial:['/illustrations/2.5d/commercial.webp',900,739],
-  cash:['/illustrations/2.5d/cash.svg',688,463],
-  agents:['/illustrations/2.5d/agents.svg',727,468],
-  technicien:['/illustrations/2.5d/technicien.webp',874,510],
-  contrat:['/illustrations/2.5d/contrat.svg',703,444],
-  atelier:['/illustrations/2.5d/atelier.webp',504,607],
-  cuisine:['/illustrations/2.5d/cuisine.webp',489,607],
-} as const
-export type Art=keyof typeof ART
+// Pictogramme par module : icônes Lucide (bibliothèque open source, licence ISC), trait 1,75.
+// Remplace les anciennes scènes 2.5D générées (public/illustrations/2.5d, plus utilisées ici).
+export const ART:Record<string,LucideIcon>={
+  cockpit:LayoutDashboard,
+  clients:Store,
+  machines:Refrigerator,
+  commercial:Megaphone,
+  cash:Wallet,
+  agents:Bot,
+  technicien:Wrench,
+  contrat:FilePenLine,
+  atelier:PackageSearch,
+  cuisine:ChefHat,
+}
+export type Art='cockpit'|'clients'|'machines'|'commercial'|'cash'|'agents'|'technicien'|'contrat'|'atelier'|'cuisine'
 
-// Bandeau d'en-tête de page : titre et contexte à gauche, illustration 2.5D à droite.
+// Pastille ronde avec le pictogramme du module. Les agents IA portent le cyan (règle DESIGN.md), le reste l'accent.
+export function ArtIcon({art,size='lg',className=''}:{art:Art;size?:'md'|'lg';className?:string}){
+  const Icon=ART[art]
+  return <span aria-hidden className={'art-icon '+(size==='md'?'art-icon-md ':'')+(art==='agents'?'art-icon-ai ':'')+className}><Icon size={size==='md'?24:32} strokeWidth={1.75}/></span>
+}
+
+// Bandeau d'en-tête de page : titre et contexte à gauche, pictogramme du module à droite.
 export default function PageHero({art,title,sub,eyebrow,children}:{art:Art;title:ReactNode;sub?:ReactNode;eyebrow?:ReactNode;children?:ReactNode}){
-  const [src,w,h]=ART[art]
   return <section className="pagehero">
     <div className="pagehero-text">
       {eyebrow&&<span className="pagehero-eyebrow">{eyebrow}</span>}
@@ -25,15 +32,14 @@ export default function PageHero({art,title,sub,eyebrow,children}:{art:Art;title
       {sub&&<p>{sub}</p>}
       {children&&<div className="pagehero-actions">{children}</div>}
     </div>
-    <img src={src} alt="" width={w} height={h} fetchPriority="high" className="pagehero-art"/>
+    <ArtIcon art={art} className="pagehero-art"/>
   </section>
 }
 
-// État vide illustré.
+// État vide : pictogramme du module dans une pastille.
 export function Empty({art='atelier',title,children}:{art?:Art;title:ReactNode;children?:ReactNode}){
-  const [src,w,h]=ART[art]
   return <div className="empty-art">
-    <img src={src} alt="" width={w} height={h} loading="lazy"/>
+    <ArtIcon art={art} size="md"/>
     <p className="font-medium">{title}</p>
     {children}
   </div>

@@ -1,4 +1,4 @@
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:32px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:36px 40px;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:36px 40px;overflow:hidden}
 .hero h1{font-size:40px;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
 .hero>div>p{font-size:18px;color:var(--muted);margin-top:14px;max-width:44ch;line-height:1.5}
 .hero img{width:100%;height:auto;margin:-24px -24px -24px 0}

@@ -4,7 +4,7 @@ import {
   CONSUMABLE_FAMILIES, RATES, REFERENCE_DATE, WARRANTY_CLAIM_DAYS, WARRANTY_HOW, WARRANTY_LABOUR_ALLOWANCE,
   WARRANTY_MONTHS, addDays, addMonths, daysBetween, isoDate, labourHours, type Site,
 } from './config'
-import { extract, hasLlm } from './llm'
+import { extract, hasLlm, type ImageInput } from './llm'
 
 export type Piece = { part_ref: string; label: string; family: string; quantity: number; a_commander: boolean; sale_price_ht: number; purchase_price_ht: number; brand: string | null }
 export type Bon = {
@@ -20,13 +20,25 @@ export type BonResult = {
   garantie: { eligible: boolean; fabricant: string | null; jours_restants: number | null; montant_eur: number; date_limite: string | null; procedure: string | null; pieces: string[]; fin_garantie: string | null }
   facture: { a_facturer: boolean; motif: string; montant_ht: number; lignes: { label: string; montant: number }[] }
   devis: { necessaire: boolean; motif: string | null }
+  photo: PhotoInfo | null
+  score: Score
+  compte_rendu_client: string
   actions_creees: number[]
 }
+/** Ce que le modèle a lu sur la photo jointe, réconcilié avec la machine de l'intervention. */
+export type PhotoInfo = {
+  jointe: boolean; lue: boolean; message: string | null
+  marque: string | null; modele: string | null; numero_serie: string | null; fluide: string | null; charge_kg: number | null
+  piece_visible: string | null; etat_constate: string | null
+  correspond: boolean | null; ecarts: string[]
+}
+export type Score = { total: number; criteres: { id: string; label: string; points: number; max: number; ok: boolean; detail: string }[]; conseil: string | null }
 
 type Context = {
   planned_id: string | null; site: Site; scheduled_date: string; client_id: string | null; client_name: string | null
   equipment_id: string | null; visit_type: string; brand: string | null; model: string | null; equipment_type: string | null
   commissioned_on: string | null; refrigerant: string | null; charge_kg: number | null; tier: string | null; contract_status: string | null
+  serial_number: string | null
 }
 
 async function loadContext(plannedId: string | null): Promise<Context | null> {
@@ -34,7 +46,7 @@ async function loadContext(plannedId: string | null): Promise<Context | null> {
   const rows = await sql`
     select s.planned_id, s.site, s.scheduled_date::text as scheduled_date, s.client_id,
            coalesce(c.name, s.client_name) as client_name, s.equipment_id, s.visit_type,
-           e.brand, e.model, e.equipment_type, e.commissioned_on::text as commissioned_on, e.refrigerant, e.charge_kg,
+           e.brand, e.model, e.serial_number, e.equipment_type, e.commissioned_on::text as commissioned_on, e.refrigerant, e.charge_kg,
            k.tier, k.status as contract_status
     from brevane.scheduled_interventions s
     left join brevane.clients c on c.client_id = s.client_id
@@ -102,6 +114,7 @@ function rulesExtract(text: string, parts: Awaited<ReturnType<typeof candidatePa
     travail: pieces.length ? 'Remplacement : ' + pieces.map((p) => parts.find((x) => x.part_ref === p.part_ref)?.label).join(', ') : 'Diagnostic et réglage',
     pieces,
     temps_min: minutesFromText(text) ?? 60,
+    temps_renseigne: minutesFromText(text) != null,
     resultat: resultat as Bon['resultat'],
     fluide: { manipule: /recharg|gaz ajout|fluide ajout/i.test(text) && !/pas touch[ée] au gaz/i.test(text), gaz: null, kg: null },
   }
@@ -132,14 +145,26 @@ const BON_TOOL = {
       resultat: { type: 'string', enum: ['resolu', 'piece_a_commander', 'non_resolu', 'devis_a_faire'] },
       fluide_manipule: { type: 'boolean' },
       fluide_kg: { type: ['number', 'null'] },
+      photo: {
+        type: 'object',
+        description: "Uniquement si une photo est jointe : ce qui est LISIBLE sur la photo (plaque signalétique, pièce, installation). null pour tout ce qui n'est pas lisible ; n'invente rien.",
+        properties: {
+          marque: { type: ['string', 'null'] }, modele: { type: ['string', 'null'] }, numero_serie: { type: ['string', 'null'] },
+          fluide: { type: ['string', 'null'], description: 'Fluide frigorigène inscrit (ex. R744).' },
+          charge_kg: { type: ['number', 'null'], description: 'Charge de fluide inscrite, en kg.' },
+          piece_visible: { type: ['string', 'null'], description: 'Pièce visible, en français, courte.' },
+          etat_constate: { type: ['string', 'null'], description: "État visible (usure, givre, fuite, corrosion…), une phrase courte, ou null." },
+        },
+      },
     },
     required: ['panne', 'travail', 'pieces', 'temps_min', 'resultat', 'fluide_manipule'],
   },
 }
 
-type LlmBon = { panne: string; travail: string; pieces: { part_ref: string; quantity: number; a_commander: boolean }[]; temps_min: number; resultat: Bon['resultat']; fluide_manipule: boolean; fluide_kg?: number | null }
+type LlmPhoto = { marque?: string | null; modele?: string | null; numero_serie?: string | null; fluide?: string | null; charge_kg?: number | null; piece_visible?: string | null; etat_constate?: string | null }
+type LlmBon = { panne: string; travail: string; pieces: { part_ref: string; quantity: number; a_commander: boolean }[]; temps_min: number; resultat: Bon['resultat']; fluide_manipule: boolean; fluide_kg?: number | null; photo?: LlmPhoto | null }
 
-async function llmExtract(text: string, ctx: Context | null, parts: Awaited<ReturnType<typeof candidateParts>>) {
+async function llmExtract(text: string, ctx: Context | null, parts: Awaited<ReturnType<typeof candidateParts>>, photo: ImageInput | null) {
   const machine = ctx ? `${ctx.equipment_type ?? 'machine'} ${ctx.brand ?? ''} ${ctx.model ?? ''}, fluide ${ctx.refrigerant ?? 'inconnu'}` : 'inconnue'
   const catalogue = parts.map((p) => `${p.part_ref} | ${p.label} | ${p.family}`).join('\n')
   return extract<LlmBon>(
@@ -147,33 +172,78 @@ async function llmExtract(text: string, ctx: Context | null, parts: Awaited<Retu
       "N'invente rien : seulement ce qui est dit. Un technicien ne dit jamais les références : pour chaque pièce qu'il cite " +
       "(« le ventilateur », « le joint »…), choisis TOI-MÊME la référence la plus proche dans le catalogue fourni (bonne famille ; " +
       "si la pièce appartient à la machine, la marque de la machine, sinon une référence universelle UNI). C'est attendu, ne demande pas de confirmation. " +
-      "N'ajoute aucune pièce qui n'est pas citée. Texte court, sans commentaire.",
-    `Machine : ${machine}\nCatalogue des pièces possibles :\n${catalogue}\n\nCe que le technicien a dicté :\n« ${text} »`,
+      "N'ajoute aucune pièce qui n'est pas citée. Texte court, sans commentaire." +
+      (photo ? " Une photo prise sur place est jointe (plaque signalétique, pièce ou installation) : remplis le champ photo avec ce qui est LISIBLE " +
+        "(marque, modèle, numéro de série, fluide, charge, pièce visible, état constaté), recopié exactement, null si illisible. " +
+        "Tu peux t'en servir pour compléter panne et travail, sans contredire le technicien." : ''),
+    `Machine : ${machine}\nCatalogue des pièces possibles :\n${catalogue}\n\n` +
+      (text ? `Ce que le technicien a dicté :\n« ${text} »` : "Le technicien n'a rien dicté : il a seulement envoyé la photo. Déduis panne et travail de ce qui est visible, sans inventer (« À préciser » sinon). temps_min = 0 si inconnu."),
     BON_TOOL,
+    photo ? 35000 : 20000,
+    photo ? [photo] : [],
   )
 }
 
 // ---------- Calculs métier ----------
 // rules : extraction par règles seulement (rapide, déterministe), utilisée par la page /histoire.
-export async function analyseBon(input: { text: string; planned_id?: string | null; technician_id?: string | null; rules?: boolean }): Promise<BonResult> {
+export async function analyseBon(input: { text: string; planned_id?: string | null; technician_id?: string | null; rules?: boolean; photo?: ImageInput | null }): Promise<BonResult> {
   const text = input.text.trim()
+  const photo = input.photo ?? null
   const ctx = await loadContext(input.planned_id ?? null)
   const brand = ctx?.brand ?? null
   const parts = await candidateParts(brand)
   let mode: 'llm' | 'regles' = 'regles'
   let raw: ReturnType<typeof rulesExtract>
+  let photoInfo: PhotoInfo | null = photo ? emptyPhoto("Photo reçue mais non lue : la lecture des photos demande le modèle IA, indisponible ici. Le bon est rempli à partir du texte.") : null
   if (hasLlm() && !input.rules) {
     try {
-      const r = await llmExtract(text, ctx, parts)
+      const r = await llmExtract(text, ctx, parts, photo)
       const rules = rulesExtract(text, parts, brand)
       const llmPieces = (r.pieces ?? []).filter((p) => parts.some((x) => x.part_ref === p.part_ref))
-      raw = { panne: r.panne, travail: r.travail, pieces: llmPieces.length ? llmPieces : rules.pieces, temps_min: r.temps_min || rules.temps_min, resultat: r.resultat, fluide: { manipule: r.fluide_manipule, gaz: null, kg: r.fluide_kg ?? null } }
+      const temps = r.temps_min || rules.temps_min
+      raw = { panne: r.panne, travail: r.travail, pieces: llmPieces.length ? llmPieces : rules.pieces, temps_min: temps, temps_renseigne: Boolean(r.temps_min) || rules.temps_renseigne, resultat: r.resultat, fluide: { manipule: r.fluide_manipule, gaz: null, kg: r.fluide_kg ?? null } }
       mode = 'llm'
+      if (photo) photoInfo = readPhoto(r.photo ?? null, ctx)
     } catch {
       raw = rulesExtract(text, parts, brand)
+      if (photo) photoInfo = emptyPhoto("Photo reçue mais la lecture a échoué (modèle IA indisponible). Le bon est rempli à partir du texte.")
     }
   } else raw = rulesExtract(text, parts, brand)
-  return finalize(text, mode, raw, ctx, parts)
+  return finalize(text, mode, raw, ctx, parts, photoInfo)
+}
+
+function emptyPhoto(message: string | null): PhotoInfo {
+  return { jointe: true, lue: false, message, marque: null, modele: null, numero_serie: null, fluide: null, charge_kg: null, piece_visible: null, etat_constate: null, correspond: null, ecarts: [] }
+}
+const norm = (v: unknown) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toUpperCase()
+const clean = (v: unknown, max = 120) => (v == null || String(v).trim() === '' ? null : String(v).trim().slice(0, max))
+
+/** Réconcilie la plaque lue sur la photo avec la machine prévue pour l'intervention. */
+function readPhoto(p: LlmPhoto | null, ctx: Context | null): PhotoInfo {
+  const info = emptyPhoto(null)
+  if (!p) return { ...info, message: "Rien de lisible sur la photo." }
+  info.marque = clean(p.marque); info.modele = clean(p.modele); info.numero_serie = clean(p.numero_serie); info.fluide = clean(p.fluide, 20)
+  info.charge_kg = p.charge_kg == null || isNaN(Number(p.charge_kg)) ? null : Number(p.charge_kg)
+  info.piece_visible = clean(p.piece_visible); info.etat_constate = clean(p.etat_constate, 200)
+  info.lue = Boolean(info.marque || info.modele || info.numero_serie || info.fluide || info.piece_visible || info.etat_constate)
+  if (!info.lue) return { ...info, message: "Rien de lisible sur la photo." }
+  const compared: [string, string | null, string | null | undefined][] = [
+    ['Marque', info.marque, ctx?.brand], ['Modèle', info.modele, ctx?.model], ['N° de série', info.numero_serie, ctx?.serial_number], ['Fluide', info.fluide, ctx?.refrigerant],
+  ]
+  let n = 0
+  for (const [label, read, expected] of compared) {
+    if (!read || !expected) continue
+    n++
+    if (norm(read) !== norm(expected)) info.ecarts.push(`${label} : photo « ${read} », fiche « ${expected} »`)
+  }
+  if (ctx?.charge_kg && info.charge_kg != null) {
+    n++
+    if (Math.abs(ctx.charge_kg - info.charge_kg) > 0.01) info.ecarts.push(`Charge : photo ${String(info.charge_kg).replace('.', ',')} kg, fiche ${String(ctx.charge_kg).replace('.', ',')} kg`)
+  }
+  info.correspond = n ? info.ecarts.length === 0 : null
+  info.message = info.correspond === false ? "La plaque ne correspond pas à la machine prévue : vérifie que tu es sur le bon appareil, sinon le bureau corrigera la fiche."
+    : info.correspond ? 'Plaque conforme à la fiche de la machine.' : null
+  return info
 }
 
 /** Recalcule côté serveur garantie et facture à partir d'un bon (éventuellement modifié par le technicien).
@@ -186,13 +256,17 @@ export async function recomputeBon(r: BonResult): Promise<BonResult> {
     panne: String(b?.panne ?? '').slice(0, 300), travail: String(b?.travail ?? '').slice(0, 500),
     pieces: (b?.pieces ?? []).map((p) => ({ part_ref: String(p.part_ref), quantity: Math.min(Math.max(Number(p.quantity) || 1, 1), 20), a_commander: Boolean(p.a_commander) })),
     temps_min: Math.min(Math.max(Number(b?.temps_min) || 60, 1), 600),
+    temps_renseigne: Boolean(Number(b?.temps_min)) && (r.score?.criteres?.find((c) => c.id === 'temps')?.ok ?? true),
     resultat: (['resolu', 'piece_a_commander', 'non_resolu', 'devis_a_faire'].includes(String(b?.resultat)) ? b.resultat : 'resolu') as Bon['resultat'],
     fluide: { manipule: Boolean(b?.fluide?.manipule), gaz: null, kg: b?.fluide?.kg ?? null },
   }
-  return finalize(String(r.transcript ?? '').slice(0, 4000), r.mode === 'llm' ? 'llm' : 'regles', raw, ctx, parts)
+  // La photo n'est pas renvoyée par le navigateur : on reprend ce qui en a été lu, nettoyé, et on re-réconcilie.
+  const ph = r.photo
+  const photo = ph?.jointe ? (ph.lue ? readPhoto(ph, ctx) : emptyPhoto(clean(ph.message, 300))) : null
+  return finalize(String(r.transcript ?? '').slice(0, 4000), r.mode === 'llm' ? 'llm' : 'regles', raw, ctx, parts, photo)
 }
 
-function finalize(text: string, mode: 'llm' | 'regles', raw: ReturnType<typeof rulesExtract>, ctx: Context | null, parts: Awaited<ReturnType<typeof candidateParts>>): BonResult {
+function finalize(text: string, mode: 'llm' | 'regles', raw: ReturnType<typeof rulesExtract>, ctx: Context | null, parts: Awaited<ReturnType<typeof candidateParts>>, photo: PhotoInfo | null = null): BonResult {
   const brand = ctx?.brand ?? null
   const site: Site = (ctx?.site as Site) ?? 'lyon'
   const visitDate = ctx?.scheduled_date ?? REFERENCE_DATE
@@ -251,7 +325,69 @@ function finalize(text: string, mode: 'llm' | 'regles', raw: ReturnType<typeof r
   }
   const devis = { necessaire: bon.resultat === 'devis_a_faire', motif: bon.resultat === 'devis_a_faire' ? 'Appareil à remplacer selon le technicien' : null }
 
-  return { mode, transcript: text, bon, garantie, facture, devis, actions_creees: [] }
+  const score = scoreBon(bon, raw.temps_renseigne, photo, Boolean(months))
+  return { mode, transcript: text, bon, garantie, facture, devis, photo, score, compte_rendu_client: clientReport(bon), actions_creees: [] }
+}
+
+// ---------- Score du bon (sans IA) : un bon complet se facture et se défend en garantie ----------
+const described = (s: string) => s.trim().length >= 8 && !/^[àa] pr[ée]ciser/i.test(s.trim())
+function scoreBon(b: Bon, tempsRenseigne: boolean, photo: PhotoInfo | null, brandWarranty: boolean): Score {
+  const piecesOk = b.pieces.every((p) => p.part_ref)
+  const criteres = [
+    { id: 'machine', label: 'Machine identifiée', max: 15, ok: Boolean(b.equipment_id) || Boolean(photo?.lue && (photo.numero_serie || photo.modele)),
+      detail: b.equipment_id ? b.equipment_id : photo?.lue ? 'Lue sur la plaque' : 'Aucune machine rattachée' },
+    { id: 'panne', label: 'Panne décrite', max: 15, ok: described(b.panne), detail: described(b.panne) ? 'Constat précis' : 'Panne à préciser' },
+    { id: 'travail', label: 'Travail décrit', max: 15, ok: described(b.travail), detail: described(b.travail) ? 'Travail détaillé' : 'Travail à préciser' },
+    { id: 'pieces', label: 'Pièces référencées', max: 15, ok: piecesOk, detail: b.pieces.length ? `${b.pieces.length} réf. catalogue` : 'Aucune pièce posée' },
+    { id: 'temps', label: 'Temps renseigné', max: 10, ok: tempsRenseigne, detail: tempsRenseigne ? `${b.temps_min} min` : 'Non dit : 1 h par défaut' },
+    { id: 'resultat', label: 'Résultat indiqué', max: 10, ok: Boolean(b.resultat), detail: b.resultat === 'resolu' ? 'Résolu' : 'Suite à donner' },
+    { id: 'photo', label: 'Photo jointe', max: 10, ok: Boolean(photo?.jointe), detail: photo?.lue ? 'Plaque ou pièce lue' : photo?.jointe ? 'Jointe' : 'Aucune photo' },
+    { id: 'fluide', label: 'Fluide renseigné', max: 10, ok: !b.fluide.manipule || b.fluide.kg != null,
+      detail: !b.fluide.manipule ? 'Pas de manipulation' : b.fluide.kg != null ? `${String(b.fluide.kg).replace('.', ',')} kg ${b.fluide.gaz ?? ''}`.trim() : 'Quantité manquante (registre F-gas)' },
+  ].map((c) => ({ ...c, points: c.ok ? c.max : 0 }))
+  const total = criteres.reduce((s, c) => s + c.points, 0)
+  const ADVICE: Record<string, string> = {
+    fluide: 'Indique les kg de fluide ajoutés : le registre F-gas est obligatoire.',
+    photo: brandWarranty ? 'Ajoute une photo de la plaque pour sécuriser la garantie.' : 'Ajoute une photo de la plaque ou de la pièce : elle sert de preuve au client.',
+    machine: 'Prends la plaque signalétique en photo pour identifier la machine.',
+    panne: 'Précise la panne constatée (température, symptôme).',
+    travail: 'Décris ce que tu as fait en une phrase.',
+    temps: 'Dis le temps passé sur place : la main d’œuvre est facturée au temps réel.',
+    pieces: 'Cite les pièces posées pour qu’elles soient facturées.',
+    resultat: 'Dis si c’est réglé ou s’il faut revenir.',
+  }
+  const order = ['fluide', 'photo', 'machine', 'panne', 'travail', 'temps', 'pieces', 'resultat']
+  const miss = order.find((id) => !criteres.find((c) => c.id === id)!.ok)
+  return { total, criteres, conseil: miss ? ADVICE[miss] : null }
+}
+
+// ---------- Compte rendu client : court, vouvoiement, sans prix ----------
+const RESULT_SENTENCE: Record<Bon['resultat'], string> = {
+  resolu: "L'installation fonctionne de nouveau normalement.",
+  piece_a_commander: 'Une pièce a été commandée ; nous reviendrons la poser dès réception et vous recontacterons pour fixer le rendez-vous.',
+  non_resolu: 'Le dépannage n’est pas terminé : nous revenons vers vous rapidement pour la suite de l’intervention.',
+  devis_a_faire: 'Le remplacement de l’appareil est recommandé : nous vous adressons un devis sous peu.',
+}
+const lowerFirst = (s: string) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s)
+const noDot = (s: string) => s.trim().replace(/[.\s]+$/, '')
+function clientReport(b: Bon): string {
+  const day = b.visit_date.split('-').reverse().join('/')
+  const machine = b.equipment_label ? `votre ${lowerFirst(b.equipment_label)}` : 'votre installation'
+  const lines = [
+    'Bonjour,',
+    '',
+    `Notre technicien est intervenu le ${day} sur ${machine}.`,
+    described(b.panne) ? `Constat : ${lowerFirst(noDot(b.panne))}.` : null,
+    described(b.travail) ? `Intervention réalisée : ${lowerFirst(noDot(b.travail))}.` : null,
+    b.pieces.filter((p) => !p.a_commander).length ? `Pièces remplacées : ${b.pieces.filter((p) => !p.a_commander).map((p) => lowerFirst(p.label)).join(', ')}.` : null,
+    RESULT_SENTENCE[b.resultat],
+    b.fluide.manipule ? 'La manipulation de fluide frigorigène a été consignée au registre réglementaire.' : null,
+    '',
+    'Nous restons à votre disposition pour toute question.',
+    'Bien cordialement,',
+    "L'équipe technique Brévane",
+  ]
+  return lines.filter((l) => l !== null).join('\n')
 }
 
 // ---------- Confirmation : création des actions à valider au bureau ----------
@@ -298,7 +434,7 @@ export async function confirmBon(r: BonResult, technicianId: string | null): Pro
     agent: 'bon_vocal', kind: 'bon_intervention', priority: 40, amount: null,
     title: `Bon d'intervention reçu : ${client}`,
     detail: `${b.panne} · ${b.travail} · ${b.temps_min} min sur place.`,
-    draft: { bon: b, transcript: r.transcript, mode: r.mode },
+    draft: { bon: b, transcript: r.transcript, mode: r.mode, photo: r.photo, score: r.score, compte_rendu_client: r.compte_rendu_client },
   })
   return ids
 }

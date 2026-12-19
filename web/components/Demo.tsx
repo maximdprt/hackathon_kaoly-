@@ -4,7 +4,7 @@ import Decision,{Action} from './Decision'
 import {post,useAgent} from '@/lib/service'
 import {useRouter} from 'next/navigation'
 import {useLayoutEffect,useRef,useState,useTransition} from 'react'
-import {RotateCcw,ArrowRight,Check,Inbox,LoaderCircle} from 'lucide-react'
+import {RotateCcw,ArrowRight,Check,Inbox,LoaderCircle,Sparkles} from 'lucide-react'
 import s from './demo.module.css'
 
 // Le bon devient la facture : au moment où le technicien valide son bon, les lignes « Facture prête » et
@@ -88,7 +88,7 @@ export default function Demo({team,example,list,rows}:{team:Action[],example:Act
         </div>}
 
         {history.map(a=><div key={a.id} data-land={ids.includes(String(a.id))?a.agent:undefined} className={ids.includes(String(a.id))?s.fresh:undefined}>
-          {ids.includes(String(a.id))&&<span className={s.badge}>✦ Nouveau</span>}
+          {ids.includes(String(a.id))&&<span className={s.badge}><Sparkles aria-hidden size={12} strokeWidth={1.75} className="mr-1 inline align-[-1px] text-[var(--ai-ink)]!"/>Nouveau</span>}
           <Decision a={a}/>
         </div>)}
 

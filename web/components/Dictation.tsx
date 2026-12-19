@@ -1,5 +1,5 @@
 'use client'
-import {Mic,Square,FileText,ShieldCheck,FileOutput,Check,CheckCheck,Pencil,Link2,LoaderCircle,CircleCheck,ClipboardList,Snowflake} from 'lucide-react'
+import {Mic,Square,FileText,ShieldCheck,FileOutput,Check,CheckCheck,Pencil,Link2,LoaderCircle,CircleCheck,ClipboardList,Snowflake,Camera,X,Copy,ScanLine,TriangleAlert,Gauge,Mail} from 'lucide-react'
 import {useRef,useState,useEffect} from 'react'
 import {post,useAgent} from '../lib/service'
 import {euro,n,siteName} from '../lib/format'
@@ -15,11 +15,32 @@ const BARS=Array.from({length:23},(_,i)=>.35+.6*Math.abs(Math.sin(i*1.7)))
 const now=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
 const mmss=(t:number)=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
 const duration=(m:number)=>m<60?n(m)+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'')
+// Photo : redimensionnée à 1280 px max et compressée en JPEG (≤ 1,5 Mo) avant envoi.
+const MAX_SIDE=1280,MAX_BYTES=1.5*1024*1024
+async function compress(file:File):Promise<Blob>{
+  const url=URL.createObjectURL(file)
+  try{
+    const img=await new Promise<HTMLImageElement>((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url})
+    const k=Math.min(1,MAX_SIDE/Math.max(img.naturalWidth,img.naturalHeight))
+    const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k)
+    c.getContext('2d')!.drawImage(img,0,0,c.width,c.height)
+    for(const q of [.85,.72,.6,.45]){const b=await new Promise<Blob|null>(ok=>c.toBlob(ok,'image/jpeg',q));if(b&&b.size<=MAX_BYTES)return b}
+    throw Error('Photo trop lourde, même compressée.')
+  }finally{URL.revokeObjectURL(url)}
+}
+function ScoreRing({value}:{value:number}){
+  const r=26,c=2*Math.PI*r,color=value>=85?'var(--gain)':value>=60?'var(--pending)':'var(--loss)'
+  return <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label={'Score du bon : '+value+' sur 100'} style={{flex:'none'}}>
+    <circle cx="32" cy="32" r={r} fill="none" stroke="var(--line)" strokeWidth="6"/>
+    <circle cx="32" cy="32" r={r} fill="none" stroke={color} strokeWidth="6" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c*(1-value/100)} transform="rotate(-90 32 32)"/>
+    <text x="32" y="37" textAnchor="middle" fontSize="17" fontWeight="700" fill="var(--ink)">{value}</text>
+  </svg>
+}
 const ddmm=(v:unknown)=>{const d=new Date(String(v));return isNaN(+d)?'':d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})}
 
 export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,tech:string,techName?:string,demo:boolean,done:()=>void,onSent?:(ids:string[])=>void}){
-  const [text,write]=useState(''),[preview,show]=useState<Row>(),[error,warn]=useState(''),[busy,wait]=useState(false),[sent,send]=useState(false),[live,record]=useState(false),[seconds,tick]=useState(0),[spoken,speak]=useState(0),[step,advance]=useState(0),[asked,ask]=useState(''),[stamp,mark]=useState(''),[answered,answer]=useState('')
-  const recognition=useRef<any>(null),end=useRef<HTMLDivElement>(null),router=useRouter(),ready=useAgent('bon'),canConfirm=useAgent('bon/confirm')
+  const [text,write]=useState(''),[preview,show]=useState<Row>(),[error,warn]=useState(''),[busy,wait]=useState(false),[sent,send]=useState(false),[live,record]=useState(false),[seconds,tick]=useState(0),[spoken,speak]=useState(0),[step,advance]=useState(0),[asked,ask]=useState(''),[stamp,mark]=useState(''),[answered,answer]=useState(''),[photo,setPhoto]=useState<{blob:Blob,url:string}>(),[copied,setCopied]=useState(false)
+  const recognition=useRef<any>(null),picker=useRef<HTMLInputElement>(null),end=useRef<HTMLDivElement>(null),router=useRouter(),ready=useAgent('bon'),canConfirm=useAgent('bon/confirm')
   const analysing=busy&&!preview
 
   useEffect(()=>()=>recognition.current?.abort(),[])
@@ -44,21 +65,33 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
     try{warn('');tick(0);mic.start();record(true)}catch{mic.onerror()}
   }
   useEffect(()=>{if(!live&&seconds)speak(seconds)},[live,seconds])
+  useEffect(()=>()=>{if(photo)URL.revokeObjectURL(photo.url)},[photo])
+
+  async function pick(e:React.ChangeEvent<HTMLInputElement>){
+    const file=e.target.files?.[0];e.target.value=''
+    if(!file)return
+    try{warn('');const blob=await compress(file);setPhoto({blob,url:URL.createObjectURL(blob)})}
+    catch(err){warn(err instanceof Error&&err.message.startsWith('Photo')?err.message:'Impossible de lire cette photo. Réessaie.')}
+  }
+  async function copyReport(t:string){
+    try{await navigator.clipboard.writeText(t);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{warn('Copie impossible : sélectionne le texte à la main.')}
+  }
 
   async function submit(){
     wait(true);warn('')
     const ids={planned_id:job.planned_id,technician_id:tech}
     try{
       if(preview){const confirmed=await post('bon/confirm',{result:preview,...ids});onSent?.(confirmed.actions_creees.map(String));send(true);router.refresh()}
-      else{ask(text.trim());mark(now());const data=new FormData();Object.entries({...ids,text}).forEach(([k,v])=>data.append(k,v));show(await post('bon',data));answer(now())}
+      else{ask(text.trim()||(photo?'Photo envoyée':''));mark(now());const data=new FormData();Object.entries({...ids,text}).forEach(([k,v])=>data.append(k,v));if(photo)data.append('photo',photo.blob,'photo.jpg');show(await post('bon',data));answer(now())}
     }catch(e){warn(e instanceof Error&&!(e instanceof TypeError)?e.message:'Connexion interrompue. Réessaie.');if(!preview)ask('')}
     finally{wait(false)}
   }
 
-  const b=preview?.bon,g=preview?.garantie,f=preview?.facture
+  const b=preview?.bon,g=preview?.garantie,f=preview?.facture,ph=preview?.photo,sc=preview?.score,cr:string|undefined=preview?.compte_rendu_client
   const context=<div className={s.context}><span className={s.tile}><Snowflake/></span><span><b>{job.client_name}</b><span className={s.muted}>{[job.equipment_type,job.brand,job.model].filter(Boolean).join(' ')}</span></span></div>
   const mine=asked&&<div className={s.bubbleOut}>
     {spoken>0&&<div className={s.wave} aria-hidden="true">{BARS.map((h,i)=><i key={i} style={{transform:`scaleY(${h})`,background:'white'}}/>)}</div>}
+    {photo&&<img src={photo.url} alt="Photo jointe" style={{width:120,height:90,objectFit:'cover',borderRadius:10,marginBottom:6,display:'block'}}/>}
     <p>{asked}</p>
     <div className={s.bubbleFoot}>{spoken>0?'Dicté · '+mmss(spoken):'Écrit'} · {stamp}<CheckCheck/></div>
   </div>
@@ -78,7 +111,7 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
   return <>
     {context}
     <span className={s.dateSep}>Aujourd’hui</span>
-    <div className={s.bubbleIn}>Raconte-moi ta visite : la panne, ce que tu as fait, les pièces et le temps passé. Je remplis le bon pour toi.</div>
+    <div className={s.bubbleIn}>Raconte-moi ta visite : la panne, ce que tu as fait, les pièces et le temps passé. Ajoute une photo de la plaque si tu peux. Je remplis le bon pour toi.</div>
     {mine}
 
     {analysing&&<div className={s.bubbleIn+' '+s.wide} aria-live="polite">
@@ -111,6 +144,28 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
         {f?.a_facturer&&f.lignes?.length>0&&<span className={s.lines}>{f.lignes.map((l:Row,i:number)=><span key={i} className={s.line}><span>{l.label}</span><b>{euro(l.montant)}</b></span>)}</span>}
       </span></div>
       {preview?.devis?.necessaire&&<div className={s.flag}><ClipboardList/><span><b>Devis à faire</b><small>{preview.devis.motif}</small></span></div>}
+      {ph?.jointe&&<div className={s.flag}>{ph.correspond===false?<TriangleAlert style={{color:'var(--loss)'}}/>:<ScanLine/>}<span>
+        <b>{ph.lue?(ph.correspond===false?'Plaque différente de la machine prévue':'Lu sur ta photo'):'Photo jointe'}</b>
+        {ph.lue&&<span className={s.lines}>
+          {([['Marque',ph.marque],['Modèle',ph.modele],['N° de série',ph.numero_serie],['Fluide',ph.fluide],['Charge',ph.charge_kg!=null?n(ph.charge_kg,2)+' kg':null],['Pièce visible',ph.piece_visible],['État constaté',ph.etat_constate]] as [string,string|null][]).filter(([,v])=>v).map(([k,v])=><span key={k} className={s.line}><span>{k}</span><b>{v}</b></span>)}
+        </span>}
+        {ph.ecarts?.length>0&&<small style={{color:'var(--loss)'}}>{ph.ecarts.join(' · ')}</small>}
+        {ph.message&&<small>{ph.message}</small>}
+      </span></div>}
+      {sc&&<div className={s.flag} style={{alignItems:'center'}}>
+        <div style={{flex:'none',lineHeight:0}}><ScoreRing value={sc.total}/></div>
+        <span><b>Qualité du bon · {sc.total}/100</b><small>{sc.conseil||'Bon complet : facturable et défendable en garantie.'}</small></span>
+      </div>}
+      {sc&&<details style={{padding:'0 14px 10px'}}><summary style={{cursor:'pointer',fontSize:13,color:'var(--muted)',display:'flex',alignItems:'center',gap:6}}><Gauge size={14}/>Détail du score</summary>
+        <ul style={{display:'grid',gap:4,marginTop:6,fontSize:13}}>{sc.criteres.map((c:Row)=><li key={c.id} style={{display:'flex',justifyContent:'space-between',gap:10}}>
+          <span style={{display:'flex',gap:6,alignItems:'center'}}>{c.ok?<Check size={14} style={{color:'var(--gain)'}}/>:<X size={14} style={{color:'var(--loss)'}}/>}{c.label}<small style={{color:'var(--muted)'}}>{c.detail}</small></span>
+          <b style={{whiteSpace:'nowrap',color:c.ok?'var(--ink)':'var(--muted)'}}>{c.points}/{c.max}</b></li>)}</ul>
+      </details>}
+      {cr&&<div className={s.flag}><Mail/><span style={{flex:1}}>
+        <b>Compte rendu pour le client</b>
+        <small style={{whiteSpace:'pre-line',background:'var(--sunken)',borderRadius:10,padding:'10px 12px',marginTop:6,color:'var(--ink)'}}>{cr}</small>
+        <button type="button" className={s.ghost} style={{marginTop:8,minHeight:40,justifySelf:'start'}} onClick={()=>copyReport(cr)}>{copied?<><Check size={16}/>Copié</>:<><Copy size={16}/>Copier</>}</button>
+      </span></div>}
       <span className={s.stamp}>{answered}</span>
     </div>}
 
@@ -119,7 +174,7 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
 
     {b?<div className={s.dock}>
       {canConfirm&&<button className={s.primary} disabled={busy} onClick={submit}>{busy?<><LoaderCircle className={s.spin}/>Envoi au bureau…</>:<><Check size={22}/>Valider le bon</>}</button>}
-      <button className={s.ghost} disabled={busy} onClick={()=>{show(undefined);ask('')}}><Pencil size={18}/>Modifier</button>
+      <button className={s.ghost} disabled={busy} onClick={()=>{show(undefined);ask('');setCopied(false)}}><Pencil size={18}/>Modifier</button>
     </div>:!analysing&&<>
       <div className={s.micZone}>
         <button className={s.mic+(live?' '+s.live:'')} onClick={dictate} disabled={busy} aria-label={live?'Arrêter la dictée':'Dicter mon bon'} aria-pressed={live}>{live?<Square fill="white"/>:<Mic/>}</button>
@@ -129,9 +184,15 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
       <label className={s.compose}>Ou écris-le ici
         <textarea rows={4} disabled={live||busy} value={text} onChange={e=>write(e.target.value)} placeholder="La panne, ce que tu as fait, les pièces et le temps passé…"/>
       </label>
+      <input ref={picker} type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden onChange={pick}/>
+      {photo?<div style={{display:'flex',alignItems:'center',gap:10}}>
+        <img src={photo.url} alt="Aperçu de la photo jointe" style={{width:64,height:48,objectFit:'cover',borderRadius:8,border:'1px solid var(--line)'}}/>
+        <span className={s.muted} style={{flex:1,fontSize:13}}>Photo jointe · {n(Math.round(photo.blob.size/1024))} Ko</span>
+        <button type="button" className={s.quiet} disabled={busy} onClick={()=>setPhoto(undefined)} aria-label="Retirer la photo"><X size={16}/>Retirer</button>
+      </div>:<button type="button" className={s.ghost} disabled={live||busy} onClick={()=>picker.current?.click()}><Camera size={18}/>Ajouter une photo</button>}
       {demo&&!text&&<button className={s.quiet} disabled={live||busy} onClick={()=>write(example)}>Utiliser le texte de Manon</button>}
       <div className={s.dock}>
-        {ready?<button disabled={busy||live||!text.trim()} className={s.primary+' '+s.aiBtn} onClick={submit}>Préparer mon bon</button>:<p className={s.muted}>La préparation automatique est momentanément indisponible.</p>}
+        {ready?<button disabled={busy||live||(!text.trim()&&!photo)} className={s.primary+' '+s.aiBtn} onClick={submit}>Préparer mon bon</button>:<p className={s.muted}>La préparation automatique est momentanément indisponible.</p>}
       </div>
     </>}
   </>

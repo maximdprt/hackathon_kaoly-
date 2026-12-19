@@ -261,10 +261,14 @@ background-image:linear-gradient(rgb(59 84 112/.06) 1px,transparent 1px),linear-
 .pagehero p{font-size:15px;color:var(--muted);text-wrap:pretty}
 .pagehero-eyebrow{font-size:13px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px}
 .pagehero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
-.pagehero-art{height:150px;width:auto;max-width:300px;object-fit:contain;margin:-14px 0;filter:drop-shadow(0 14px 18px rgb(16 24 40/.10));transition:transform 220ms var(--ease)}
+.art-icon{display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:999px;background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.art-icon svg{color:inherit}
+.art-icon-md{width:52px;height:52px}
+.art-icon-ai{background:var(--ai-tint);color:var(--ai-ink);box-shadow:inset 0 0 0 1px var(--ai-line)}
+.pagehero-art{margin-right:20px;transition:transform 220ms var(--ease)}
 .pagehero:hover .pagehero-art{transform:translateY(-3px)}
 .empty-art{display:grid;justify-items:center;gap:6px;padding:28px 24px 32px;text-align:center}
-.empty-art img{height:120px;width:auto;opacity:.92;margin-bottom:6px;filter:drop-shadow(0 10px 14px rgb(16 24 40/.08))}
+.empty-art .art-icon{margin-bottom:6px}
 
 /* Cockpit : accueil spectaculaire mais lisible */
 .welcome{min-height:220px;padding:26px 12px 26px 32px;border-radius:14px;isolation:isolate;
@@ -280,10 +284,10 @@ background-image:linear-gradient(rgb(59 84 112/.06) 1px,transparent 1px),linear-
 .hero-kpis .metric::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--ink);opacity:.85}
 .hero-kpis .metric:first-child::after{background:var(--gain)}
 
-@media(max-width:1019px){.welcome img{height:160px}.pagehero-art{height:120px;max-width:220px}}
+@media(max-width:1019px){.welcome img{height:160px}}
 @media(max-width:767px){
 .pagehero{grid-template-columns:1fr;padding:18px 16px 0;min-height:0}.pagehero h1{font-size:25px}
-.pagehero-art{height:auto;width:100%;max-width:none;max-height:130px;margin:0 0 -4px;justify-self:center}
+.pagehero{padding-bottom:18px}.pagehero-art{display:none}
 .welcome{padding:18px 16px 0}.welcome h1{font-size:26px}.welcome img{height:auto;max-height:150px}
 }
 @media(prefers-reduced-motion:reduce){.tile:hover,a.card:hover,.decision:hover,.pagehero:hover .pagehero-art,.welcome:hover img{transform:none}}
@@ -317,7 +321,8 @@ background-image:linear-gradient(rgb(59 84 112/.06) 1px,transparent 1px),linear-
 /* Ce que l'IA a fait : cyan */
 .badge.ai,.ai-badge{background:var(--ai-tint);color:var(--ai-ink);box-shadow:inset 0 0 0 1px var(--ai-line)}
 .ai-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:99px;white-space:nowrap}
-.ai-badge::before,.badge.ai::before{content:"✦";font-size:11px;color:var(--ai)}
+/* Pictogramme IA : icône Lucide « sparkles » (ISC) en masque CSS */
+.ai-badge::before,.badge.ai::before{content:"";display:inline-block;width:12px;height:12px;flex:none;background:var(--ai);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z'/%3E%3Cpath d='M20 2v4M22 4h-4'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z'/%3E%3Cpath d='M20 2v4M22 4h-4'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/svg%3E") center/contain no-repeat}
 .ai-fill{background:var(--ai-tint);border-color:var(--ai-line)}
 button.ai,.btn.ai{background:var(--ai);border-color:var(--ai);color:var(--ink);font-weight:600}
 button.ai svg,.btn.ai svg{color:var(--ink)}

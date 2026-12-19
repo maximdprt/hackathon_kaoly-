@@ -1,0 +1,27 @@
+/* Suivi client public : jetons de globals.css uniquement (DESIGN.md). */
+.app{position:fixed;inset:0;z-index:40;overflow-y:auto;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand strong{display:block;font-size:15px;letter-spacing:-.01em}
+.brand small{display:block;color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-card,var(--shadow-sm));padding:18px}
+.hello{color:var(--muted);font-size:14px;margin:0 0 6px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink-2)}
+.status[data-s="en_cours"]{background:var(--gain-soft);color:var(--gain)}
+.status[data-s="en_attente_piece"]{background:var(--pending-soft);color:var(--pending)}
+.when{font-size:26px;font-weight:650;letter-spacing:-.02em;margin:12px 0 2px;line-height:1.15}
+.slot{font-size:18px;color:var(--ink-2);margin:0}
+.rows{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.rows li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line-soft)}
+.rows li:first-child{border-top:0;padding-top:0}
+.rows li:last-child{padding-bottom:0}
+.rows svg{flex:none;color:var(--slate);margin-top:2px}
+.rows small{display:block;color:var(--muted);font-size:13px}
+.rows span{display:block}
+.covered{color:var(--gain);font-weight:600}
+.call{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;background:var(--ink);color:var(--surface);font-weight:600;text-decoration:none}
+.call:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.note{color:var(--faint);font-size:12px;text-align:center;margin:4px 0 0}
+.missing{text-align:center;padding:40px 18px}
+.missing h1{font-size:20px;margin:12px 0 6px}
+.missing p{color:var(--muted);margin:0}

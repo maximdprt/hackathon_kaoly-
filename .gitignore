@@ -15,3 +15,5 @@ backend/out/
 backend/.env*
 refs.jpg
 WhatsApp Audio*.mp4
+
+.vercel

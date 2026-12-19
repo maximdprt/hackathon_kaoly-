@@ -5,6 +5,7 @@ import {euro,n} from '@/lib/format'
 import {Printer,Check,UserCheck,Users,FileSearch,HandCoins} from 'lucide-react'
 import s from './offer.module.css'
 import Evidence from './Evidence'
+import {ArtIcon} from './PageHero'
 
 export default function Offer({team,visits,reminders,potential}:{team:number,visits:number,reminders:number,potential:number}){
   const [part,set]=useState(b.capture[0])
@@ -23,7 +24,7 @@ export default function Offer({team,visits,reminders,potential}:{team:number,vis
         </ul>
         <div className={s.actions}><button className={s.print} onClick={()=>window.print()}><Printer size={16}/>Imprimer l’offre</button></div>
       </div>
-      <img src="/illustrations/2.5d/contrat.svg" alt="" width={703} height={444} fetchPriority="high"/>
+      <ArtIcon art="contrat" className="self-center justify-self-center"/>
     </section>
 
     <section className={s.price} aria-label="Proposition commerciale hors taxes">

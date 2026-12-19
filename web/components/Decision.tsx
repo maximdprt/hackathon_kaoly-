@@ -4,7 +4,7 @@ import {AGENT,label} from '@/lib/labels'
 import {decide} from '@/app/decide'
 import {useState} from 'react'
 import {post,useAgent} from '@/lib/service'
-import {Check,Pencil,X,CircleCheck,Clock,FileText,ArrowUpRight,MapPin} from 'lucide-react'
+import {Check,Pencil,X,CircleCheck,Clock,FileText,ArrowUpRight,MapPin,Sparkles} from 'lucide-react'
 import {AgentIcon,DueChip,SOURCE_KIND} from './AgentIcon'
 import Typed from './Typed'
 export type Action=Record<string,any>
@@ -31,7 +31,7 @@ setShowDraft(true)}
 async function act(next:string){
 wait(true);notify('')
 try{if(next==='ouvrir'){edit(true);setShowDraft(false);setTyped(false);if(draft)write(draft);else if(draftReady){const t=await fetchDraft();if(t)write(t)}}
-else {const role=localStorage.role==='Sandrine'?'Sandrine':'Marion',ok=await decide(a.id,next,localStorage.role,text)
+else {const role=['Sandrine','Marion'].includes(localStorage.role)?localStorage.role:'Admin',ok=await decide(a.id,next,localStorage.role,text)
 if(!ok)notify('Décision déjà traitée ou texte invalide.')
 else if(next==='modifier'){setDraft(text);notify('Brouillon enregistré.')}
 else setDecided({status:next,by:role,at:new Date().toISOString()})
@@ -48,7 +48,7 @@ return <article aria-busy={busy} className={'@container rounded-xl border bg-sur
 <div className="min-w-0 flex-1">
 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
 <div className="min-w-0 flex-1 basis-56">
-<p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-muted"><span className="font-semibold text-[var(--ai-ink)]"><span aria-hidden className="mr-1 text-[var(--ai)]">✦</span>{label(AGENT,a.agent)}</span>{a.created_at&&<time className="tabular-nums">{time(a.created_at)}</time>}
+<p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-muted"><span className="font-semibold text-[var(--ai-ink)]"><Sparkles aria-hidden size={13} strokeWidth={1.75} className="mr-1 inline align-[-2px] text-[var(--ai)]!"/>{label(AGENT,a.agent)}</span>{a.created_at&&<time className="tabular-nums">{time(a.created_at)}</time>}
 {pending&&<span className="inline-flex items-center gap-1 rounded-md bg-[var(--pending-soft)] px-1.5 py-px text-xs font-medium text-[var(--pending)] ring-1 ring-inset ring-[var(--pending-line)]"><Clock size={12} className="text-[var(--pending)]!"/>À valider</span>}</p>
 <h3 className={'mt-1 text-pretty leading-snug '+(featured?'text-[17px]!':'text-[15px]! @md:text-base!')}>{a.title}</h3>
 {a.client_id&&<p className="mt-1 flex items-center gap-1 text-[13px]"><MapPin size={13} className="shrink-0 text-muted!"/><a href={'/clients/'+a.client_id} className="font-medium">{a.client_name||'Fiche client'}</a><span className="text-muted">· {siteName(a.site)}</span></p>}

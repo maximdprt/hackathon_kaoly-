@@ -2,7 +2,7 @@ import type {Metadata} from 'next'
 import {notFound} from 'next/navigation'
 import {existsSync} from 'node:fs'
 import path from 'node:path'
-import {ArrowLeft,Snowflake,Building2,ClipboardList,Activity,Wrench,History,Lightbulb} from 'lucide-react'
+import {ArrowLeft,Snowflake,Building2,ClipboardList,Activity,Wrench,History,Lightbulb,Check,Minus} from 'lucide-react'
 import {actions} from '@/lib/queries/actions'
 import Decision from '@/components/Decision'
 import {Tabs} from '@/components/machines/ui'
@@ -86,8 +86,8 @@ return <>
     <div className="row mb-3"><h2 className="text-base!"><Activity size={18} aria-hidden/>Risque de panne</h2><Sql keys={['machine']}/></div>
     <p className={'text-2xl font-semibold '+(risk.c==='loss'?'text-loss':risk.c==='gain'?'text-gain':'text-[var(--pending)]')}>{risk.t}</p>
     <ul className="mt-2 grid gap-1 text-sm">
-      <li>{old?'✓':'—'} Âge : {m.age_years!=null?n(m.age_years)+' ans':'inconnu'} (seuil : plus de {RISK_AGE} ans)</li>
-      <li>{repeated?'✓':'—'} Dépannages sur 12 mois : {n(m.breakdowns_12m)} (seuil : {RISK_BREAKDOWNS} ou plus)</li>
+      <li>{old?<Check aria-label="oui" size={14} strokeWidth={1.75} className="inline align-[-2px]"/>:<Minus aria-label="non" size={14} strokeWidth={1.75} className="inline align-[-2px] text-muted!"/>} Âge : {m.age_years!=null?n(m.age_years)+' ans':'inconnu'} (seuil : plus de {RISK_AGE} ans)</li>
+      <li>{repeated?<Check aria-label="oui" size={14} strokeWidth={1.75} className="inline align-[-2px]"/>:<Minus aria-label="non" size={14} strokeWidth={1.75} className="inline align-[-2px] text-muted!"/>} Dépannages sur 12 mois : {n(m.breakdowns_12m)} (seuil : {RISK_BREAKDOWNS} ou plus)</li>
     </ul>
     <p className="mt-2 text-[13px] text-muted">Âge &gt; {RISK_AGE} ans et ≥ {RISK_BREAKDOWNS} pannes en 12 mois = élevé ; une seule condition = à surveiller.</p>
   </div>
