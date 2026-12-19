@@ -2,7 +2,7 @@ import type {CallsData} from '@/lib/queries/charts'
 import ChartFrame, {type ChartBase, pct, count} from './ChartFrame'
 import s from './charts.module.css'
 
-const LOSS = '#b42318', NEUTRAL = '#7d8794'
+const LOSS = '#DC2626', NEUTRAL = '#94A3B8'
 
 /** Part d'appels manqués le lundi 8h-10h contre le reste de la semaine. La piste grise = 100 % des appels. */
 export default function CallsChart({data, title = 'Appels perdus', level, source}: ChartBase & {data: CallsData}) {

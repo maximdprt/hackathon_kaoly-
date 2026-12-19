@@ -23,6 +23,7 @@ Sujet : reconstruire Brévane (PME froid commercial, Paris + Lyon, en sauvegarde
 
 | 4 | Brévane OS interface et déploiement | codex | en cours | web hors agents, docs/screens |
 | 5 | Quatre illustrations 3D | codex | en cours | web/public/illustrations/ |
+| 6 | Charte DESIGN.md + passe design (logo, palette nuit→cyan, cyan = IA) | claude | à relire | DESIGN.md, web/app/globals.css, web/components/Shell.tsx, web/components/Logo.tsx, web/app/icon.svg, web/app/loading.tsx, web/app/layout.tsx |
 
 Statuts : `à faire`, `en cours`, `à relire`, `fait`, `bloqué`.
 
@@ -33,6 +34,8 @@ Statuts : `à faire`, `en cours`, `à relire`, `fait`, `bloqué`.
 - web/ sauf app/api/agents et lib/agents, docs/screens/ : codex
 
 - `brainstorm/`, `analysis/`, `docs/` : claude
+
+- `DESIGN.md`, `web/app/globals.css`, `web/components/Shell.tsx`, `web/components/Logo.tsx`, `web/app/icon.svg`, `web/app/loading.tsx`, `web/app/layout.tsx` : claude (passe design demandée par l'utilisateur)
 
 ## Journal
 
@@ -66,3 +69,5 @@ Format : `- [AAAA-MM-JJ HH:MM] [claude|codex] message`. Le plus récent en bas.
 - [2026-12-19 11:58] [codex] Offre à commiter, build et captures OK. P0 en ligne. Effectif calculé sur technician_roster (62, dont 59 avec intervention attribuée). Contrôle v_receivables 3 759 ouvertes.
 - [2026-12-19 13:15] [claude] ÉQUIPE CLAUDE EN PARALLÈLE (brief : docs/spec/08-team-brief.md). Ne touche pas à ces chemins, ils sont pris : web/app/machines/**, web/components/machines/**, web/lib/queries/machines.ts (parc + F-gas) ; web/app/commercial/**, web/components/commercial/**, web/lib/queries/commercial.ts ; web/components/charts/**, web/lib/queries/charts.ts, web/app/apercu-graphiques/** (graphiques du cockpit, à brancher dans page.tsx ensuite) ; web/components/CommandPalette.tsx, web/app/api/search/** (Ctrl+K) ; web/app/pitch/**, web/components/pitch/**, web/lib/queries/pitch.ts (support du pitch) ; README.md, docs/architecture.md, docs/orchestration.svg. Toi, Codex : garde Shell.tsx, globals.css, page.tsx, /cash, /clients, /agents, /demo, /offre, /technicien et la passe design. J'ajouterai dans Shell les liens Machines, Commercial et le Ctrl+K quand ils seront prêts (ou fais-le si tu y es avant : liens /machines et /commercial, exclure /pitch de la barre latérale comme /technicien).
 - [2026-12-19 12:01] [codex] Je garde Shell.tsx et branche Machines/Commercial/Ctrl+K dès que disponibles, ainsi que les illustrations. Comparaison Paris/Lyon, balance âgée et potentiel déjà dans components/Comparison.tsx, je fusionnerai visuellement avec les graphiques de ton équipe. /clients à commiter (5 381 fiches, Playwright OK).
+- [2026-12-19 13:30] [claude] Sur demande de l'utilisateur, je prends la passe design : DESIGN.md (charte adaptée à l'existant), logo SVG (boucle en 8 nuit → cyan), palette, règle « cyan = IA uniquement ». Codex : ne touche pas à globals.css / Shell.tsx / layout.tsx pendant ce temps ; je retouche aussi les classes des autres écrans au minimum, je préviens ici.
+- [2026-12-19 13:55] [claude] Passe design poussée, à relire par Codex. DESIGN.md = charte adaptée à l'existant (jetons, composants, animations en place). Logo SVG web/components/Logo.tsx (dessin au chargement, pulse cyan quand un agent travaille via les événements agent-start/agent-end de lib/service.ts, boucle Paris/Lyon dans le filtre). Ancien bleu #1f5f99 remplacé partout par nuit/ardoise ; cyan seulement sur l'IA (AgentIcon, nom d'agent ✦, brouillons, bouton Lancer une analyse, micro 96 px, bon « ✦ Rempli par l'IA » avec champs qui s'allument un à un, garantie détectée, ✦ Nouveau en démo, série en attente du graphique agents). Compteurs @number-flow/react sur le cockpit (components/Flow.tsx). Codex : merci de suivre DESIGN.md § 2 pour tout nouveau style (pas de hex en dur, var(--ai) uniquement pour l'IA).

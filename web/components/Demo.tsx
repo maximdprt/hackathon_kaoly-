@@ -55,7 +55,7 @@ export default function Demo({team,example,list,rows}:{team:Action[],example:Act
         </div>}
 
         {history.map(a=><div key={a.id} className={ids.includes(String(a.id))?s.fresh:undefined}>
-          {ids.includes(String(a.id))&&<span className={s.badge}>Nouveau</span>}
+          {ids.includes(String(a.id))&&<span className={s.badge}>✦ Nouveau</span>}
           <Decision a={a}/>
         </div>)}
 

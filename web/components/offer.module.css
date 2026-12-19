@@ -11,7 +11,7 @@
 .price>div{padding:24px 28px;display:grid;gap:6px;align-content:start}
 .price>div+div{border-left:1px solid var(--line)}
 .label{font-size:13px;font-weight:600;color:var(--muted)}
-.big{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.03em;color:var(--accent)}
+.big{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
 .big small{font-size:18px;color:var(--muted);letter-spacing:0;font-weight:500}
 .mid{font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
 .note{font-size:14px;color:var(--muted)}
@@ -27,7 +27,7 @@
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:fit-content}
 .seg button{border:none;border-radius:0;min-width:72px;color:var(--ink)}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:white}
+.seg button[aria-pressed="true"]{background:var(--ink);color:white}
 .ratio{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#ecfdf3;border-radius:12px;padding:16px 18px}
 .ratio strong{font-size:40px;line-height:1;letter-spacing:-.03em;color:var(--gain)}
 .ratio span{color:var(--gain);font-weight:500}

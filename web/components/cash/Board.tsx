@@ -49,9 +49,9 @@ function Detected({r}:{r:Row}){
 const k=r.agent as Kind,K=KIND[k],days=Number(r.days)
 const sub=k==='facturation'?label(VISIT_TYPE,r.category)+' du '+date(r.day)+(r.outcome?' · '+label(OUTCOME,r.outcome):'')
 :k==='relances'?label(INVOICE_CATEGORY,r.category)+' · échue le '+date(r.day):r.category
-return <article className="grid gap-2 rounded-[9px] border border-line bg-white p-4 transition-colors duration-150 hover:border-[#9bbbd6]">
+return <article className="grid gap-2 rounded-[9px] border border-line bg-white p-4 transition-colors duration-150 hover:border-[#94A3B8]">
 <div className="flex items-center justify-between gap-2 text-[13px]"><span className="flex items-center gap-1.5 font-medium text-accent"><K.icon size={15} aria-hidden/>{K.label}</span><span className="text-muted">{siteName(r.site)}</span></div>
-<h3 className="text-[15px] leading-snug">{r.client_id&&r.name?<a className="text-[#14181f]!" href={'/clients/'+encodeURIComponent(r.client_id)}>{r.name}</a>:'Client non relié'}</h3>
+<h3 className="text-[15px] leading-snug">{r.client_id&&r.name?<a className="text-[#0F172A]!" href={'/clients/'+encodeURIComponent(r.client_id)}>{r.name}</a>:'Client non relié'}</h3>
 <p className="text-[13px] leading-snug text-muted">{sub}</p>
 {k==='garanties'?<Countdown days={days}/>:<p className={'text-[13px] font-medium tabular-nums '+(k==='relances'?days>90?'text-loss':'text-[#b54708]':'text-muted')}>{k==='relances'?n(days)+' jours de retard':n(days)+' jours sans facture'}</p>}
 <div className="flex items-center justify-between gap-2 border-t border-[#eef0f3] pt-2"><Amount value={r.amount} tax={K.tax}/><Source href={sourceHref(k,r.ref)}/></div>

@@ -27,8 +27,8 @@ return <>
 <div role="navigation" aria-label="Vues de l’écran Cash" className="-mb-2 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none]">
 {(Object.keys(tabs) as Tab[]).map(k=>{const t=tabs[k],on=k===tab
 return <a key={k} href={href(k==='flux'?null:k,s)} aria-current={on?'page':undefined}
-className={'-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap hover:no-underline! '+(on?'border-accent text-accent':'border-transparent text-[#5b6573]! hover:text-[#14181f]!')}>
-<t.icon size={16} aria-hidden/>{t.label}{t.count&&<span className={'rounded-full px-1.5 text-xs tabular-nums '+(on?'bg-[#eef5fb]':'bg-[#f1f3f5]')}>{n(d[t.count])}</span>}</a>})}
+className={'-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap hover:no-underline! '+(on?'border-accent text-accent':'border-transparent text-[#64748B]! hover:text-[#0F172A]!')}>
+<t.icon size={16} aria-hidden/>{t.label}{t.count&&<span className={'rounded-full px-1.5 text-xs tabular-nums '+(on?'bg-[#F1F5F9]':'bg-[#f1f3f5]')}>{n(d[t.count])}</span>}</a>})}
 </div>
 {w?<Warranty {...w} d={d}/>:body}
 </>}

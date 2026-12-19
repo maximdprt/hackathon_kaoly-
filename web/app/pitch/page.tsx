@@ -30,7 +30,7 @@ export default async function Pitch(){
   const machine=ex?[ex.equipment_type,ex.brand,ex.model].filter(Boolean).join(' '):''
   const parts=[
     {label:'Contrôles F-gas jamais proposés',value:d.parts.gas,color:'var(--ink)'},
-    {label:'Contrats non renouvelés',value:d.parts.contracts,color:'#5b6573'},
+    {label:'Contrats non renouvelés',value:d.parts.contracts,color:'#64748B'},
     {label:'Interventions non facturées',value:d.parts.unbilled,color:'#9aa4b1'},
   ]
 

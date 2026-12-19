@@ -1,4 +1,4 @@
-import {Snowflake} from 'lucide-react'
+import Logo from '@/components/Logo'
 import {business as b} from '@/lib/config/business'
 import {n,euro,date} from '@/lib/format'
 import {volumes} from '@/lib/queries/offer'
@@ -31,7 +31,7 @@ return <>
 
 <article className={s.sheet}>
 <header className={s.masthead}>
-<div className={s.mark}><i><Snowflake size={15}/></i>Sentinel</div>
+<div className={s.mark}><Logo size={20}/>Sentinel</div>
 <div className={s.ref}>{t.provider} pour {t.client}<br/>Projet soumis à la signature, non contractuel avant signature<br/>Données arrêtées au {date(REFERENCE_DATE)}</div>
 </header>
 

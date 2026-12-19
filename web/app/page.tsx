@@ -6,6 +6,7 @@ import {business} from '../lib/config/business'
 import {Props,scope,n,euro,large,siteName} from '../lib/format'
 import {indicators,plan,potential,REFERENCE_DATE} from '../lib/queries/dashboard'
 import Proof from '../components/Proof'
+import {Money,Count} from '../components/Flow'
 const today=new Date(REFERENCE_DATE+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).replace(/ 1 /,' 1er ')
 export default async function Home({searchParams}:Props){
 const s=scope(await searchParams),[all,r,queue]=await Promise.all([indicators(),plan(s),actions({site:s,status:'en_attente',priority:true,limit:3})]),d=all[s||'groupe'],pct=Number(r.annual)/business.target*100
@@ -26,14 +27,14 @@ return <>
 <div className="hero-kpis">
 <section className="card metric">
 <span className="label"><Target/>Plan de sauvegarde · objectif +{large(business.target)}/an</span>
-<div className="row items-end"><div><div className="kpi text-gain">{euro(r.annual)}<small> /an</small></div><span className="sub">Résultat récurrent estimé, issu des décisions validées</span></div><span className="pct">{n(pct,1)} %</span></div>
+<div className="row items-end"><div><div className="kpi text-gain"><Money value={r.annual}/><small> /an</small></div><span className="sub">Résultat récurrent estimé, issu des décisions validées</span></div><span className="pct"><Count value={pct} digits={1} suffix=" %"/></span></div>
 <div className="bar" role="progressbar" aria-label="Avancement du plan de sauvegarde" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}><i style={{width:Math.min(100,pct)+'%'}}/></div>
 <div className="split-figs"><div><small>Trésorerie ponctuelle attendue</small><b>{euro(r.cash)}</b></div><div><small>Potentiel identifié</small><b>{euro(potential(d))} HT/an</b></div></div>
 <div className="foot"><small>Échéance du 30 juin 2027 · potentiel sur douze mois : non-facturé, contrats échus et contrôles F-gas. Une facture validée compte une fois dans la projection annuelle.</small><Proof keys={['unbilled','due','gas']}/></div>
 </section>
 <section className="card metric">
 <span className="label"><Wallet/>Argent à récupérer</span>
-<div className="kpi text-loss">{large(d.overdue_ttc)}</div>
+<div className="kpi text-loss"><Money value={d.overdue_ttc} large/></div>
 <span className="sub">Impayés échus TTC · {euro(d.overdue_ttc)} sur {n(d.overdue_count)} factures</span>
 <a className="btn primary self-start mt-2" href={q('/cash?tab=relances')}>Ouvrir les relances <ArrowUpRight size={16}/></a>
 <div className="foot"><small>Factures échues non réglées au 1er décembre 2026.</small><Proof keys={['overdue']}/></div>
@@ -42,7 +43,7 @@ return <>
 
 <div className="four">{tiles.map(({href,Icon,title,count,value,unit,tone})=><a key={title} href={q(href)} className="card tile">
 <span className="top"><span className="flex items-center gap-2"><Icon/>{title}</span><ArrowUpRight className="go"/></span>
-<strong className={tone==='loss'?'text-loss':''}>{euro(value)} <small>{unit}</small></strong><small>{n(count)} {count==1?'dossier':'dossiers'}</small></a>)}</div>
+<strong className={tone==='loss'?'text-loss':''}><Money value={value}/> <small>{unit}</small></strong><small>{n(count)} {count==1?'dossier':'dossiers'}</small></a>)}</div>
 <div className="-mt-4 flex justify-end"><Proof keys={['unbilled','overdue','warranty','due']}/></div>
 
 <section className="stack">

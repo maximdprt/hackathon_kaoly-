@@ -36,11 +36,11 @@
 /* 3 · Moteurs */
 .engines{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw}
 .engine{display:flex;flex-direction:column;gap:.9cqw}
-.engine svg{width:2.6cqw;height:2.6cqw;color:var(--accent);stroke-width:1.75}
+.engine svg{width:2.6cqw;height:2.6cqw;color:var(--ai);stroke-width:1.75}
 .engine h3{font-size:2.1cqw;line-height:1.2;font-weight:600}
 .engine p{font-size:1.4cqw;line-height:1.4;color:var(--muted)}
 .engine strong{font-size:1.45cqw;font-weight:600;color:var(--ink)}
-.band{background:var(--accent-soft);border:1px solid #cfe0f0;border-radius:.6cqw;padding:1.4cqw 2cqw;font-size:1.65cqw;display:flex;gap:1.2cqw;align-items:center}
+.band{background:var(--accent-soft);border:1px solid #CBD5E1;border-radius:.6cqw;padding:1.4cqw 2cqw;font-size:1.65cqw;display:flex;gap:1.2cqw;align-items:center}
 .band svg{width:2.2cqw;height:2.2cqw;color:var(--accent);flex:none}
 
 /* 4 · Démo */
@@ -50,7 +50,7 @@
 .facts dt{font-size:1.2cqw;color:var(--muted)}
 .facts dd{font-weight:600}
 .cta{align-self:start;display:inline-flex;align-items:center;gap:1cqw;background:var(--accent);color:white!important;font-size:2cqw;font-weight:600;padding:1.3cqw 2.4cqw;border-radius:.6cqw;text-decoration:none!important;transition:background-color .18s ease-out}
-.cta:hover{background:#154674}.cta svg{color:white;width:2cqw;height:2cqw}
+.cta:hover{background:#0F172A}.cta svg{color:white;width:2cqw;height:2cqw}
 
 /* 5 · SWOT */
 .swot{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0;flex:1;min-height:0;border-top:1px solid var(--line)}
@@ -84,7 +84,7 @@
 
 /* Barre basse */
 .footer{display:flex;align-items:center;gap:2cqw;padding:1.1cqw 6cqw 1.6cqw;font-size:1.15cqw;color:var(--muted);cursor:default}
-.brand{font-weight:600;color:var(--ink);font-size:1.35cqw}.brand span{color:var(--accent)}
+.brand{font-weight:600;color:var(--ink);font-size:1.35cqw;display:inline-flex;align-items:center;gap:.6cqw}.brand svg{height:1.6cqw;width:auto}.brand span{color:var(--accent)}
 .dots{display:flex;gap:.5cqw;margin:0 0 0 auto}
 .dots button{all:unset;cursor:pointer;width:2.2cqw;height:.4cqw;border-radius:.2cqw;background:#d5dae1;transition:background-color .18s ease-out}
 .dots button[aria-current="true"]{background:var(--accent)}

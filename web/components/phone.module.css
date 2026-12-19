@@ -20,9 +20,9 @@
   position: absolute;
   width: 3px;
   border-radius: 2px;
-  background: #1c222b;
+  background: #1E293B;
 }
-.device::before { left: -3px; top: 150px; height: 58px; box-shadow: 0 74px 0 #1c222b; }
+.device::before { left: -3px; top: 150px; height: 58px; box-shadow: 0 74px 0 #1E293B; }
 .device::after { right: -3px; top: 200px; height: 88px; }
 .split { height: min(844px, calc(100dvh - 196px)); min-height: 560px; }
 
@@ -140,7 +140,7 @@
 }
 .person > span:nth-child(2) { flex: 1; display: grid; line-height: 1.3; }
 .person small { font-size: 13px; }
-.person:hover { border-color: #9bbbd6; background: white; }
+.person:hover { border-color: #94A3B8; background: white; }
 
 /* Jours */
 .days { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; }
@@ -172,7 +172,7 @@
   min-height: 0;
   transition: border-color .15s ease-out, transform .15s ease-out;
 }
-.visit:hover { border-color: #9bbbd6; background: white; }
+.visit:hover { border-color: #94A3B8; background: white; }
 .visit:active { transform: scale(.985); }
 .slot { display: grid; line-height: 1.25; font-size: 13px; color: var(--muted); }
 .slot b { font-size: 17px; color: var(--ink); }
@@ -210,7 +210,7 @@
 .note { background: #fffaeb; color: #7a2e0e; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
 .timeline { display: grid; gap: 0; padding-left: 6px; }
 .timeline > div { position: relative; padding: 0 0 14px 20px; font-size: 14px; display: grid; }
-.timeline > div::before { content: ""; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: white; border: 2px solid #9bbbd6; }
+.timeline > div::before { content: ""; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: white; border: 2px solid #94A3B8; }
 .timeline > div::after { content: ""; position: absolute; left: 4px; top: 18px; bottom: 0; width: 1px; background: var(--line); }
 .timeline > div:last-child::after { display: none; }
 
@@ -237,13 +237,13 @@
   transition: background-color .15s ease-out, transform .12s ease-out;
 }
 .primary svg { color: white; }
-.primary:hover { background: #154674; }
+.primary:hover { background: #0F172A; }
 .primary:active:not(:disabled) { transform: scale(.98); }
 .ghost { min-height: 52px; border-radius: 14px; font-size: 16px; border: 1.5px solid var(--accent); background: white; }
 .quiet { min-height: 48px; border-radius: 12px; font-size: 15px; border-color: var(--line); background: white; }
 
 .empty { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 28px 12px; color: var(--muted); font-size: 15px; }
-.empty svg { width: 28px; height: 28px; color: #9bbbd6; }
+.empty svg { width: 28px; height: 28px; color: #94A3B8; }
 .skeleton { height: 112px; border-radius: 16px; background: #eceff3; animation: shimmer 1.2s ease-in-out infinite alternate; }
 @keyframes shimmer { to { opacity: .45; } }
 
@@ -288,13 +288,13 @@
   border-radius: 50%;
   border: none;
   background: var(--accent);
-  box-shadow: 0 10px 24px -10px rgb(31 95 153 / .7);
+  box-shadow: 0 10px 24px -10px rgb(59 84 112 / .7);
   transition: transform .15s ease-out, background-color .15s ease-out;
 }
-.mic:hover { background: #154674; }
+.mic:hover { background: #0F172A; }
 .mic:active:not(:disabled) { transform: scale(.95); }
 .mic svg { width: 34px; height: 34px; color: white; position: relative; z-index: 1; }
-.mic.live { background: #154674; }
+.mic.live { background: #0F172A; }
 .mic.live::before, .mic.live::after {
   content: "";
   position: absolute;
@@ -336,7 +336,7 @@
 .spin { animation: turn .9s linear infinite; color: var(--accent); }
 @keyframes turn { to { rotate: 360deg; } }
 .typing { display: inline-flex; gap: 4px; padding: 4px 0; }
-.typing i { width: 7px; height: 7px; border-radius: 50%; background: #9bbbd6; animation: blink 1.1s ease-in-out infinite; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: #94A3B8; animation: blink 1.1s ease-in-out infinite; }
 .typing i:nth-child(2) { animation-delay: .15s; }
 .typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes blink { 50% { opacity: .3; transform: translateY(-2px); } }
@@ -403,3 +403,55 @@
 .flag > span { flex: 1; min-width: 0; }
 .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; }
 .docHead b { font-size: 17px; }
+
+/* ---------- Charte nuit → cyan : l'humain en nuit, l'IA en cyan (DESIGN.md) ---------- */
+.avatar, .day[aria-pressed="true"], .primary, .bubbleOut { background: var(--ink); border-color: var(--ink); }
+.primary:hover { background: var(--ink-2); }
+.ghost { border-color: var(--ink); color: var(--ink); }
+/* Action confiée à l'IA : préparer le bon */
+.aiBtn { background: var(--ai); border-color: var(--ai); color: var(--ink); }
+.aiBtn svg { color: var(--ink); }
+.aiBtn:hover { background: var(--ai-light); }
+.aiBtn:disabled { background: var(--sunken); border-color: var(--line); color: var(--muted); opacity: 1; cursor: not-allowed; }
+/* Gros bouton micro central, cyan : l'IA écoute */
+.mic { width: 96px; height: 96px; min-height: 96px; background: radial-gradient(circle at 35% 30%, #22D3EE, #06B6D4 55%, #0891B2); box-shadow: 0 12px 28px -10px rgb(6 182 212 / .75), inset 0 1px 0 rgb(255 255 255 / .35); }
+.mic:hover, .mic.live { background: radial-gradient(circle at 35% 30%, #67E8F9, #22D3EE 55%, #06B6D4); }
+.mic.live::before, .mic.live::after { border-color: var(--ai); }
+.mic svg { width: 38px; height: 38px; }
+.wave i { background: var(--ai); }
+.micLabel span, .spin { color: var(--ai-ink); }
+.spin { color: var(--ai); }
+.stepDone svg, .stamp svg, .sentList svg { color: var(--ai); }
+/* Bon rempli par l'IA : bord cyan, champs qui se remplissent un à un avec un éclat cyan */
+.doc { border-color: var(--ai-line); box-shadow: 0 10px 28px -18px rgb(6 182 212 / .6); }
+.docHead > svg { color: var(--ai); }
+.aiTag { justify-self: start; display: inline-flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--ai-ink); background: var(--ai-tint); border-radius: 99px; padding: 1px 8px; box-shadow: inset 0 0 0 1px var(--ai-line); }
+.fields dd { border-radius: 6px; margin: -2px -6px; padding: 2px 6px; animation: fill .9s var(--ease) both; }
+.fields dt { animation: rise .3s var(--ease) both; }
+.fields dd:nth-of-type(1), .fields dt:nth-of-type(1) { animation-delay: .05s; }
+.fields dd:nth-of-type(2), .fields dt:nth-of-type(2) { animation-delay: .17s; }
+.fields dd:nth-of-type(3), .fields dt:nth-of-type(3) { animation-delay: .29s; }
+.fields dd:nth-of-type(4), .fields dt:nth-of-type(4) { animation-delay: .41s; }
+.fields dd:nth-of-type(5), .fields dt:nth-of-type(5) { animation-delay: .53s; }
+.fields dd:nth-of-type(6), .fields dt:nth-of-type(6) { animation-delay: .65s; }
+.fields dd:nth-of-type(7), .fields dt:nth-of-type(7) { animation-delay: .77s; }
+.fields dd:nth-of-type(8), .fields dt:nth-of-type(8) { animation-delay: .89s; }
+@keyframes fill { 0% { opacity: 0; background: var(--ai-tint); box-shadow: 0 0 0 1px var(--ai-line); } 35% { opacity: 1; background: var(--ai-tint); box-shadow: 0 0 0 1px var(--ai-line); } 100% { background: transparent; box-shadow: none; } }
+.warranty { background: var(--ai-tint); box-shadow: inset 0 0 0 1px var(--ai-line); }
+.warranty b { color: var(--ai-ink); }
+.flag > svg { color: var(--slate); }
+.warranty > svg { color: var(--ai); }
+/* Envoyé : coche cyan qui se dessine */
+.doneIcon { background: var(--ai-tint); box-shadow: inset 0 0 0 1px var(--ai-line); }
+.doneIcon svg { color: var(--ai); }
+.doneIcon svg path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw .5s .25s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fields dd, .fields dt { animation: none; }
+  .doneIcon svg path { stroke-dashoffset: 0; animation: none; }
+}
+.avatarSoft { background: var(--sunken); border: 1px solid var(--line); color: var(--ink); }
+.avatarLogo { background: white; border: 1px solid var(--line); }
+.avatarLogo svg { width: auto; height: 14px; }
+/* L'assistant qui remplit le bon : c'est l'IA */
+.avatarAi { background: var(--ai-tint); border: 1px solid var(--ai-line); color: var(--ai-ink); }

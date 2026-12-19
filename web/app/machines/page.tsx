@@ -25,7 +25,7 @@ const outLate='?'+new URLSearchParams({...(s?{site:s}:{}),contrat:'hors',retard:
 return <>
 <PageHero art="machines" eyebrow="Parc machines" title="Parc machines et F-gas" sub={<>{n(sum?.subject_ge5t)} machines soumises au contrôle d’étanchéité · {siteName(key)}</>}/>
 
-<section className="card soft flex flex-col gap-3 border-[#c9dcee]" aria-label="Synthèse F-gas">
+<section className="card soft flex flex-col gap-3 border-[#CBD5E1]" aria-label="Synthèse F-gas">
   <div className="flex flex-wrap items-start gap-3">
     <Info className="mt-1 shrink-0" size={20} aria-hidden/>
     <div className="flex-1 min-w-[260px]">

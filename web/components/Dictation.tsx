@@ -91,7 +91,7 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
       <p>J’ai rempli le bon à partir de ton {spoken>0?'vocal':'message'}.</p>
       <div className={s.docHead}>
         <FileText/>
-        <span><b>Bon d’intervention</b><small>{[label(VISIT_TYPE,b.visit_type),siteName(b.site),ddmm(b.visit_date)].filter(Boolean).join(' · ')}</small></span>
+        <span><b>Bon d’intervention</b><small>{[label(VISIT_TYPE,b.visit_type),siteName(b.site),ddmm(b.visit_date)].filter(Boolean).join(' · ')}</small><span className={s.aiTag}>✦ Rempli par l’IA</span></span>
         <a className={s.src} href={'/source/scheduled_interventions/'+encodeURIComponent(job.planned_id)} target="_blank" rel="noreferrer"><Link2/>Source</a>
       </div>
       <dl className={s.fields}>
@@ -131,7 +131,7 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
       </label>
       {demo&&!text&&<button className={s.quiet} disabled={live||busy} onClick={()=>write(example)}>Utiliser le texte de Manon</button>}
       <div className={s.dock}>
-        {ready?<button disabled={busy||live||!text.trim()} className={s.primary} onClick={submit}>Préparer mon bon</button>:<p className={s.muted}>La préparation automatique est momentanément indisponible.</p>}
+        {ready?<button disabled={busy||live||!text.trim()} className={s.primary+' '+s.aiBtn} onClick={submit}>Préparer mon bon</button>:<p className={s.muted}>La préparation automatique est momentanément indisponible.</p>}
       </div>
     </>}
   </>
