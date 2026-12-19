@@ -1,0 +1,345 @@
+{
+ "unbilled_12m": {
+  "value": 137338.39,
+  "unit": "EUR",
+  "label_en": "Work done but never invoiced (12 months)",
+  "calc": "v_unbilled_priced, visits since 2025-12-01",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "missed_warranty_year": {
+  "value": 19506.9822,
+  "unit": "EUR/year",
+  "label_en": "Manufacturer warranties missed per year",
+  "calc": "36,128 € × 365 / claim span",
+  "source": "data contract §12 + Brévane database, docs/business-plan.py"
+ },
+ "fgas_overdue_revenue": {
+  "value": 568480,
+  "unit": "EUR/year",
+  "label_en": "F-gas leak checks never offered",
+  "calc": "3,553 machines × avg price",
+  "source": "Brévane price grid 2026"
+ },
+ "renewals_lost": {
+  "value": 144380,
+  "unit": "EUR/year",
+  "label_en": "Express-renewal contracts lost",
+  "calc": "expired, not renewed, 12 months",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "quotes_fast_accept": {
+  "value": 0.4219,
+  "unit": "ratio",
+  "label_en": "Quotes accepted when sent within 2 days",
+  "calc": "accepted / decided, sent ≤ 2 days",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "quotes_slow_accept": {
+  "value": 0.3199,
+  "unit": "ratio",
+  "label_en": "Quotes accepted when sent later",
+  "calc": "accepted / decided, sent > 2 days",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "value_central": {
+  "value": 325733.5841,
+  "unit": "EUR/year",
+  "label_en": "Extra operating profit for Brévane, year 1 (central)",
+  "calc": "sum of section 1.3",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "value_prudent": {
+  "value": 97570.6349,
+  "unit": "EUR/year",
+  "label_en": "Extra operating profit, prudent case",
+  "calc": "section 1.3",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "value_high": {
+  "value": 541985.095,
+  "unit": "EUR/year",
+  "label_en": "Extra operating profit, high case",
+  "calc": "section 1.3",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "target_share_central": {
+  "value": 0.3257,
+  "unit": "ratio",
+  "label_en": "Share of the €1M/year safeguard target",
+  "calc": "value_central / 1,000,000",
+  "source": "safeguard procedure"
+ },
+ "cash_once": {
+  "value": 45026.3208,
+  "unit": "EUR",
+  "label_en": "Cash freed once (Lyon invoices like Paris)",
+  "calc": "Lyon TTC × 15 days / 365",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "terrain_price_month": {
+  "value": 1400.0,
+  "unit": "EUR/month",
+  "label_en": "Terrain plan, monthly price (62 technicians)",
+  "calc": "ceil100(full cost / 12 / (1 − 70 %))",
+  "source": "docs/business-plan.py tiers()"
+ },
+ "terrain_setup": {
+  "value": 2600.0,
+  "unit": "EUR",
+  "label_en": "Terrain plan, one-time setup",
+  "calc": "5 engineer days × 342 € × 1.5",
+  "source": "Michael Page 2027 + CCI Paris IDF 2026"
+ },
+ "terrain_cost_month": {
+  "value": 417.8718,
+  "unit": "EUR/month",
+  "label_en": "Terrain plan, our full cost per month",
+  "calc": "infra + AI + SMS + email + support, +20 % safety",
+  "source": "public prices, see business-plan.md §8"
+ },
+ "terrain_gross_margin": {
+  "value": 0.7015,
+  "unit": "ratio",
+  "label_en": "Terrain plan, gross margin",
+  "calc": "1 − full cost / recurring revenue",
+  "source": "docs/business-plan.py"
+ },
+ "terrain_value_central": {
+  "value": 68669.195,
+  "unit": "EUR/year",
+  "label_en": "Terrain plan, value for Brévane (central)",
+  "calc": "levers covered by the plan",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "terrain_roi_central": {
+  "value": 3.5396,
+  "unit": "x",
+  "label_en": "Terrain plan, value / year-1 fee",
+  "calc": "value_central / (setup + 12 months + success fee)",
+  "source": "docs/business-plan.py"
+ },
+ "pilotage_price_month": {
+  "value": 2900.0,
+  "unit": "EUR/month",
+  "label_en": "Pilotage plan, monthly price (62 technicians)",
+  "calc": "ceil100(full cost / 12 / (1 − 70 %))",
+  "source": "docs/business-plan.py tiers()"
+ },
+ "pilotage_setup": {
+  "value": 5200.0,
+  "unit": "EUR",
+  "label_en": "Pilotage plan, one-time setup",
+  "calc": "10 engineer days × 342 € × 1.5",
+  "source": "Michael Page 2027 + CCI Paris IDF 2026"
+ },
+ "pilotage_cost_month": {
+  "value": 857.4711,
+  "unit": "EUR/month",
+  "label_en": "Pilotage plan, our full cost per month",
+  "calc": "infra + AI + SMS + email + support, +20 % safety",
+  "source": "public prices, see business-plan.md §8"
+ },
+ "pilotage_gross_margin": {
+  "value": 0.7043,
+  "unit": "ratio",
+  "label_en": "Pilotage plan, gross margin",
+  "calc": "1 − full cost / recurring revenue",
+  "source": "docs/business-plan.py"
+ },
+ "pilotage_value_central": {
+  "value": 236058.8876,
+  "unit": "EUR/year",
+  "label_en": "Pilotage plan, value for Brévane (central)",
+  "calc": "levers covered by the plan",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "pilotage_roi_central": {
+  "value": 5.9015,
+  "unit": "x",
+  "label_en": "Pilotage plan, value / year-1 fee",
+  "calc": "value_central / (setup + 12 months + success fee)",
+  "source": "docs/business-plan.py"
+ },
+ "croissance_price_month": {
+  "value": 3600.0,
+  "unit": "EUR/month",
+  "label_en": "Croissance plan, monthly price (62 technicians)",
+  "calc": "ceil100(full cost / 12 / (1 − 70 %))",
+  "source": "docs/business-plan.py tiers()"
+ },
+ "croissance_setup": {
+  "value": 7700.0,
+  "unit": "EUR",
+  "label_en": "Croissance plan, one-time setup",
+  "calc": "15 engineer days × 342 € × 1.5",
+  "source": "Michael Page 2027 + CCI Paris IDF 2026"
+ },
+ "croissance_cost_month": {
+  "value": 1060.9822,
+  "unit": "EUR/month",
+  "label_en": "Croissance plan, our full cost per month",
+  "calc": "infra + AI + SMS + email + support, +20 % safety",
+  "source": "public prices, see business-plan.md §8"
+ },
+ "croissance_gross_margin": {
+  "value": 0.7714,
+  "unit": "ratio",
+  "label_en": "Croissance plan, gross margin",
+  "calc": "1 − full cost / recurring revenue",
+  "source": "docs/business-plan.py"
+ },
+ "croissance_value_central": {
+  "value": 325733.5841,
+  "unit": "EUR/year",
+  "label_en": "Croissance plan, value for Brévane (central)",
+  "calc": "levers covered by the plan",
+  "source": "Brévane database, docs/business-plan.py"
+ },
+ "croissance_roi_central": {
+  "value": 5.1376,
+  "unit": "x",
+  "label_en": "Croissance plan, value / year-1 fee",
+  "calc": "value_central / (setup + 12 months + success fee)",
+  "source": "docs/business-plan.py"
+ },
+ "croissance_success_fee": {
+  "value": 0.1,
+  "unit": "ratio",
+  "label_en": "Success fee on new money only (Croissance)",
+  "calc": "unbilled recovered + warranty credits + renewed contracts",
+  "source": "founder decision"
+ },
+ "croissance_success_eur": {
+  "value": 12502.2827,
+  "unit": "EUR/year",
+  "label_en": "Success fee paid by Brévane, year 1 (central)",
+  "calc": "10 % × new money",
+  "source": "docs/business-plan.py"
+ },
+ "ai_cost_per_report": {
+  "value": 0.0302,
+  "unit": "EUR",
+  "label_en": "AI cost per job report (Claude Sonnet 5.5)",
+  "calc": "7,600 in × $2/M + 1,500 out × $10/M, $1 = €1",
+  "source": "platform.claude.com pricing"
+ },
+ "engineer_day_cost": {
+  "value": 342.1157,
+  "unit": "EUR/day",
+  "label_en": "Loaded engineer day",
+  "calc": "55k € × 1.428 / 1,607 h × 7 h",
+  "source": "Michael Page 2027, CCI Paris IDF 2026"
+ },
+ "plan_2027_clients": {
+  "value": 4,
+  "unit": "clients",
+  "label_en": "Customers at end of 2027",
+  "calc": "H_CLIENTS_END2",
+  "source": "assumption"
+ },
+ "plan_2027_arr": {
+  "value": 142102.2827,
+  "unit": "EUR",
+  "label_en": "ARR at end of 2027",
+  "calc": "clients × mix-weighted ARR",
+  "source": "docs/business-plan.py plan2()"
+ },
+ "plan_2027_ebitda": {
+  "value": -104957.8619,
+  "unit": "EUR",
+  "label_en": "Operating result 2027",
+  "calc": "revenue − costs",
+  "source": "docs/business-plan.py plan2()"
+ },
+ "plan_2028_clients": {
+  "value": 12,
+  "unit": "clients",
+  "label_en": "Customers at end of 2028",
+  "calc": "H_CLIENTS_END2",
+  "source": "assumption"
+ },
+ "plan_2028_arr": {
+  "value": 426306.848,
+  "unit": "EUR",
+  "label_en": "ARR at end of 2028",
+  "calc": "clients × mix-weighted ARR",
+  "source": "docs/business-plan.py plan2()"
+ },
+ "plan_2028_ebitda": {
+  "value": -121007.5582,
+  "unit": "EUR",
+  "label_en": "Operating result 2028",
+  "calc": "revenue − costs",
+  "source": "docs/business-plan.py plan2()"
+ },
+ "plan_2029_clients": {
+  "value": 28,
+  "unit": "clients",
+  "label_en": "Customers at end of 2029",
+  "calc": "H_CLIENTS_END2",
+  "source": "assumption"
+ },
+ "plan_2029_arr": {
+  "value": 994715.9788,
+  "unit": "EUR",
+  "label_en": "ARR at end of 2029",
+  "calc": "clients × mix-weighted ARR",
+  "source": "docs/business-plan.py plan2()"
+ },
+ "plan_2029_ebitda": {
+  "value": 82777.1046,
+  "unit": "EUR",
+  "label_en": "Operating result 2029",
+  "calc": "revenue − costs",
+  "source": "docs/business-plan.py plan2()"
+ },
+ "arr_per_client": {
+  "value": 35525.5707,
+  "unit": "EUR/year",
+  "label_en": "Recurring revenue per customer (tier mix)",
+  "calc": "25 % Terrain, 50 % Pilotage, 25 % Croissance",
+  "source": "docs/business-plan.py"
+ },
+ "sam_arr": {
+  "value": 7851151.1181,
+  "unit": "EUR/year",
+  "label_en": "Addressable recurring revenue, France (221 firms ≥ 20 staff)",
+  "calc": "221 × ARR per client",
+  "source": "SNEFCCA/Xerfi 2026 via Refindustry"
+ },
+ "market_firms": {
+  "value": 2600,
+  "unit": "firms",
+  "label_en": "Refrigeration & HVAC contractors in France",
+  "calc": "published",
+  "source": "SNEFCCA/Xerfi 2026 via Refindustry"
+ },
+ "market_revenue": {
+  "value": 6870000000.0,
+  "unit": "EUR",
+  "label_en": "Sector revenue, France 2025",
+  "calc": "published",
+  "source": "SNEFCCA/Xerfi 2026 via Refindustry"
+ },
+ "raise_amount": {
+  "value": 250000.0,
+  "unit": "EUR",
+  "label_en": "Pre-seed raise",
+  "calc": "18-month burn × 1.25, rounded up to 50k",
+  "source": "docs/business-plan.py plan2()"
+ },
+ "pre_money": {
+  "value": 1416666.6667,
+  "unit": "EUR",
+  "label_en": "Pre-money valuation",
+  "calc": "raise × 85 % / 15 %",
+  "source": "comparables: PitchBook Q1 2026 median €6M"
+ },
+ "kaoly_share": {
+  "value": 0.15,
+  "unit": "ratio",
+  "label_en": "Kaoly distribution partnership: share of first-year recurring revenue",
+  "calc": "per customer brought by Kaoly",
+  "source": "proposal"
+ }
+}

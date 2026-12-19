@@ -1,7 +1,7 @@
 # Sentinel · Pitch (finale Kaoly, 19/12/2026, 19:00)
 
 > **3 minutes de pitch + 2 minutes de questions, en anglais, à deux voix (Maxim · Corentin).**
-> Chaque chiffre vient de `docs/pitch-numbers.json`, que `python docs/business-plan.py` régénère à partir de la base Brévane et de prix publics sourcés (détail dans `docs/business-plan.md` § 8).
+> Slides : https://brevane-os.vercel.app/pitch (flèches, N = notes du présentateur avec ce texte, F = plein écran). Chaque chiffre vient de `docs/pitch-numbers.json`, que `python docs/business-plan.py` régénère à partir de la base Brévane et de prix publics sourcés (détail dans `docs/business-plan.md` § 8).
 
 ## Déroulé
 

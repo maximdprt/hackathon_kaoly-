@@ -34,15 +34,15 @@ export default function Deck({slides}:{slides:Slide[]}){
   const before=slides.slice(0,i).reduce((t,x)=>t+x.seconds,0),total=slides.reduce((t,x)=>t+x.seconds,0)
 
   // Un clic sur la slide avance, sauf sur un lien, un bouton ou un détail.
-  const click=(e:React.MouseEvent)=>{if((e.target as HTMLElement).closest('a,button,details,summary'))return;go(i+1)}
+  const click=(e:React.MouseEvent)=>{if((e.target as HTMLElement).closest('a,button,details,summary,video'))return;go(i+1)}
 
   return <div className={s.screen}>
-    <p className={s.rotate} aria-hidden><Smartphone/>Tournez le téléphone pour voir le pitch en grand.</p>
+    <p className={s.rotate} aria-hidden><Smartphone/>Turn your phone to see the pitch full size.</p>
     <section className={s.stage} onClick={click} aria-roledescription="présentation" aria-label={`Slide ${i+1} sur ${slides.length} : ${slide.title}`}>
       <div key={i} className={s.slide}>{slide.body}</div>
       <footer className={s.footer} onClick={e=>e.stopPropagation()}>
         <span className={s.brand}><Logo size={18}/>Sentinel</span>
-        <span>Chiffres calculés en direct sur la base Brévane · données au 1er décembre 2026</span>
+        <span>Brévane figures computed live on its database · data as of 1 Dec 2026</span>
         <nav className={s.dots} aria-label="Slides">{slides.map((x,k)=><button key={k} aria-label={`Aller à la slide ${k+1} : ${x.title}`} aria-current={k===i} onClick={()=>go(k)}/>)}</nav>
         <button className={s.nav} onClick={()=>go(i-1)} disabled={i===0} aria-label="Slide précédente"><ChevronLeft/></button>
         <span className={s.count} aria-live="polite">{i+1} / {slides.length}</span>
