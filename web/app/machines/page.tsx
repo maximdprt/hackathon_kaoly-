@@ -4,6 +4,7 @@ import {Props,Params,scope,n,euro,date,siteName} from '@/lib/format'
 import {readMachines} from '@/lib/queries/machines'
 import Pager,{pageNumber} from '@/components/Pager'
 import Sql from '@/components/machines/Sql'
+import PageHero,{Empty} from '@/components/PageHero'
 
 export const metadata:Metadata={title:'Parc machines et F-gas · Brévane OS'}
 
@@ -22,10 +23,7 @@ const filtered=!!(gas||late!==null||contract!==null)
 const outLate='?'+new URLSearchParams({...(s?{site:s}:{}),contrat:'hors',retard:'1'})
 
 return <>
-<div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-  <h1>Parc machines et F-gas</h1>
-  <small>{n(sum?.subject_ge5t)} machines soumises au contrôle d’étanchéité · {siteName(key)}</small>
-</div>
+<PageHero art="machines" eyebrow="Parc machines" title="Parc machines et F-gas" sub={<>{n(sum?.subject_ge5t)} machines soumises au contrôle d’étanchéité · {siteName(key)}</>}/>
 
 <section className="card soft flex flex-col gap-3 border-[#c9dcee]" aria-label="Synthèse F-gas">
   <div className="flex flex-wrap items-start gap-3">
@@ -85,7 +83,7 @@ return <>
     </tr>)}</tbody>
   </table>
   </div>
-  {!rows.length&&<p className="p-4">Aucune machine ne correspond à ces filtres.</p>}
+  {!rows.length&&<Empty art="machines" title="Aucune machine ne correspond à ces filtres."/>}
   {total>50&&<div className="px-4 py-3 border-t border-line"><Pager p={{...kept,page:String(page)}} total={total}/></div>}
 </section>
 </>}

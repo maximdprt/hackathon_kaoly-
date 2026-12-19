@@ -8,6 +8,7 @@ import Run from '@/components/Run'
 import Decision from '@/components/Decision'
 import {AgentIcon} from '@/components/AgentIcon'
 import Pager,{pageNumber} from '@/components/Pager'
+import PageHero,{Empty} from '@/components/PageHero'
 const day=(v:unknown)=>new Date(String(v instanceof Date?v.toISOString():v)).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long',year:'numeric'})
 const SOURCES=[['Interventions',Wrench],['Pièces',Package],['Factures',ReceiptText],['Contrats',FileText],['Parc machines',Thermometer],['Courriels, appels',Mail]] as const
 const PITCH=46,ROW=40
@@ -28,10 +29,7 @@ const groups:{day:string,items:typeof rows}[]=[]
 for(const a of rows){const d=day(a.created_at),g=groups.at(-1);if(g?.day===d)g.items.push(a);else groups.push({day:d,items:[a]})}
 const agents=Object.keys(AGENT),H=(agents.length-1)*PITCH+ROW
 return <>
-<div className="flex flex-wrap items-end justify-between gap-4">
-<div><h1 className="text-[30px]! tracking-tight">Journal des agents IA</h1><p className="mt-1 text-[15px] text-muted">{s?siteName(s)+' · ':''}Chaque action est préparée par un agent, rien ne part sans validation humaine.</p></div>
-<Run site={s} agent={agent||undefined}/>
-</div>
+<PageHero art="agents" eyebrow="Agents IA" title="Journal des agents IA" sub={<>{s?siteName(s)+' · ':''}Chaque action est préparée par un agent, rien ne part sans validation humaine.</>}><Run site={s} agent={agent||undefined}/></PageHero>
 <section aria-label="Compteurs" className="grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-white shadow-[0_1px_2px_rgb(16_24_40/.04)] md:grid-cols-3 xl:grid-cols-6">
 {tiles.map(([l,v,sub,tone])=><div key={l} className="border-line px-5 py-4 [&:not(:last-child)]:border-b md:border-r xl:border-b-0">
 <p className="text-[13px] text-muted">{l}</p>
@@ -50,7 +48,7 @@ return <>
 <div className="space-y-6 bg-[#fafbfc] p-3 sm:p-5">
 {groups.map(g=><div key={g.day} className="space-y-3"><h3 className="flex items-center gap-3 text-[13px]! font-medium! text-muted"><span className="first-letter:uppercase">{g.day}</span><span className="h-px flex-1 bg-line"/><span className="tabular-nums">{n(g.items.length)}</span></h3>
 {g.items.map(a=><Decision key={a.id} a={a}/>)}</div>)}
-{!rows.length&&<div className="rounded-xl border border-dashed border-line bg-white px-6 py-10 text-center"><p className="font-medium">Aucune action pour cette sélection.</p><a href={link({})} className="mt-2 inline-block text-sm">Voir toutes les actions</a></div>}
+{!rows.length&&<div className="rounded-xl border border-dashed border-line bg-white"><Empty art="agents" title="Aucune action pour cette sélection."><a href={link({})} className="text-sm">Voir toutes les actions</a></Empty></div>}
 <Pager p={p} total={Number(rows[0]?.total)}/>
 </div>
 </section>

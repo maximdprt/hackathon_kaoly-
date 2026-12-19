@@ -10,6 +10,7 @@ import Overdue from '@/components/cash/Overdue'
 import Warranty from '@/components/cash/Warranty'
 import {href} from '@/components/cash/ui'
 import {KanbanSquare,ReceiptText,Mail,ShieldCheck} from 'lucide-react'
+import PageHero from '@/components/PageHero'
 const tabs={flux:{label:'Pipeline',icon:KanbanSquare,count:''},facturation:{label:'Non facturé',icon:ReceiptText,count:'unbilled_count'},relances:{label:'Impayés',icon:Mail,count:'overdue_count'},garanties:{label:'Garanties',icon:ShieldCheck,count:'still_open'}}
 type Tab=keyof typeof tabs
 export default async function Cash({searchParams}:Props){
@@ -21,10 +22,7 @@ const content=tab==='flux'?pipeline(s).then(r=><Board {...r} site={s}/>)
 const [all,body,w]=await Promise.all([indicators(),content,tab==='garanties'?warranties(s):null])
 const d=all[s||'groupe']
 return <>
-<div className="flex flex-wrap items-end justify-between gap-4">
-<div><h1>Cash</h1><p className="mt-1 text-sm text-muted">Facturation, impayés et garanties · {siteName(s??'')} · données au 1er décembre 2026</p></div>
-<Run site={s} agent={tab==='flux'?undefined:tab}/>
-</div>
+<PageHero art="cash" eyebrow="Trésorerie" title="Cash" sub={<>Facturation, impayés et garanties · {siteName(s??'')} · données au 1er décembre 2026</>}><Run site={s} agent={tab==='flux'?undefined:tab}/></PageHero>
 <Strip d={d} site={s}/>
 <div role="navigation" aria-label="Vues de l’écran Cash" className="-mb-2 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none]">
 {(Object.keys(tabs) as Tab[]).map(k=>{const t=tabs[k],on=k===tab

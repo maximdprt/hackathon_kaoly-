@@ -22,7 +22,7 @@ export default function Offer({team,visits,reminders,potential}:{team:number,vis
         </ul>
         <div className={s.actions}><button className={s.print} onClick={()=>window.print()}><Printer size={16}/>Imprimer l’offre</button></div>
       </div>
-      <img src="/illustrations/hero-brevane.webp" alt="" width={1400} height={787} fetchPriority="high"/>
+      <img src="/illustrations/2.5d/contrat.svg" alt="" width={703} height={444} fetchPriority="high"/>
     </section>
 
     <section className={s.price} aria-label="Proposition commerciale hors taxes">

@@ -20,7 +20,7 @@ return <>
 <section className="card welcome">
 <div><h1>Bonjour, Marion</h1><p className="date">{today[0].toUpperCase()+today.slice(1)} · {s?'Agence de '+siteName(s):'Groupe, Paris et Lyon'}</p>
 <div className="summary"><span className="badge pending">{n(r.pending)} décisions en attente</span><span className="badge loss">{large(d.overdue_ttc)} d’impayés échus</span><span className="badge">{large(potential(d))} de potentiel par an</span></div></div>
-<img src="/illustrations/hero-brevane.webp" alt="" width={302} height={170} fetchPriority="high"/>
+<img src="/illustrations/2.5d/cockpit.webp" alt="" width={900} height={476} fetchPriority="high"/>
 </section>
 
 <div className="hero-kpis">

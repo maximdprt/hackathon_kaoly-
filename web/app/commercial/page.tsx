@@ -4,6 +4,7 @@ import {Props,scope,n,date,siteName} from '@/lib/format'
 import {CONTRACT_TIER,label} from '@/lib/labels'
 import {campaigns} from '@/lib/queries/commercial'
 import Campaign,{Targets,Target,money,type Letter} from '@/components/commercial/Campaign'
+import PageHero from '@/components/PageHero'
 
 export const metadata:Metadata={title:'Commercial · Brévane OS'}
 
@@ -36,8 +37,7 @@ r.bucket==='echu'
 const shown=(total:number,len:number)=>len<total?`${n(len)} premiers sur ${n(total)}`:n(total)
 
 return <>
-<div className="flex flex-col gap-1"><h1 className="!text-[32px]">Commercial</h1>
-<p className="text-[16px] text-[var(--muted)]">Campagnes préparées par les agents IA, à valider avant envoi · {siteName(s??'')}</p></div>
+<PageHero art="commercial" eyebrow="Campagnes" title="Commercial" sub={<>Campagnes préparées par les agents IA, à valider avant envoi · {siteName(s??'')}</>}/>
 
 <div className="three !gap-5 items-stretch">
 <Campaign agent="fgas" site={s} icon={<ShieldCheck size={24} aria-hidden/>} title="Mise en conformité F-gas"
