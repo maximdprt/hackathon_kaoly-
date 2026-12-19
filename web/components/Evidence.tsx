@@ -21,6 +21,6 @@ return <span className={'group/ev relative inline-flex shrink-0 whitespace-nowra
 <span className="sr-only">. {k.why}{note?<> {note}</>:null}</span>
 </span>
 <span role="tooltip" aria-hidden className="pointer-events-none invisible absolute top-full left-1/2 z-50 mt-2 w-60 -translate-x-1/2 rounded-[var(--radius-sm)] bg-[var(--ink)] px-3 py-2 text-left text-xs font-normal leading-relaxed text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover/ev:visible group-hover/ev:opacity-100 group-focus-within/ev:visible group-focus-within/ev:opacity-100 normal-case tracking-normal whitespace-normal">
-<b className="block font-semibold">{k.label}</b>{k.why}{note&&<span className="mt-1 block text-[#CBD5E1]">{note}</span>}
+<b className="block font-semibold">{k.label}</b>{k.why}{note&&<span className="mt-1 block text-[var(--accent-line)]">{note}</span>}
 </span>
 </span>}

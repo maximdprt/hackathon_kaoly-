@@ -51,8 +51,8 @@ return <>
 <div role="navigation" aria-label="Vues de l’écran Cash" className="-mb-2 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none]">
 {(Object.keys(tabs) as Tab[]).map(k=>{const t=tabs[k],on=k===tab
 return <a key={k} href={href(k==='facturation'?null:k,s)} aria-current={on?'page':undefined}
-className={'-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap hover:no-underline! '+(on?'border-accent text-accent':'border-transparent text-[#64748B]! hover:text-[#0F172A]!')}>
-<t.icon size={16} aria-hidden/>{t.label}{t.count&&<span className={'rounded-full px-1.5 text-xs tabular-nums '+(on?'bg-[#F1F5F9]':'bg-[#f1f3f5]')}>{n(d[t.count])}</span>}</a>})}
+className={'-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap hover:no-underline! '+(on?'border-accent text-accent':'border-transparent text-[var(--muted)]! hover:text-[var(--ink)]!')}>
+<t.icon size={16} aria-hidden/>{t.label}{t.count&&<span className={'rounded-full px-1.5 text-xs tabular-nums '+(on?'bg-[var(--sunken)]':'bg-[var(--sunken)]')}>{n(d[t.count])}</span>}</a>})}
 </div>
 {data.kind==='flux'?<Board lines={data.lines} queue={data.queue} site={s}/>:<section id="liste" className="grid gap-3" aria-label={tabs[data.kind].label}>
 <Filters base={base} p={p} groups={G[data.kind]} search={data.kind==='garanties'?'Client, pièce, marque':data.kind==='relances'?'Client, n° de facture':'Client, technicien'}/>

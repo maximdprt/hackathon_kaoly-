@@ -47,11 +47,11 @@ return <>
 </form>
 <div className="overflow-x-auto">
 <table className="w-full text-sm border-collapse">
-  <thead className="bg-[#F8FAFC] text-left text-xs text-muted">
+  <thead className="bg-[var(--subtle)] text-left text-xs text-muted">
     <tr>{['Machine','Client','Marque','Gaz · t CO2eq','Prochain contrôle','Contrat'].map((h,i)=>
       <th key={h} scope="col" className={'px-4 py-2.5 font-medium whitespace-nowrap '+(i===3?'text-right':'')}>{h}</th>)}</tr>
   </thead>
-  <tbody>{rows.map(r=><tr key={r.equipment_id} className="border-t border-[var(--line-soft)] hover:bg-[#F8FAFC]">
+  <tbody>{rows.map(r=><tr key={r.equipment_id} className="border-t border-[var(--line-soft)] hover:bg-[var(--subtle)]">
     <td className="px-4 py-2.5"><a href={'/machines/'+encodeURIComponent(r.equipment_id)} className="font-medium">{r.equipment_type||'Machine'}</a><div className="text-xs text-muted">{r.equipment_id} · {siteName(r.site)}{r.age_years==null?'':' · '+n(r.age_years)+' an'+(r.age_years>1?'s':'')}</div></td>
     <td className="px-4 py-2.5 max-w-[220px]">{r.client_id?<a href={'/clients/'+encodeURIComponent(r.client_id)} className="text-[var(--ink)]!">{r.client_name||r.client_id}</a>:'—'}</td>
     <td className="px-4 py-2.5 whitespace-nowrap">{r.brand||'—'}<div className="text-xs text-muted">{r.model||'—'}</div></td>

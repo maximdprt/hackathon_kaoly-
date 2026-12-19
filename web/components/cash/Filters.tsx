@@ -30,7 +30,7 @@ return <div key={g.key} role="group" aria-label={g.label} className="flex flex-w
 <span className="pr-0.5 text-[13px] text-muted">{g.label}</span>
 {g.options.map(([v,l])=>{const on=cur===v
 return <a key={l} href={link(base,p,{[g.key]:v})} aria-current={on?'true':undefined}
-className={'inline-flex h-8 items-center rounded-full border px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 hover:no-underline! '+(on?'border-[var(--ink)] bg-[var(--ink)] text-white!':'border-line bg-surface text-[var(--ink-2)]! hover:border-[#94A3B8]')}>{l}</a>})}
+className={'inline-flex h-8 items-center rounded-full border px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 hover:no-underline! '+(on?'border-[var(--ink)] bg-[var(--ink)] text-white!':'border-line bg-surface text-[var(--ink-2)]! hover:border-[var(--faint)]')}>{l}</a>})}
 </div>})}
 {children}
 {search!==undefined&&<form action={base} className="flex flex-[1_1_220px] items-center justify-end gap-2" style={{minWidth:220}} role="search">

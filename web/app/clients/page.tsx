@@ -5,7 +5,7 @@ import PageHero,{Empty} from '@/components/PageHero'
 import {Kpi,KpiRow,Select,More} from '@/components/machines/ui'
 import {clientList,clientKpis,clientSegments,SCORES,LIST_SQL,KPI_SQL} from './query'
 const TAGS=[['relancer','À relancer'],['gaz','Obligation F-gas'],['convertir','À convertir'],['renouveler','À renouveler']] as const
-const TONE:Record<string,string>={relancer:'bg-[#fef3f2] text-[#DC2626] ring-[#fbd3cf]',gaz:'bg-[#F1F5F9] text-[#3B5470] ring-[#CBD5E1]',convertir:'bg-[#fffaeb] text-[#b54708] ring-[#fde3b0]',renouveler:'bg-[#fffaeb] text-[#b54708] ring-[#fde3b0]'}
+const TONE:Record<string,string>={relancer:'bg-[var(--loss-soft)] text-[var(--loss)] ring-[var(--loss-line)]',gaz:'bg-[var(--sunken)] text-[var(--slate)] ring-[var(--accent-line)]',convertir:'bg-[var(--pending-soft)] text-[var(--pending)] ring-[var(--pending-line)]',renouveler:'bg-[var(--pending-soft)] text-[var(--pending)] ring-[var(--pending-line)]'}
 const COLS='md:grid-cols-[minmax(0,2.4fr)_minmax(0,1.2fr)_96px_104px_minmax(0,1fr)_16px]'
 export default async function Clients({searchParams}:Props){
 const p=await searchParams,s=scope(p),tag=TAGS.some(([k])=>k===p.tag)?p.tag:'',tri=['retard','score'].includes(p.tri)?p.tri:''
@@ -33,18 +33,18 @@ return <>
 <Select name="score" label="Score" value={score||''} options={[['','Tout score'],...Object.entries(SCORES).map(([k,v])=>[k,'Score '+v[2].toLowerCase()] as [string,string])]}/>
 <Select name="tri" label="Tri" value={tri} options={[['','A → Z'],['retard','Impayés décroissants'],['score','Score décroissant']]}/>
 <button className="primary">Filtrer</button>{filtered&&<a className="btn" href={s?'/clients?site='+s:'/clients'}>Effacer</a>}</form>
-<nav aria-label="Étiquette" className="flex flex-wrap items-center gap-2 px-3 py-2.5">{[['','Tous'] as const,...TAGS].map(([k,l])=><a key={k} href={link({tag:k})} aria-current={tag===k?'page':undefined} className={'rounded-full border px-3 py-1 text-[13px] font-medium hover:no-underline! '+(tag===k?'border-[#3B5470] bg-[#3B5470] text-white!':'border-line text-[#334155]! hover:border-[#CBD5E1] hover:bg-[#F8FAFC]')}>{l}</a>)}
+<nav aria-label="Étiquette" className="flex flex-wrap items-center gap-2 px-3 py-2.5">{[['','Tous'] as const,...TAGS].map(([k,l])=><a key={k} href={link({tag:k})} aria-current={tag===k?'page':undefined} className={'rounded-full border px-3 py-1 text-[13px] font-medium hover:no-underline! '+(tag===k?'border-[var(--slate)] bg-[var(--slate)] text-white!':'border-line text-[var(--ink-3)]! hover:border-[var(--accent-line)] hover:bg-[var(--subtle)]')}>{l}</a>)}
 <span className="ml-auto text-[13px] text-muted tabular-nums">{n(total)} client{total>1?'s':''}{filtered?' filtrés':''}</span></nav>
 <div role="table" aria-label="Clients" className="border-t border-line">
-<div role="row" className={'hidden gap-3 bg-[#F8FAFC] px-4 py-2.5 text-xs font-medium text-muted md:grid '+COLS}><span role="columnheader">Client</span><span role="columnheader">Secteur</span><span role="columnheader">Contrat</span><span role="columnheader">Score</span><span role="columnheader" className="text-right">Impayés TTC</span><span/></div>
+<div role="row" className={'hidden gap-3 bg-[var(--subtle)] px-4 py-2.5 text-xs font-medium text-muted md:grid '+COLS}><span role="columnheader">Client</span><span role="columnheader">Secteur</span><span role="columnheader">Contrat</span><span role="columnheader">Score</span><span role="columnheader" className="text-right">Impayés TTC</span><span/></div>
 {rows.map(r=>{const tags=[Number(r.late)>0&&'relancer',r.fgas_due>0&&'gaz',r.breakdowns>=3&&!r.tier&&'convertir',r.contract_at_risk&&'renouveler'].filter(Boolean) as string[]
-return <a role="row" key={r.client_id} href={'/clients/'+r.client_id+(s?'?site='+s:'')} className={'group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-t border-[var(--line-soft)] px-4 py-3 text-sm text-[#0F172A]! hover:bg-[#F8FAFC] hover:no-underline! md:py-2.5 '+COLS}>
-<span role="cell" className="min-w-0"><span className="block truncate font-semibold text-[#3B5470] group-hover:underline">{r.name}</span><span className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted">{r.city} · {siteName(r.site)}{tags.slice(0,2).map(t=><span key={t} className={'rounded px-1.5 text-[11px] font-medium leading-[18px] ring-1 ring-inset '+TONE[t]}>{TAGS.find(([k])=>k===t)![1]}</span>)}</span></span>
-<span role="cell" className="hidden truncate text-[#334155] md:block">{r.segment||'Secteur inconnu'}</span>
-<span role="cell" className="hidden md:block">{r.tier?<span className="text-[#334155]">{r.tier}</span>:<span className="text-muted">Hors contrat</span>}</span>
-<span role="cell" className="hidden items-center gap-2 md:flex" title="Score client sur 100"><span className={'w-6 text-right tabular-nums '+(r.score>=60?'font-semibold':'')}>{n(r.score)}</span><span className="h-1.5 w-12 overflow-hidden rounded-full bg-[#e8edf2]"><span className="block h-full rounded-full bg-[#3B5470]" style={{width:Math.min(100,r.score)+'%'}}/></span></span>
-<span role="cell" className={'text-right tabular-nums '+(Number(r.late)>0?'font-semibold text-[#DC2626]':'text-muted')}>{Number(r.late)>0?euro(r.late):'—'}</span>
-<ChevronRight size={16} className="hidden text-[#a3acb8]! md:block"/>
+return <a role="row" key={r.client_id} href={'/clients/'+r.client_id+(s?'?site='+s:'')} className={'group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-t border-[var(--line-soft)] px-4 py-3 text-sm text-[var(--ink)]! hover:bg-[var(--subtle)] hover:no-underline! md:py-2.5 '+COLS}>
+<span role="cell" className="min-w-0"><span className="block truncate font-semibold text-[var(--slate)] group-hover:underline">{r.name}</span><span className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted">{r.city} · {siteName(r.site)}{tags.slice(0,2).map(t=><span key={t} className={'rounded px-1.5 text-[11px] font-medium leading-[18px] ring-1 ring-inset '+TONE[t]}>{TAGS.find(([k])=>k===t)![1]}</span>)}</span></span>
+<span role="cell" className="hidden truncate text-[var(--ink-3)] md:block">{r.segment||'Secteur inconnu'}</span>
+<span role="cell" className="hidden md:block">{r.tier?<span className="text-[var(--ink-3)]">{r.tier}</span>:<span className="text-muted">Hors contrat</span>}</span>
+<span role="cell" className="hidden items-center gap-2 md:flex" title="Score client sur 100"><span className={'w-6 text-right tabular-nums '+(r.score>=60?'font-semibold':'')}>{n(r.score)}</span><span className="h-1.5 w-12 overflow-hidden rounded-full bg-[var(--sunken)]"><span className="block h-full rounded-full bg-[var(--slate)]" style={{width:Math.min(100,r.score)+'%'}}/></span></span>
+<span role="cell" className={'text-right tabular-nums '+(Number(r.late)>0?'font-semibold text-[var(--loss)]':'text-muted')}>{Number(r.late)>0?euro(r.late):'—'}</span>
+<ChevronRight size={16} className="hidden text-[var(--faint)]! md:block"/>
 <span className="col-span-2 text-[13px] text-muted md:hidden">{r.tier||'Hors contrat'} · score {n(r.score)} · {n(r.machines)} machine{r.machines>1?'s':''}</span>
 </a>})}
 {!rows.length&&<Empty art="clients" title="Aucun client trouvé."><a href={s?'/clients?site='+s:'/clients'} className="text-sm">Effacer les filtres</a></Empty>}

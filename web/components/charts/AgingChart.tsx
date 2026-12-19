@@ -2,7 +2,7 @@ import type {AgingData} from '@/lib/queries/charts'
 import ChartFrame, {type ChartBase, money, plural} from './ChartFrame'
 import s from './charts.module.css'
 
-const DUE = '#94A3B8', LATE = '#DC2626'
+const DUE = 'var(--faint)', LATE = 'var(--loss)'
 
 /** Balance âgée des factures ouvertes (TTC), une barre par tranche de retard. */
 export default function AgingChart({data, title = 'Balance âgée des impayés', level, source}: ChartBase & {data: AgingData}) {

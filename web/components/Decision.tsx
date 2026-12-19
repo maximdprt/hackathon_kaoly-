@@ -1,5 +1,5 @@
 'use client'
-import {euro,date,siteName} from '@/lib/format'
+import {euro,date,n,siteName} from '@/lib/format'
 import {AGENT,label} from '@/lib/labels'
 import {decide} from '@/app/decide'
 import {useState} from 'react'
@@ -39,16 +39,17 @@ edit(false)}}
 catch{notify('Opération impossible. Réessayez.')}finally{wait(false)}}
 const amount=a.amount_eur!=null&&a.amount_eur!==''?euro(a.amount_eur):null
 const unit=(a.agent==='relances'?'TTC':'HT')+(a.recurring?'/an':'')
+const lines=(Array.isArray(a.draft?.lignes)?a.draft.lignes:[]).map((l:Action)=>({label:l.label||[l.part_ref,l.famille,l.retours!=null&&n(l.retours)+' retours'].filter(Boolean).join(' · '),montant:l.montant??l.cout_ht})).filter((l:Action)=>l.label)
 return <article aria-busy={busy} className={'@container rounded-xl border bg-surface transition-[background-color,border-color] duration-200 ease-out motion-reduce:transition-none '
-+(valid?'border-[#a6e2c4] bg-[#f3fbf6] ':ignored?'border-line bg-subtle ':featured?'border-[#A5F3FC] ':'border-line hover:border-[#CBD5E1] ')
++(valid?'border-[var(--gain-line)] bg-[var(--gain-soft)] ':ignored?'border-line bg-subtle ':featured?'border-[var(--ai-line)] ':'border-line hover:border-[var(--accent-line)] ')
 +(featured?'p-5 shadow-[0_1px_2px_rgb(16_24_40/.05),0_8px_24px_-12px_rgb(6_182_212/.35)]':'p-4 shadow-[0_1px_2px_rgb(16_24_40/.04)]')}>
 <div className="flex gap-3 @md:gap-4">
 <AgentIcon agent={a.agent} className={featured?'size-11':'size-10 @md:size-11'}/>
 <div className="min-w-0 flex-1">
 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
 <div className="min-w-0 flex-1 basis-56">
-<p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-muted"><span className="font-semibold text-[#0E7490]"><span aria-hidden className="mr-1 text-[#06B6D4]">✦</span>{label(AGENT,a.agent)}</span>{a.created_at&&<time className="tabular-nums">{time(a.created_at)}</time>}
-{pending&&<span className="inline-flex items-center gap-1 rounded-md bg-[#fffaeb] px-1.5 py-px text-xs font-medium text-[#b54708] ring-1 ring-inset ring-[#fde3b0]"><Clock size={12} className="text-[#b54708]!"/>À valider</span>}</p>
+<p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-muted"><span className="font-semibold text-[var(--ai-ink)]"><span aria-hidden className="mr-1 text-[var(--ai)]">✦</span>{label(AGENT,a.agent)}</span>{a.created_at&&<time className="tabular-nums">{time(a.created_at)}</time>}
+{pending&&<span className="inline-flex items-center gap-1 rounded-md bg-[var(--pending-soft)] px-1.5 py-px text-xs font-medium text-[var(--pending)] ring-1 ring-inset ring-[var(--pending-line)]"><Clock size={12} className="text-[var(--pending)]!"/>À valider</span>}</p>
 <h3 className={'mt-1 text-pretty leading-snug '+(featured?'text-[17px]!':'text-[15px]! @md:text-base!')}>{a.title}</h3>
 {a.client_id&&<p className="mt-1 flex items-center gap-1 text-[13px]"><MapPin size={13} className="shrink-0 text-muted!"/><a href={'/clients/'+a.client_id} className="font-medium">{a.client_name||'Fiche client'}</a><span className="text-muted">· {siteName(a.site)}</span></p>}
 </div>
@@ -58,15 +59,15 @@ return <article aria-busy={busy} className={'@container rounded-xl border bg-sur
 </div>}
 </div>
 {expanded&&<>
-{a.detail&&<p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[#334155]">{a.detail}{a.due_on&&<span className="text-muted"> Échéance le {date(a.due_on)}.</span>}</p>}
-{Array.isArray(a.draft?.lignes)&&a.draft.lignes.length>0&&<dl className="mt-3 divide-y divide-[var(--line-soft)] rounded-lg border border-line text-sm">{a.draft.lignes.map((l:Action,i:number)=><div className="flex justify-between gap-4 px-3 py-2" key={i}><dt className="text-[#334155]">{l.label}</dt><dd className="font-semibold tabular-nums">{euro(l.montant)}</dd></div>)}</dl>}
-{showDraft&&draft&&!editing&&<div className="mt-3 rounded-lg border border-[#A5F3FC] bg-[#ECFEFF] transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none"><p className="flex items-center gap-2 border-b border-[#A5F3FC] px-3 py-2 text-xs font-semibold text-[#0E7490]"><FileText size={14} className="text-[#0891B2]!"/>✦ Brouillon rédigé par l’agent, rien n’est envoyé sans validation</p>{typed?<Typed text={draft} onDone={()=>setTyped(false)} className="max-h-72 overflow-auto whitespace-pre-line px-3 py-2.5 text-sm leading-relaxed"/>:<p className="max-h-72 overflow-auto whitespace-pre-line px-3 py-2.5 text-sm leading-relaxed">{draft}</p>}</div>}
+{a.detail&&<p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[var(--ink-3)]">{a.detail}{a.due_on&&<span className="text-muted"> Échéance le {date(a.due_on)}.</span>}</p>}
+{lines.length>0&&<dl className="mt-3 divide-y divide-[var(--line-soft)] rounded-lg border border-line text-sm">{lines.map((l:Action,i:number)=><div className="flex justify-between gap-4 px-3 py-2" key={i}><dt className="text-[var(--ink-3)]">{l.label}</dt><dd className="font-semibold tabular-nums">{l.montant!=null&&euro(l.montant)}</dd></div>)}</dl>}
+{showDraft&&draft&&!editing&&<div className="mt-3 rounded-lg border border-[var(--ai-line)] bg-[var(--ai-tint)] transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none"><p className="flex items-center gap-2 border-b border-[var(--ai-line)] px-3 py-2 text-xs font-semibold text-[var(--ai-ink)]"><FileText size={14} className="text-[var(--ai)]!"/>✦ Brouillon rédigé par l’agent, rien n’est envoyé sans validation</p>{typed?<Typed text={draft} onDone={()=>setTyped(false)} className="max-h-72 overflow-auto whitespace-pre-line px-3 py-2.5 text-sm leading-relaxed"/>:<p className="max-h-72 overflow-auto whitespace-pre-line px-3 py-2.5 text-sm leading-relaxed">{draft}</p>}</div>}
 </>}
 {editing&&<textarea rows={7} disabled={busy} aria-label="Brouillon" value={text} onChange={e=>write(e.target.value)} className="mt-3 w-full text-sm leading-relaxed"/>}
 <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
 {pending?<div className="flex flex-wrap gap-2">{editing?<><button className="primary" disabled={busy||!text.trim()} onClick={()=>act('modifier')}><Check size={16}/>Enregistrer</button><button disabled={busy} onClick={()=>edit(false)}>Annuler</button></>
-:<><button className="primary" disabled={busy} onClick={()=>act('validee')}><Check size={16}/>{busy?'Validation…':'Valider'}</button>{expanded?<><button disabled={busy} onClick={()=>act('ouvrir')}><Pencil size={15}/>Modifier</button><button disabled={busy} onClick={()=>act('ignoree')} className="border-transparent! bg-transparent! text-muted! hover:bg-[#f2f4f7]!"><X size={15} className="text-muted!"/>Ignorer</button></>:<button onClick={()=>expand(true)}>Examiner</button>}</>}</div>
-:<p key={status} role="status" className={'inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none '+(valid?'bg-[#ecfdf3] text-[#15803D] ring-1 ring-inset ring-[#bfe8d1]':'bg-[#f2f4f7] text-muted')}>{valid?<CircleCheck size={16} className="text-[#15803D]!"/>:<X size={15} className="text-muted!"/>}{valid?'Validé':'Ignoré'}{by&&' par '+by}{at&&' à '+time(at)}</p>}
+:<><button className="primary" disabled={busy} onClick={()=>act('validee')}><Check size={16}/>{busy?'Validation…':'Valider'}</button>{expanded?<><button disabled={busy} onClick={()=>act('ouvrir')}><Pencil size={15}/>Modifier</button><button disabled={busy} onClick={()=>act('ignoree')} className="border-transparent! bg-transparent! text-muted! hover:bg-[var(--sunken)]!"><X size={15} className="text-muted!"/>Ignorer</button></>:<button onClick={()=>expand(true)}>Examiner</button>}</>}</div>
+:<p key={status} role="status" className={'inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none '+(valid?'bg-[var(--gain-soft)] text-[var(--gain)] ring-1 ring-inset ring-[var(--gain-line)]':'bg-[var(--sunken)] text-muted')}>{valid?<CircleCheck size={16} className="text-[var(--gain)]!"/>:<X size={15} className="text-muted!"/>}{valid?'Validé':'Ignoré'}{by&&' par '+by}{at&&' à '+time(at)}</p>}
 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
 {expanded&&!editing&&(draft||(pending&&draftReady))&&<button onClick={toggleDraft} disabled={drafting} className="min-h-0! border-0! bg-transparent! p-0! text-[13px]! font-medium hover:underline"><FileText size={14}/>{drafting?'Rédaction en cours…':showDraft?'Masquer le brouillon':'Voir le brouillon'}</button>}
 <a className="inline-flex items-center gap-0.5 font-medium" href={'/source/'+src}>Source · {sourceLabel}<ArrowUpRight size={14}/></a>

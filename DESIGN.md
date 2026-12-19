@@ -53,6 +53,7 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 |---|---|---|
 | `--ink` | `#0F172A` | Texte principal, titres, boutons principaux, élément actif du menu |
 | `--ink-2` | `#1E293B` | Survol des boutons principaux |
+| `--ink-3` | `#334155` | Texte de détail sous un titre (cartes d'agent, fiches) |
 | `--slate` (= `--accent`) | `#3B5470` | Liens, icônes, textes secondaires forts |
 | `--muted` | `#56657A` | Libellés, métadonnées |
 | `--faint` | `#94A3B8` | Icônes inactives, traits de schéma |
@@ -68,6 +69,7 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 | `--gain` | `#15803D` | Euros gagnés ou récupérés |
 | `--loss` | `#DC2626` | Pertes, impayés, alertes critiques |
 | `--pending` | `#B54708` | Statut « À valider » uniquement |
+| `--loss-line`, `--gain-line`, `--pending-line` | `#FBD3CF`, `#BFE8D1`, `#FDE3B0` | Contour des badges rouge, vert et ambre |
 
 **Adaptations par rapport à la charte de départ** : `--gain` passe de `#16A34A` à `#15803D` et le texte cyan utilise `--ai-ink`, pour tenir un contraste lisible au projecteur. `--pending` (ambre) est conservé pour le seul statut « À valider », déjà utilisé partout.
 

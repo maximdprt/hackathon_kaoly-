@@ -31,8 +31,8 @@ export default async function Pitch(){
   const machine=ex?[ex.equipment_type,ex.brand,ex.model].filter(Boolean).join(' '):''
   const parts=[
     {label:'Contrôles F-gas jamais proposés',value:d.parts.gas,color:'var(--ink)'},
-    {label:'Contrats non renouvelés',value:d.parts.contracts,color:'#64748B'},
-    {label:'Interventions non facturées',value:d.parts.unbilled,color:'#9aa4b1'},
+    {label:'Contrats non renouvelés',value:d.parts.contracts,color:'var(--muted)'},
+    {label:'Interventions non facturées',value:d.parts.unbilled,color:'var(--faint)'},
   ]
 
   const slides:Slide[]=[
@@ -43,7 +43,7 @@ export default async function Pitch(){
         <div className={s.hookText}>
           <h1 className={s.huge}><span>Brévane doit trouver {big(target)} par an.</span><span className={s.accent}>Ses données montrent {big(d.potential)} laissés sur la table chaque année.</span></h1>
           <div className={s.bars} aria-label="Objectif et potentiel identifié">
-            <div className={s.bar}><span>Objectif du plan</span><div className={s.track}><div className={s.fill} style={{width:'100%',background:'#d5dae1'}}/></div></div>
+            <div className={s.bar}><span>Objectif du plan</span><div className={s.track}><div className={s.fill} style={{width:'100%',background:'var(--line)'}}/></div></div>
             <div className={s.bar}><span>Déjà identifié</span><div className={s.track}>{parts.map(p=><div key={p.label} className={s.fill} style={{width:Math.min(100,p.value/target*100)+'%',background:p.color}}/>)}</div></div>
           </div>
           <div className={s.legend}>{parts.map(p=><span key={p.label}><i style={{background:p.color}}/>{p.label} · <b>{big(p.value)}</b></span>)}</div>

@@ -22,13 +22,13 @@
 .table>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
 .table b{white-space:nowrap}
 .total{font-weight:600}
-.margin{background:#ecfdf3;color:var(--gain);border-radius:10px;padding:12px 14px!important;border-top:none!important;margin-top:6px;font-weight:600}
+.margin{background:var(--gain-soft);color:var(--gain);border-radius:10px;padding:12px 14px!important;border-top:none!important;margin-top:6px;font-weight:600}
 .margin b{color:var(--gain)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:fit-content}
 .seg button{border:none;border-radius:0;min-width:72px;color:var(--ink)}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:white}
-.ratio{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#ecfdf3;border-radius:12px;padding:16px 18px}
+.ratio{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--gain-soft);border-radius:12px;padding:16px 18px}
 .ratio strong{font-size:40px;line-height:1;letter-spacing:-.03em;color:var(--gain)}
 .ratio span{color:var(--gain);font-weight:500}
 .why{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}

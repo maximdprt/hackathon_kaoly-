@@ -3,7 +3,7 @@ import type {SitesData, SiteFigures} from '@/lib/queries/charts'
 import ChartFrame, {type ChartBase, money, pct, count} from './ChartFrame'
 import s from './charts.module.css'
 
-const ON = '#3B5470', OFF = '#CBD5E1'
+const ON = 'var(--slate)', OFF = 'var(--accent-line)'
 
 type Indicator = {key: string; title: string; hint: string; value: (f: SiteFigures) => number; format: (v: number) => string; scale: 'max' | 'percent'; detail: (f: SiteFigures) => string}
 const INDICATORS: Indicator[] = [

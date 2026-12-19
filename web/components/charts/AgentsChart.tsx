@@ -2,7 +2,7 @@ import type {AgentsData} from '@/lib/queries/charts'
 import ChartFrame, {type ChartBase, money, plural} from './ChartFrame'
 import s from './charts.module.css'
 
-const PENDING = '#06B6D4', DONE = '#15803D'
+const PENDING = 'var(--ai)', DONE = 'var(--gain)'
 
 /** Potentiel par agent : montant en attente de validation et montant validé (récupéré), empilés. */
 export default function AgentsChart({data, title = 'Potentiel par agent', level, source}: ChartBase & {data: AgentsData}) {

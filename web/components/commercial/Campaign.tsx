@@ -30,7 +30,7 @@ return <article className="card flex flex-col gap-4 !p-5 shadow-[0_1px_2px_rgba(
 <details className="group rounded-lg border border-[var(--line)]">
 <summary className="flex min-h-11 list-none items-center justify-between gap-2 px-4 text-[14px] font-medium [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-2"><Mail size={16} className="text-[var(--muted)]" aria-hidden/>Pourquoi · aperçu du courrier</span><ChevronDown size={18} aria-hidden className="shrink-0 transition-transform group-open:rotate-180"/></summary>
 <section className="flex flex-col gap-3 border-t border-[var(--line)] p-4" aria-label={'Aperçu du courrier · '+title}>
-<div className="max-w-prose text-[14px] leading-relaxed text-[#374151]">{why}</div>
+<div className="max-w-prose text-[14px] leading-relaxed text-[var(--ink-3)]">{why}</div>
 <span className="badge w-fit !text-[12px]">Modèle, non envoyé</span>
 {letter?<div className="flex flex-col gap-2.5 rounded-lg border border-[var(--line)] bg-subtle p-4 text-[14px] leading-relaxed">
 <p className="font-semibold">À : {letter.to??'Client sans nom'} <span className="font-normal text-[var(--muted)]">· {siteName(letter.site)}</span></p>

@@ -44,7 +44,7 @@ list=<>
 <div className="flex flex-wrap items-baseline justify-between gap-3 px-1"><p className="text-sm text-muted"><b className="text-[var(--ink)] tabular-nums">{n(rows.length)}</b> interventions bloquées · <b className="text-[var(--ink)] tabular-nums">{n(rows.filter(isReady).length)}</b> débloquables tout de suite</p><Src sql={Q.blocked}/></div>
 {!page.length?<Empty art="atelier" title="Aucune intervention en attente de pièce pour ces filtres."/>:
 <div className="card !p-0 overflow-x-auto"><table className="w-full min-w-[720px] text-sm">
-<thead><tr className="border-b border-line bg-[#F1F5F9] text-left text-[13px] text-muted"><th className={th+' pl-4'}>Prévue le</th><th className={th}>Client</th><th className={th}>Pièce attendue</th><th className={th}>Technicien</th><th className={th}>Où la trouver</th></tr></thead>
+<thead><tr className="border-b border-line bg-[var(--sunken)] text-left text-[13px] text-muted"><th className={th+' pl-4'}>Prévue le</th><th className={th}>Client</th><th className={th}>Pièce attendue</th><th className={th}>Technicien</th><th className={th}>Où la trouver</th></tr></thead>
 <tbody>{page.map(j=><tr key={j.planned_id} className="border-b border-line last:border-0 align-top hover:bg-subtle">
 <td className="py-2.5 pr-3 pl-4 whitespace-nowrap tabular-nums">{day(j.sched_day)}<div className="text-xs text-muted"><a href={'/source/scheduled_interventions/'+j.planned_id}>{j.planned_id}</a></div></td>
 <td className="py-2.5 pr-3">{j.client_id?<a href={'/clients/'+j.client_id} className="font-medium">{j.client_name}</a>:j.client_name}<div className="text-xs text-muted">{siteName(j.site)}</div></td>
@@ -72,7 +72,7 @@ list=<>
 <div className="flex justify-end px-1"><Src sql={Q.kit}/></div>
 {!page.length?<Empty art="atelier" title="Aucune référence pour ces filtres."/>:
 <div className="card !p-0 overflow-x-auto"><table className="w-full min-w-[600px] text-sm">
-<thead><tr className="border-b border-line bg-[#F1F5F9] text-left text-[13px] text-muted"><th className={th+' pl-4'}>Pièce</th><th className={th}>Famille</th><th className={th}>Site</th><th className={th+' text-right'}>Retours</th><th className="py-2.5 pr-4 text-right font-medium">Coût</th></tr></thead>
+<thead><tr className="border-b border-line bg-[var(--sunken)] text-left text-[13px] text-muted"><th className={th+' pl-4'}>Pièce</th><th className={th}>Famille</th><th className={th}>Site</th><th className={th+' text-right'}>Retours</th><th className="py-2.5 pr-4 text-right font-medium">Coût</th></tr></thead>
 <tbody>{page.map(r=><tr key={r.site+r.part_ref} className="border-b border-line last:border-0 hover:bg-subtle">
 <td className="py-2.5 pr-3 pl-4">{r.label}<div className="text-xs text-muted">{r.part_ref} · {n(r.camions)} camions</div></td>
 <td className="py-2.5 pr-3">{family(r.family)}</td><td className="py-2.5 pr-3">{siteName(r.site)}</td>
@@ -97,7 +97,7 @@ list=<>
 <div className="flex flex-wrap items-baseline justify-between gap-3 px-1"><p className="text-sm text-muted" title="Machines dépannées au moins 3 fois en 6 mois : diagnostic de fond, remplacement ou contrat."><b className="text-[var(--ink)] tabular-nums">{n(machines[0]?.total??0)}</b> machines dépannées 3 fois ou plus en 6 mois · les {n(machines.length)} plus touchées ici</p><Src sql={Q.repeat}/></div>
 {!page.length?<Empty art="atelier" title="Aucune machine en panne répétée pour ces filtres."/>:
 <div className="card !p-0 overflow-x-auto"><table className="w-full min-w-[640px] text-sm">
-<thead><tr className="border-b border-line bg-[#F1F5F9] text-left text-[13px] text-muted"><th className={th+' pl-4'}>Machine</th><th className={th}>Client</th><th className={th+' text-right'}>Dépannages</th><th className={th}>Contrat</th><th className="py-2.5 pr-4"/></tr></thead>
+<thead><tr className="border-b border-line bg-[var(--sunken)] text-left text-[13px] text-muted"><th className={th+' pl-4'}>Machine</th><th className={th}>Client</th><th className={th+' text-right'}>Dépannages</th><th className={th}>Contrat</th><th className="py-2.5 pr-4"/></tr></thead>
 <tbody>{page.map(m=><tr key={m.equipment_id} className="border-b border-line last:border-0 hover:bg-subtle">
 <td className="py-2.5 pr-3 pl-4"><span className="flex items-center gap-1.5 font-medium"><Wrench size={14} aria-hidden className="text-muted"/>{m.equipment_type||'Machine'}</span><div className="text-xs text-muted">{[m.brand,m.model].filter(Boolean).join(' ')}</div></td>
 <td className="py-2.5 pr-3">{m.client_name||m.client_id}<div className="text-xs text-muted">{siteName(m.site)} · {n(m.techniciens)} techniciens</div></td>
@@ -122,8 +122,8 @@ return <>
 <div role="navigation" aria-label="Vues de l’écran Pièces" className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none]">
 {(Object.keys(VUES) as Vue[]).map(k=>{const t=VUES[k],on=k===vue,c=k==='debloquer'?jobs.length:k==='kit'?kit.picked.length:Number(machines[0]?.total??0)
 return <a key={k} href={tab(k)} aria-current={on?'page':undefined}
-className={'-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap hover:no-underline! '+(on?'border-accent text-accent':'border-transparent text-[#64748B]! hover:text-[#0F172A]!')}>
-<t.icon size={16} aria-hidden/>{t.label}<span className="rounded-full bg-[#F1F5F9] px-1.5 text-xs tabular-nums">{n(c)}</span></a>})}
+className={'-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap hover:no-underline! '+(on?'border-accent text-accent':'border-transparent text-[var(--muted)]! hover:text-[var(--ink)]!')}>
+<t.icon size={16} aria-hidden/>{t.label}<span className="rounded-full bg-[var(--sunken)] px-1.5 text-xs tabular-nums">{n(c)}</span></a>})}
 </div>
 {list}
 <Detail summary={<>Voir les propositions des agents <span className="rounded-full bg-[var(--pending-soft)] px-2 text-[13px] text-[var(--pending)] tabular-nums">{n(queue.length)}</span></>}>
