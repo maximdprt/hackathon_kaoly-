@@ -1,7 +1,7 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import {ArrowDown,ArrowRight,Mic,ShieldCheck,FileOutput,CircleCheck,Truck,Building2,LayoutDashboard,Check,Clock} from 'lucide-react'
-import {VARIANTS} from '../Logo'
+import {TRACES} from '../logo-traces'
 import {useScrollProgress,phase} from '@/lib/useScrollProgress'
 import {euro,n} from '@/lib/format'
 import s from './story.module.css'
@@ -31,26 +31,24 @@ export default function Story({unbilled,demo}:Props){
   </div>
 }
 
-// 1 · Le logo se trace avec le défilement : la boucle de Lyon, puis celle de Paris, puis le croisement qui les relie.
-// Moment (0 → 1) où le tracé atteint chaque point, dans l'ordre gauche puis droite (mêmes valeurs que Logo.tsx).
-const REACH=[.59,.75,.91,.089,.25,.41]
+// 1 · Le logo (version 2, celle du produit) se trace avec le défilement : un masque suit la ligne médiane de la boucle,
+// la boucle de Lyon d'abord, puis celle de Paris. Repères dans logo-traces.ts, forme injectée par <LogoSprite/> (layout).
+const T=TRACES[2],mid=T.vb[2]/2
+const reached=(left:boolean)=>Math.max(...T.nodes.filter(([x])=>(x<mid)===left).map(x=>x[3]))
 function LogoScene(){
-  const ref=useScrollProgress<HTMLElement>(),v=VARIANTS[1],nodes=[...v.left,...v.right]
+  const ref=useScrollProgress<HTMLElement>()
   return <section ref={ref} className={s.track+' '+s.logoTrack} aria-label="Deux agences, un seul système">
     <div className={s.sticky}>
       <p className={s.kicker}>Brévane Froid & Cuisine · Paris et Lyon</p>
       <div className={s.mark}>
-        <span className={s.city} style={vars({'--at':.9})}>Paris</span>
-        <svg viewBox={v.vb.join(' ')} aria-hidden>
-          <defs><linearGradient id="story-loop" gradientUnits="userSpaceOnUse" x1="8" y1="32" x2="120" y2="32">
-            <stop offset="0" style={{stopColor:'var(--ink)'}}/><stop offset=".45" style={{stopColor:'var(--slate)'}}/><stop offset="1" style={{stopColor:'var(--ai)'}}/>
-          </linearGradient></defs>
-          <path d={v.loop} fill="none" stroke="url(#story-loop)" strokeWidth={v.width} strokeLinejoin="round" pathLength={1} className={s.loop}/>
-          <path d={v.halo[0]} strokeWidth={v.halo[1]} className={s.over+' '+s.halo}/>
-          <path d={v.over} stroke="url(#story-loop)" strokeWidth={v.width} className={s.over}/>
-          {nodes.map(([cx,cy,r],i)=><circle key={i} cx={cx} cy={cy} r={r} strokeWidth={r*.64} className={s.node+(i<v.left.length?'':' '+s.ai)} style={vars({'--at':REACH[i]})}/>)}
+        <span className={s.city} style={vars({'--at':reached(true)})}>Paris</span>
+        <svg viewBox={T.vb.join(' ')} aria-hidden>
+          <defs><mask id="story-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width={T.vb[2]} height={T.vb[3]}>
+            <path d={T.center} fill="none" stroke="#fff" strokeWidth={T.band} strokeLinecap="round" strokeLinejoin="round" pathLength={1} className={s.loop}/>
+          </mask></defs>
+          <use href="#sl2-shape" mask="url(#story-reveal)"/>
         </svg>
-        <span className={s.city+' '+s.lyon} style={vars({'--at':.4})}>Lyon</span>
+        <span className={s.city+' '+s.lyon} style={vars({'--at':reached(false)})}>Lyon</span>
       </div>
       <h1 className={s.swap}>
         <span className={s.before}>Deux agences. Deux CRM. Deux facturations.</span>
