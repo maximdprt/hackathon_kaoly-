@@ -15,11 +15,9 @@ const TECH:[string,string,typeof Home][]=[['jour','Ma journée',Sun],['bon','Mon
 type Section={href:string,label:string,Icon:typeof Home,also?:string[],sub?:[string,string][],tab?:boolean}
 const NAV:Section[]=[
 {href:'/',label:'Accueil',Icon:Home,tab:true},
-{href:'/agents',label:'À valider',Icon:ListChecks,tab:true},
-{href:'/argent',label:'Argent',Icon:Wallet,also:['/cash','/devis','/commercial'],tab:true},
+{href:'/agents',label:'Agents',Icon:ListChecks,tab:true},
+{href:'/admin',label:'Analyse',Icon:LineChart,also:['/cash','/devis','/commercial'],sub:[['/admin','Pertes et comparaison'],['/argent','Revenus à récupérer'],['/impact','Ce que Sentinel rapporte'],['/agents?status=validee','Décisions prises']],tab:true},
 {href:'/clients',label:'Clients',Icon:Users,sub:[['/clients','Fiches clients'],['/machines','Parc machines'],['/atelier','Atelier et pièces']],tab:true},
-{href:'/admin',label:'Analyse',Icon:LineChart,sub:[['/admin','Pertes et comparaison'],['/impact','Ce que Sentinel rapporte'],['/agents?status=validee','Décisions prises']]},
-{href:'/demo',label:'Présenter',Icon:Presentation,sub:[['/demo','Démo en direct'],['/app','App en vitrine'],['/offre','L’offre'],['/contrat','Contrat'],['/pitch','Pitch'],['/histoire','Le récit']]},
 ]
 // Sans filtre d'agence : pages de présentation
 const unscoped=['/demo','/contrat','/pitch','/histoire','/technicien','/logos','/offre','/app']
