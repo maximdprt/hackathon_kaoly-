@@ -47,6 +47,7 @@ export default function Page() {
               </a>
             ))}
           </nav>
+          <a href="/visuels" className="rounded bg-ice-700 px-3 py-1.5 text-sm font-medium text-white">Visuels du CRM →</a>
           <div className="ml-auto text-right text-sm">
             <div className="text-muted">Soumission 17:30 dans</div>
             <div className="text-lg font-semibold">
