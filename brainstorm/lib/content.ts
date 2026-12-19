@@ -215,7 +215,7 @@ export const backendStatus = [
   { label: "Nettoyage Paris + Lyon unifiés (54k visites, 41k factures, 28k machines, 5,4k clients ; seuls 326 doublons exacts retirés)", state: "fait" },
   { label: "Vues prêtes : visites enrichies, interventions non facturées, impayés", state: "fait" },
   { label: "Mails, Teams, appels avec recherche plein texte en français (141 405 lignes, 0 perdue)", state: "fait" },
-  { label: "Chargement dans Supabase", state: "bloqué" },
+  { label: "Chargement dans le projet Supabase « Hackathon_kaoly » (attend la chaîne de connexion dans backend/.env)", state: "bloqué" },
 ];
 
 export const supabaseOptions = [
@@ -339,3 +339,77 @@ export const voiceAgent = {
   ],
   risks: ["Latence et compréhension au téléphone", "Un client dont le congélateur est en panne à 7 h ne pardonne pas une erreur", "Marché déjà très financé aux USA (Avoca, Elyos AI)"],
 };
+
+export const recap = [
+  {
+    title: "Le défi",
+    items: [
+      "Kaoly Hackathon, 19/12, build 10:00-17:30, finale 19:00 (3 min de démo + 2 min de questions) devant 6 fondateurs.",
+      "Brévane : 150 personnes, 14,2 M€ de CA, −660 k€, en sauvegarde. Zéro embauche, zéro licenciement, invest. < 10 k€. Il faut ≈ 1 M€/an.",
+      "On joue une agence IA qui vend à Marion. Pas un outil d'audit : des agents qui font le travail, et une offre chiffrée à la fin.",
+      "Notation : démo live 35, valeur business 30, créativité 25, schéma d'orchestration IA 10. Localhost ou faux chiffres = éliminé.",
+    ],
+  },
+  {
+    title: "Ce qu'on a trouvé dans les données",
+    items: [
+      "≈ 765 k€/an perdus (retours, contrats non renouvelés, non facturé, litiges, garanties) + 549 k€/an de F-gas jamais vendus + 1,95 M€ d'impayés en retard.",
+      "8 écarts entre ce que disent les équipes et la réalité (ex. « 9 sur 10 au premier passage » → 69 %).",
+    ],
+  },
+  {
+    title: "Ce qu'on a décidé",
+    items: [
+      "Module 1 : le bon d'intervention qui se remplit tout seul (vocal, texte ou photo du technicien).",
+      "Module 2 : le chasseur de cash (factures, garanties, relances, renouvellements), validé par un humain, payé en partie au succès.",
+      "Module 3 : le radar clients (score par client, alertes, offres F-gas et contrats).",
+      "Principe : aucun poste remplacé, chaque action validée par un salarié de Brévane. Le SAV vocal est mis de côté.",
+    ],
+  },
+  {
+    title: "Ce qui est prêt",
+    items: [
+      "Repo GitHub (collaboration Claude + Codex), fork du repo officiel, transcription du kickoff, lecture des 12 slides.",
+      "Backend : 18 tables nettoyées Paris + Lyon, sécurisées, 3 vues pour les agents. Projet Supabase « Hackathon_kaoly » créé.",
+      "Ce site de brainstorm.",
+    ],
+  },
+  {
+    title: "Ce qui manque",
+    items: [
+      "Charger la base : il faut la chaîne de connexion du projet dans backend/.env.",
+      "BuilderBase : compléter l'équipe, corriger l'email, check-in avant 12:00.",
+      "Choisir le front, puis construire, déployer en ligne, faire la vidéo, le schéma IA et le README.",
+    ],
+  },
+];
+
+export const frontIdeas = [
+  {
+    name: "Le fil d'actions",
+    body: "Pas de CRM à onglets ni de tableau de bord : chaque salarié ouvre un fil de cartes préparées par les agents. « Facture brouillon 312 € pour Le Comptoir de Jeanne — Valider / Modifier / Ignorer ». Chaque carte montre ses euros et sa source. Le CRM devient invisible : il se tient tout seul.",
+    reco: true,
+  },
+  {
+    name: "WhatsApp comme interface",
+    body: "Le technicien n'a aucune appli. Pour les juges, une page web qui imite un téléphone : on envoie un vocal, on voit le bon se remplir et les cartes apparaître dans le fil du bureau.",
+    reco: true,
+  },
+  {
+    name: "Le compteur de Marion",
+    body: "Un seul grand chiffre en direct, « € récupérés depuis lundi », et 3 décisions qui attendent son accord. Ce qu'elle montre à l'administratrice judiciaire.",
+    reco: true,
+  },
+  {
+    name: "La carte vivante",
+    body: "Paris et Lyon sur une carte : les camions, les interventions du jour, et les fuites d'argent en points rouges. On clique sur un point, on voit l'action.",
+  },
+  {
+    name: "Le cerveau qu'on corrige",
+    body: "Chaque fait affiché a sa source et un bouton « c'est faux ». La correction met à jour le cerveau pour tout le monde (couche 2 de Kaoly).",
+  },
+  {
+    name: "Le brief vocal du lundi",
+    body: "60 secondes d'audio pour Marion chaque lundi : ce qui a été récupéré, ce qui coince, ce qu'on lui demande de décider.",
+  },
+];

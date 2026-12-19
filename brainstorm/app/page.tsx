@@ -1,7 +1,8 @@
-import { fgasExplainer, modules, productPrinciple, scoringCriteria, voiceAgent, teamIdeas, agentIdeas, backendStatus, builderbaseFields, demoLoop, supabaseOptions, urgent, claims, company, contractExamples, contractMust, deliverables, jury, kaolyLayers, leaks, quotes, scoring, swot, timeline, traps } from "@/lib/content";
+import { frontIdeas, recap, fgasExplainer, modules, productPrinciple, scoringCriteria, voiceAgent, teamIdeas, agentIdeas, backendStatus, builderbaseFields, demoLoop, supabaseOptions, urgent, claims, company, contractExamples, contractMust, deliverables, jury, kaolyLayers, leaks, quotes, scoring, swot, timeline, traps } from "@/lib/content";
 import { AgentPicker, Countdown, IdeaBoard, Notes, OfferCalculator, PitchTimer, RaiseBlock } from "./tools";
 
 const nav = [
+  ["recap", "Compte rendu"],
   ["urgent", "Urgent"],
   ["produit", "Produit"],
   ["regles", "Règles"],
@@ -73,6 +74,32 @@ export default function Page() {
             ))}
           </dl>
         </div>
+
+        <Section id="recap" title="Compte rendu de la matinée" intro="Tout ce qu'on a vu et décidé, en une page.">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {recap.map((r) => (
+              <div key={r.title} className="rounded-lg border border-line bg-white p-5">
+                <h3 className="font-semibold">{r.title}</h3>
+                <ul className="mt-2 space-y-1.5 text-sm">
+                  {r.items.map((i) => (
+                    <li key={i}>• {i}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <h3 className="mt-10 text-lg font-semibold">Un front différent : pas un CRM de plus, un fil d'actions</h3>
+          <p className="mt-1 text-sm text-muted">Idées d'interface. Les trois premières ensemble font la démo recommandée.</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {frontIdeas.map((f) => (
+              <div key={f.name} className={`rounded-lg border p-5 ${f.reco ? "border-ice-700 bg-ice-50" : "border-line bg-white"}`}>
+                <div className="font-semibold">{f.name}</div>
+                <p className="mt-2 text-sm leading-relaxed">{f.body}</p>
+                {f.reco && <div className="mt-2 text-xs font-medium text-ice-700">Dans la démo recommandée</div>}
+              </div>
+            ))}
+          </div>
+        </Section>
 
         <Section id="urgent" title="À faire tout de suite sur BuilderBase" intro="Vu sur le tableau de bord de l'équipe à 11:00.">
           <div className="grid gap-4 md:grid-cols-3">
