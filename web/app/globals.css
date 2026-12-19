@@ -338,8 +338,8 @@ button.ai:hover,.btn.ai:hover{background:var(--ai-light);border-color:var(--ai-l
 .ai-check path{stroke-dashoffset:0}.boot .sheen::after{width:100%;transform:none}
 }
 .brand .wordmark{color:var(--ink)}
-/* Logos tracés (versions 2 et 3) : au chargement, le logo apparaît de Paris vers Lyon */
-.logo-mark.traced.draw .logo-fill{animation:logo-wipe .9s var(--ease) both}
-.logo-mark.traced.draw .logo-r .logo-fill{animation-delay:.25s}
-@keyframes logo-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@media(prefers-reduced-motion:reduce){.logo-mark.traced.draw .logo-fill{animation:none}}
+/* Logos tracés (versions 2 et 3) : le masque suit la boucle comme le trait de la version 1,
+   puis les anneaux des points s'allument un à un et s'effacent */
+.logo-mark.traced.draw .logo-flash{opacity:0;transform:scale(.4);animation:logo-flash .7s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(.55s + var(--i) * 70ms)}
+@keyframes logo-flash{45%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.logo-mark.traced.draw .logo-flash{display:none}}

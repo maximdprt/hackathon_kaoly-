@@ -4,7 +4,7 @@ export const metadata={title:'Logos · Sentinel'}
 const V:[LogoVariant,string,string,string][]=[
   [1,'Version 1 · Deux cercles','logo.jpeg','Géométrique et aéré, six points cerclés. Propre en grand, un peu fin à 16 px.'],
   [2,'Version 2 · Infini allongé','logo2.jpeg','Tracé directement depuis l’image : courbe fluide, reflets, points de tailles variées.'],
-  [3,'Version 3 · Bande épaisse','logo3.jpeg','Tracé directement depuis l’image : bande épaisse, points blancs dans la matière.'],
+  [3,'Version 3 · Bande épaisse','logo3.jpeg','Vectorisé depuis l’image : ruban épais vrillé, plis et reflets, points blancs dans la matière.'],
 ]
 const Cell=({label,children}:{label:string,children:React.ReactNode})=><div className="grid content-start gap-2"><small>{label}</small><div className="flex min-h-[72px] flex-wrap items-center gap-4 rounded-lg border border-line bg-[#FAFAFA] p-3">{children}</div></div>
 export default function Logos(){

@@ -1,5 +1,6 @@
 import {useId} from 'react'
 import {TRACES} from './logo-traces'
+import {LOGO_SPRITE} from './logo-sprite'
 
 // Boucle en 8 du logo : Paris à gauche (nuit), Lyon à droite (cyan), reliés au centre (64, 32).
 // Trois dessins possibles (variant), mêmes comportements : filtre de site, dessin au chargement, pulse quand un agent travaille.
@@ -54,23 +55,29 @@ export default function Logo({size=32,site=null,mode='static',className='',title
   </svg>
 }
 
-// Versions 2 et 3 : contour tracé depuis l'image de référence, rempli par le dégradé relevé sur l'image.
-// Les points cyan (moitié droite) reçoivent un anneau invisible qui s'allume quand un agent travaille.
+// Versions 2 et 3 : forme vectorisée depuis l'image de référence (logo-sprite.ts, injectée une fois par page par <LogoSprite/>).
+// Mêmes animations que la version 1 : le tracé se dessine le long de la boucle (masque), les points s'allument,
+// un point cyan parcourt la boucle ; les points de Lyon pulsent quand un agent travaille.
 function Traced({variant,size,site,mode,className,title,id}:{variant:2|3,size:number,site:string|null,mode:string,className:string,title?:string,id:string}){
-  const t=TRACES[variant],[,,w,h]=t.vb,mid=w/2,g='g'+id,l='l'+id,r='r'+id
-  const shape=(clip:string)=><g clipPath={`url(#${clip})`} className="logo-fill">
-    <path d={t.d} fill={t.dark||`url(#${g})`} fillRule="evenodd"/>
-    {t.layers?.map((y,i)=><path key={i} d={y.d} fill={`url(#${g}-${i})`} fillRule="evenodd"/>)}
-  </g>
+  const t=TRACES[variant],[,,w,h]=t.vb,mid=w/2,l='l'+id,r='r'+id,m='m'+id,draw=mode==='draw'
+  const shape=(clip:string)=><use href={`#sl${variant}-shape`} clipPath={`url(#${clip})`} mask={draw?`url(#${m})`:undefined}/>
+  const left=t.nodes.filter(([cx])=>cx<mid),right=t.nodes.filter(([cx])=>cx>=mid)
+  const ring=([cx,cy,rad]:[number,number,number],i:number,ai:boolean)=><circle key={i} cx={cx} cy={cy} r={rad*1.3} fill="none" stroke={draw?(ai?'#22D3EE':'#94A3B8'):'transparent'} strokeWidth={rad*.55}
+    className={'logo-node'+(ai?' ai':'')+(draw?' logo-flash':'')} style={{'--i':ai?i+left.length:i} as React.CSSProperties}/>
   return <svg viewBox={t.vb.join(' ')} width={size*w/h} height={size} role={title?'img':undefined} aria-label={title} aria-hidden={title?undefined:true}
     className={'logo-mark traced '+mode+(site?' site-'+site:'')+' '+className}>
     <defs>
-      <linearGradient id={g} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={w} y2="0">{t.stops.map(([o,c])=><stop key={o} offset={o} stopColor={c}/>)}</linearGradient>
-      {t.layers?.map((y,i)=><linearGradient key={i} id={`${g}-${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={w} y2="0">{y.stops.map(([o,c])=><stop key={o} offset={o} stopColor={c}/>)}</linearGradient>)}
       <clipPath id={l}><rect x="0" y="0" width={mid} height={h}/></clipPath>
       <clipPath id={r}><rect x={mid} y="0" width={w-mid} height={h}/></clipPath>
+      {draw&&<mask id={m} maskUnits="userSpaceOnUse" x="0" y="0" width={w} height={h}><path d={t.center} fill="none" stroke="#fff" strokeWidth={t.band} strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="logo-path"/></mask>}
     </defs>
-    <g className="logo-l">{shape(l)}</g>
-    <g className="logo-r">{shape(r)}{t.nodes.filter(([cx])=>cx>mid).map(([cx,cy,rad],i)=><circle key={i} cx={cx} cy={cy} r={rad*1.25} fill="none" stroke="transparent" strokeWidth={rad*.5} className="logo-node ai" style={{'--i':i} as React.CSSProperties}/>)}</g>
+    {/* coupé en deux moitiés seulement pour le filtre de site (sinon une couture apparaît au croisement) */}
+    {site?<><g className="logo-l">{shape(l)}</g><g className="logo-r">{shape(r)}</g></>:<use href={`#sl${variant}-shape`} mask={draw?`url(#${m})`:undefined}/>}
+    <g className="logo-l">{left.map((n,i)=>ring(n,i,false))}</g>
+    <g className="logo-r">{right.map((n,i)=>ring(n,i,true))}</g>
+    {draw&&<circle r={t.dot} fill="#22D3EE" opacity="0" className="logo-runner"><set attributeName="opacity" to="1" begin=".9s"/><animateMotion dur="2.4s" repeatCount="indefinite" path={t.center} begin=".9s"/></circle>}
   </svg>
 }
+
+// Formes des logos 2 et 3, à placer une fois dans la page (layout)
+export function LogoSprite(){return <div aria-hidden style={{position:"absolute",width:0,height:0,overflow:"hidden"}} dangerouslySetInnerHTML={{__html:LOGO_SPRITE}}/>}
