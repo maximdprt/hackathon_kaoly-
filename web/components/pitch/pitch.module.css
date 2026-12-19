@@ -101,3 +101,7 @@
 .notes summary{color:#9cc3e6;font-size:13px;margin-top:8px}
 .notes pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:var(--accent-line);margin-top:6px}
 .hint{position:fixed;top:12px;right:16px;font-size:12px;color:var(--muted);z-index:101}
+
+/* Téléphone en portrait : le deck reste en 16:9, on invite à tourner l’écran */
+.rotate{display:none}
+@media(orientation:portrait) and (max-width:700px){.rotate{display:flex;position:fixed;top:16px;left:16px;right:16px;z-index:101;align-items:center;gap:10px;font-size:14px;color:var(--ink-3);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.rotate svg{width:18px;height:18px;flex:none;color:var(--slate);transform:rotate(90deg)}}

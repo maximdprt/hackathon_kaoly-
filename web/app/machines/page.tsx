@@ -46,7 +46,7 @@ return <>
   <span className="ml-auto text-[13px] text-muted tabular-nums">{n(total)} machines{filtered?' filtrées':''} · par t CO2eq décroissantes</span>
 </form>
 <div className="overflow-x-auto">
-<table className="w-full text-sm border-collapse">
+<table className="w-full min-w-[600px] text-sm border-collapse">
   <thead className="bg-[var(--subtle)] text-left text-xs text-muted">
     <tr>{['Machine','Client','Marque','Gaz · t CO2eq','Prochain contrôle','Contrat'].map((h,i)=>
       <th key={h} scope="col" className={'px-4 py-2.5 font-medium whitespace-nowrap '+(i===3?'text-right':'')}>{h}</th>)}</tr>

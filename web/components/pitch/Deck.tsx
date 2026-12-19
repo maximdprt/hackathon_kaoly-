@@ -1,6 +1,6 @@
 'use client'
 import {useCallback,useEffect,useState} from 'react'
-import {ChevronLeft,ChevronRight} from 'lucide-react'
+import {ChevronLeft,ChevronRight,Smartphone} from 'lucide-react'
 import s from './pitch.module.css'
 import Logo from '../Logo'
 
@@ -37,6 +37,7 @@ export default function Deck({slides}:{slides:Slide[]}){
   const click=(e:React.MouseEvent)=>{if((e.target as HTMLElement).closest('a,button,details,summary'))return;go(i+1)}
 
   return <div className={s.screen}>
+    <p className={s.rotate} aria-hidden><Smartphone/>Tournez le téléphone pour voir le pitch en grand.</p>
     <section className={s.stage} onClick={click} aria-roledescription="présentation" aria-label={`Slide ${i+1} sur ${slides.length} : ${slide.title}`}>
       <div key={i} className={s.slide}>{slide.body}</div>
       <footer className={s.footer} onClick={e=>e.stopPropagation()}>

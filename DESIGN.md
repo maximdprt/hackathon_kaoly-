@@ -155,6 +155,13 @@ recherche Ctrl+K.
 
 **Badges IA** : fond `--ai-tint`, texte `--ai-ink`, ✦ en `--ai` : « ✦ Rempli par l'IA », « ✦ Brouillon rédigé par l'agent », « ✦ Nouveau », « ✦ Agent Relances ».
 
+**Responsive** (vérifié à 360, 390, 768, 1 024 et 1 280 px, aucune page ne défile horizontalement)
+- Les réinitialisations globales vont dans `@layer base` (ex. `*{min-width:0}`) : une règle hors couche écrase les classes Tailwind (`min-w-*`, etc.).
+- Un tableau a toujours un conteneur `overflow-x-auto` et une largeur minimale (`min-w-[600px]`…) : il défile dans sa carte au lieu de s'écraser. Les tableaux ne coupent jamais un mot (`table{overflow-wrap:normal}`), contrairement aux cartes (`overflow-wrap:anywhere`).
+- Une ligne flex qui mêle un libellé et un badge passe à la ligne (`flex-wrap`), le libellé dans son propre élément ; un en-tête avec un bloc à droite donne une base à la colonne de texte (`basis-72`) pour que le bloc passe dessous sur téléphone.
+- Les contrôles segmentés et les onglets défilent horizontalement, libellés sur une ligne.
+- Le pitch reste en 16:9 ; en portrait sur téléphone, un message invite à tourner l'écran.
+
 **Mobile (écran technicien)** : cibles tactiles de 48–56 px, texte de 16 px minimum, bouton micro central de **96 px en cyan**, une seule action principale en bas (`.dock`). Le téléphone est plein écran sous 768 px.
 
 ---

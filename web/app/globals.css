@@ -24,7 +24,7 @@
 /* ── Base ───────────────────────────────────────────────── */
 html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-*{min-width:0}
+@layer base{*{min-width:0}table{overflow-wrap:normal}}
 ::selection{background:var(--line-soft);color:var(--ink)}
 h1,h2,h3,b,strong,.kpi{font-weight:600}
 h1{font-size:28px;line-height:1.2;letter-spacing:-.02em}
@@ -89,7 +89,8 @@ aside nav a.active svg{color:var(--ink)}
 .asof{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .asof i{width:7px;height:7px;border-radius:50%;background:var(--gain);box-shadow:0 0 0 3px var(--gain-soft)}
 .segments{padding:3px;gap:2px;background:var(--sunken);border-color:var(--line);min-height:40px;box-shadow:inset 0 1px 1px rgb(16 24 40/.03)}
-.segments a{padding:0 14px;height:32px;border-radius:5px;font-size:14px;font-weight:500;transition:background-color var(--t) var(--ease),color var(--t) var(--ease)}
+.segments{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.segments a{flex:none;white-space:nowrap;padding:0 14px;height:32px;border-radius:5px;font-size:14px;font-weight:500;transition:background-color var(--t) var(--ease),color var(--t) var(--ease)}
 .segments a:not(.chosen){color:var(--ink-2)}
 .segments a:not(.chosen):hover{background:var(--surface);text-decoration:none}
 .segments a.chosen{box-shadow:var(--shadow-sm)}

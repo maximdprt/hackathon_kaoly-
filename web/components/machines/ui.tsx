@@ -9,7 +9,7 @@ import {n} from '@/lib/format'
 export function Kpi({href,label,value,sub,kind,tone,active,source}:{href:string,label:string,value:ReactNode,sub?:ReactNode,kind:Kind,tone?:'loss'|'gain',active?:boolean,source?:ReactNode}){
 return <div className={'card tile relative p-0! '+(active?'border-[var(--slate)]! ring-1 ring-[var(--slate)]':'')}>
 <a href={href} aria-current={active?'true':undefined} className="flex flex-col gap-1 px-[18px] pt-4 pb-3 text-[var(--ink)]! hover:no-underline!">
-<span className="flex items-center justify-between gap-2 text-[13.5px] font-medium text-[var(--muted)]">{label}<Evidence kind={kind}/></span>
+<span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[13.5px] font-medium text-[var(--muted)]"><span className="[overflow-wrap:normal]">{label}</span><Evidence kind={kind}/></span>
 <strong className={'tabular-nums '+(tone==='loss'?'text-[var(--loss)]':tone==='gain'?'text-[var(--gain)]':'')}>{value}</strong>
 {sub&&<small className="text-[var(--muted)]">{sub}</small>}
 </a>
