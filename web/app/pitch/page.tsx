@@ -89,12 +89,12 @@ export default async function Pitch(){
       </>},
 
     {title:'The ask',seconds:30,
-      say:`MAXIM: "Brévane today: ${eur(d.revenue12.ht)} of revenue invoiced in twelve months, and a plan that needs one million euros more a year. With Sentinel: ${eur(v('value_central'))} of extra profit in year one. We're raising ${eur(v('raise_amount'))}, at ${eur(v('pre_money'))} pre-money: that's 18 months of runway. The roadmap: in six months, Brévane live with its ${en(d.volumes.team)} technicians. In one year, ${v('plan_2027_clients')} clients. In two years, ${v('plan_2028_clients')} clients and ${eur(v('plan_2028_arr'))} of recurring revenue; we break even in 2029. And from Kaoly: introductions to the field-service companies in your portfolio."`,
+      say:`MAXIM: "Brévane today: ${eur(d.revenue12.ht)} of revenue invoiced in twelve months, and a plan that needs one million euros more a year. With Sentinel: ${eur(v('pilotage_value_central'))} of extra profit in year one. We're raising ${eur(v('raise_amount'))}, at ${eur(v('pre_money'))} pre-money: that's 18 months of runway. The roadmap: in six months, Brévane live with its ${en(d.volumes.team)} technicians. In one year, ${v('plan_2027_clients')} clients. In two years, ${v('plan_2028_clients')} clients and ${eur(v('plan_2028_arr'))} of recurring revenue; we break even in 2029. And from Kaoly: introductions to the field-service companies in your portfolio."`,
       body:<>
         <div className={s.head}><h1 className={s.title}>We’re raising <span className={s.accent}>{eur(v('raise_amount'))}</span></h1><Mark/></div>
         <div className={s.keys} style={{marginTop:0,marginBottom:0}}>
           <div className={s.key}><strong>{eur(d.revenue12.ht)}</strong><span>Brévane revenue today</span><small>12 months, invoiced</small></div>
-          <div className={s.key}><strong className={s.gain}>+{eur(v('value_central'))}</strong><span>with Sentinel, year 1</span><small>extra profit</small></div>
+          <div className={s.key}><strong className={s.gain}>+{eur(v('pilotage_value_central'))}</strong><span>with Sentinel, year 1</span><small>extra profit</small></div>
           <div className={s.key}><strong>{eur(v('pre_money'))}</strong><span>pre-money</span><small>18 months of runway</small></div>
         </div>
         <div className={`${s.road} ${s.push}`}>
