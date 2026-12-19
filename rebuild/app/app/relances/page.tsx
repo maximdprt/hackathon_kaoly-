@@ -8,7 +8,7 @@ export default async function Relances() {
   const [{quotes, invoices}, clients] = await Promise.all([followUps(t.technician_id), weekClients(t.technician_id)])
   const next = Object.fromEntries(clients.map(c => [c.client_id, c.next_date]))
   return <div className="scroll">
-    <header className="top"><h1>Relances</h1><p className="sub">Les clients que tu vois cette semaine. Une relance faite par le technicien qui passe vaut dix mails de la compta.</p></header>
+    <header className="top"><h1>Relances</h1><p className="sub">Les clients que tu vois cette semaine. Tu passes chez eux cette semaine : le bon moment pour en parler.</p></header>
     <div className="body fade-in">
       <div className="sec-t">DEVIS EN ATTENTE ({quotes.length})</div>
       {quotes.length === 0 && <div className="card tight muted">Aucun devis en attente chez tes clients.</div>}

@@ -51,7 +51,7 @@ export default async function Admin({searchParams}: {searchParams: Promise<{site
           <p style={{fontSize: 15}}>Aucun poste supprimé, aucune embauche : Sentinel enlève de la saisie et des appels, il ne remplace personne.</p>
           <dl className="kv" style={{marginTop: 6}}>
             <dt>Techniciens actifs (12 mois)</dt><dd className="num">{num(fi.techs)}</dd>
-            <dt>Appels « où en est mon intervention ? »</dt><dd className="num">{num(d.calls.tracking12)} · {num(d.calls.tracking_hours)} h</dd>
+            <dt>Appels « où en est mon intervention ? » (groupe)</dt><dd className="num">{num(d.calls.tracking12)} · {num(d.calls.tracking_hours)} h</dd>
             <dt>Appels manqués lundi 8h-10h</dt><dd className="num">{pct(d.calls.missed_monday)} (reste : {pct(d.calls.missed_rest)})</dd>
             <dt>Réparé dès la 1re visite</dt><dd className="num">{pct(fi.ftfr12)}</dd>
           </dl>
@@ -73,7 +73,7 @@ export default async function Admin({searchParams}: {searchParams: Promise<{site
       <h2>Ce que les techniciens peuvent vendre sur place</h2>
       <p className="intro">Chiffre d'affaires, pas du résultat : à ne pas additionner entre eux ni avec le bloc précédent.</p>
       <div className="kpis">
-        <Kpi title="Devis nés d'une intervention, envoyés le jour même" nature="ca" value={eur(quoteGain) + ' HT/an'} sub={<>Un devis envoyé en ≤ 2 jours est signé à {pct(fast.win)} ; ceux nés d'une intervention le sont à {pct(q.from_visit_win)} aujourd'hui. Délai moyen d'envoi, tous devis : {num(q.avg_delay, 1)} jours ; {pct(q.fast_share, 0)} partent en ≤ 2 jours.</>}
+        <Kpi title="Devis nés d'une intervention, envoyés le jour même (groupe)" nature="ca" value={eur(quoteGain) + ' HT/an'} sub={<>Un devis envoyé en ≤ 2 jours est signé à {pct(fast.win)} ; ceux nés d'une intervention le sont à {pct(q.from_visit_win)} aujourd'hui. Délai moyen d'envoi, tous devis : {num(q.avg_delay, 1)} jours ; {pct(q.fast_share, 0)} partent en ≤ 2 jours.</>}
           how={`${num(q.visit_n12)} devis nés d'une intervention et tranchés sur 12 mois × (${pct(fast.win)} − ${pct(q.from_visit_win)}) × ${eur(q.visit_avg_won_ht)} HT (montant moyen d'un de ces devis signé). Hypothèse : envoyés depuis l'app le jour même, ils se signent au taux observé des devis déjà envoyés en ≤ 2 jours. Corrélation observée, pas preuve de causalité. Les autres devis (${num(q.n12)} au total) ne sont pas comptés. Groupe.`}
           feature="le devis part de la clôture le jour même, puis relances J+3 et J+7."/>
         <Kpi title="Contrôles F-gas en retard (hors contrat)" nature="ca" value={eur(f.annual_eur) + ' HT/an'} sub={<>{num(f.machines)} machines chez {num(f.clients)} clients, obligation légale non faite.</>}

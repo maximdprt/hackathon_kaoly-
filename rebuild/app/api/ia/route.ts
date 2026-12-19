@@ -27,19 +27,22 @@ export async function POST(req: Request) {
   const key = process.env.ANTHROPIC_API_KEY
   if (!key) return Response.json(fallback(b))
   const ask = b.kind === 'followup'
-    ? `Rédige un mail court et poli (5 lignes max) du technicien ${b.tech} au client ${b.client} (contact : ${b.contact ?? 'inconnu'}). Objet de la relance : ${b.what}. Le technicien passe chez le client ${b.when ?? 'bientôt'}. Ton : direct, humain, pas commercial. Réponds en JSON {"email": "..."} sans rien d'autre.`
+    ? `Rédige un mail court et poli (5 lignes max) du technicien ${b.tech} au client ${b.client} (contact : ${b.contact ?? 'inconnu'}). Objet de la relance : ${b.what}. Le technicien passe chez le client ${b.when ?? 'bientôt'}. Ton : direct, humain, pas commercial. Réponds uniquement avec le texte du mail, sans objet ni commentaire.`
     : `Tu aides un technicien frigoriste de Brévane à clôturer une intervention depuis son téléphone.
 Client : ${b.client} (contact : ${b.contact ?? 'inconnu'}). Machine : ${b.equipment}. Type : ${b.visitType}. Résultat : ${b.outcome}. Temps sur place : ${b.minutes} min.
 Pièces : ${Array.isArray(b.parts) && b.parts.length ? (b.parts as string[]).join(', ') : 'aucune'}. Devis demandé : ${b.quote ?? 'non'}.
 Notes du technicien (en vrac) : « ${b.notes || '(aucune)'} »
-1) "report" : compte-rendu technique factuel, 3 à 5 lignes, sans rien inventer au-delà des notes.
-2) "email" : mail court au client (6 lignes max), clair, sans jargon, signé ${b.tech}, Brévane.
-Réponds uniquement en JSON {"report": "...", "email": "..."}.`
+Écris exactement deux blocs, séparés par une ligne contenant seulement ===== :
+1) le compte-rendu technique factuel, 3 à 5 lignes, sans rien inventer au-delà des notes ;
+2) un mail court au client (6 lignes max), clair, sans jargon, signé ${b.tech}, Brévane.
+Pas de titre, pas de markdown, rien d'autre.`
   try {
     const client = new Anthropic({apiKey: key})
-    const msg = await client.messages.create({model: 'claude-sonnet-5-5', max_tokens: 700, messages: [{role: 'user', content: ask}]})
+    const msg = await client.messages.create({model: 'claude-sonnet-5-5', max_tokens: 1200, messages: [{role: 'user', content: ask}]})
     const text = msg.content.map(c => (c.type === 'text' ? c.text : '')).join('')
-    const json = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
+    if (!text.trim()) throw new Error('réponse vide')
+    const [report, email] = text.split(/^\s*=====\s*$/m).map(x => x.trim())
+    const json = b.kind === 'followup' ? {email: text.trim()} : email ? {report, email} : {report: text.trim()}
     return Response.json({...fallback(b), ...json, source: 'Rédigé par Claude (claude-sonnet-5-5) · à relire avant envoi'})
   } catch (e) {
     console.error('[ia]', (e as Error).message)
