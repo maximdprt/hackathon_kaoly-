@@ -33,3 +33,17 @@
 - 17:10 Capture Playwright — 1800/1800 images.
 - 17:10 MP4 et affiche JPEG exportés dans web/public/video/.
 - ffprobe OK, 60 s, 1080p30, H.264 + AAC, 20696345 octets. Pulsation vérifiée et 12 images extraites.
+- 17:17 Capture Playwright — 306/1800 images.
+- 17:17 Capture Playwright — 756/1800 images.
+- 17:17 Capture Playwright — 1350/1800 images.
+- 17:18 Capture Playwright — 1656/1800 images.
+- 17:18 Capture Playwright — 1800/1800 images.
+- 17:18 MP4 et affiche JPEG exportés dans web/public/video/.
+- ffprobe OK, 60 s, 1080p30, H.264 + AAC, 21558690 octets. Pulsation vérifiée et 12 images extraites.
+- 17:18 Capture Playwright — 306/1800 images.
+- 17:18 Capture Playwright — 756/1800 images.
+- 17:19 Capture Playwright — 1350/1800 images.
+- 17:19 Capture Playwright — 1656/1800 images.
+- 17:19 Capture Playwright — 1800/1800 images.
+- 17:19 MP4 et affiche JPEG exportés dans web/public/video/.
+- ffprobe OK, 60 s, 1080p30, H.264 + AAC, 21576209 octets. Pulsation vérifiée et 12 images extraites.

@@ -10,6 +10,7 @@ const art='../../web/public/illustrations/'
 const sources={logo:'../../web/app/icon.svg',hero:art+'hero-brevane.png',room:art+'chambre-froide.png',van:art+'camion-frigorifique.png',fridge:art+'vitrine.png',kitchen:art+'2.5d/cuisine.webp',workshop:art+'2.5d/atelier.webp'}
 for(const n of 'dash agents clients devis'.split(' '))sources[n]='shots/'+n+'.png'
 for(const n of 'step0 step1 step2 step3 step4'.split(' '))sources['ph-'+n]='shots/phone-'+n+'.png'
+for(const n of [0,2,4])sources['app'+n]='shots/app-step'+n+'.png'
 const ready=Promise.all([...Object.keys(sources).map(async k=>{const im=imgs[k]=new Image();im.src=sources[k];await im.decode()}),
  document.fonts.load('750 120px Display'),document.fonts.load('550 52px Body')])
 const {PI,sin,cos}=Math,cl=x=>Math.min(1,Math.max(0,x)),ease=x=>1-(1-cl(x))**4,smooth=x=>cl(x)**2*(3-2*cl(x))
@@ -83,6 +84,17 @@ function cursor(x,y,press){
   const p=new Path2D('M0 0 L3 30 L11 22 L18 33 L24 30 L17 19 L29 18 Z');c.fill(p);c.stroke(p)
  })
 }
+// Capture dans un navigateur + curseur qui vient cliquer (X, Y) au temps tc, puis halo cyan sur la zone R
+function clickShot(name,x,y,w,sx,sy,sw,sh,z,X,Y,tc,R=null,from=[260,180]){
+ browser(name,x,y,w,sx,sy,sw,sh,z,0,R?()=>hilite(R[0],R[1],R[2],R[3],sx,sy,sw,w,appear(tc+.25,.7)):null)
+ const k=w/sw*z,px=x+(X-sx-sw/2)*k,py=y+(Y-sy-sh/2)*k,m=smooth((t-tc+1.1)/1)
+ if(t<tc+2.4)cursor(px+from[0]*(1-m),py+from[1]*(1-m),(t-tc)*1.6)
+}
+// Callout : gros chiffre + libellé, entrée par la gauche
+function callout(x,y,big,label,sub,col,delay,size=132){
+ const u=appear(delay,.7);if(u<=0)return
+ c.save();c.globalAlpha*=u;group(x-40*(1-u),y,1,0,()=>{box(-6,-120,8,250,4,col);type(big,18,-40,size,col,720,760,'left');type(label,22,62,40,white,700,620,'left',0);if(sub)type(sub,22,112,28,'#BFD0F8',700,520,'left',0)});c.restore()
+}
 function wave(x,y,width,col){
  for(let i=0;i<80;i++){
   const a=i/79,h=4+Math.pow(sin(PI*a),2)*(.54+.46*sin(i*.36+b*3))*(54+40*sin(i*1.15-b*5))
@@ -113,7 +125,7 @@ function scene(){
  else if(b<54)techApp()
  else if(b<63)quotes()
  else if(b<68)approve()
- else if(b<79)agents()
+ else if(b<84)agents()
  else if(b<88)scoring()
  else end()
 }
@@ -150,28 +162,37 @@ function leak(){
   c.globalAlpha=u;type(a,x,Y+290,32,heat,320,600,'center',0);type(bb,x,Y+330,32,heat,320,600,'center',0);c.globalAlpha=1})
 }
 
-// 3 · Les chiffres (10,2 → 14,4 s)
+// 3 · Les chiffres, cliqués dans l'app (10,2 → 14,4 s)
 function numbers(){
- t=b-17;bg()
- rise('Brévane’s own data',960,150,48,'#BFD0F8',0,1600,560,'center',0)
- const k=[[DATA.unbilled,'never invoiced',DATA.unbilledJobs+' jobs: the report never reached the office'],
-  [DATA.quoteFast+' → '+DATA.quoteSlow,'quotes signed when sent late',DATA.quotesLate+' quotes sent after 2 days'],
-  [DATA.warranties,'warranty claims missed',DATA.warrantyEur+' of parts paid by Brévane']]
- k.forEach(([v,l,why],i)=>{const x=340+i*620,d=.3+i*1.6,u=appear(d,.7);if(u<=0)return
-  c.save();c.globalAlpha*=u;box(x-250,330,500*u,5,2,heat)
-  type(v,x,470+30*(1-u),i===1?118:150,heat,560,760,'center');type(l,x,620,40,white,540,620,'center',0)
-  c.globalAlpha*=appear(d+.6,.7);type(why,x,700,28,'#BFD0F8',540,520,'center',0);c.restore()})
+ const T=b-17;bg()
+ const i=T<2.3?0:T<4.6?1:2;t=T-i*2.3
+ c.save();c.globalAlpha=.9;type('Brévane’s own data, in the app',960,70,34,'#BFD0F8',1600,560,'center',0);c.restore()
+ const e=ease(t/.5)
+ c.save();c.globalAlpha*=e
+ if(i===0){clickShot('dash',1250,560,900,1400,20,760,760,1,1700,255,.9,[1440,200,480,110])
+  callout(120,540,DATA.unbilled,'never invoiced',DATA.unbilledJobs+' jobs done',heat,1.3)}
+ else if(i===1){clickShot('devis',1270,560,1100,820,230,1340,700,1,1950,520,.9,[1720,405,395,265])
+  callout(120,540,DATA.quoteFast+'→'+DATA.quoteSlow,'quotes signed when late',DATA.quotesLate+' quotes sent after 2 days',heat,1.3,110)}
+ else{clickShot('dash',1270,560,1100,780,880,1060,470,1,1270,1160,.9,[1145,1095,265,205])
+  callout(120,540,DATA.warranties,'warranty claims missed',DATA.warrantyEur+' of parts paid by Brévane',heat,1.3)}
+ c.restore()
 }
 
-// 4 · BRÉVANE Sentinel, la V2 de Brévane (14,4 → 19,2 s)
+// 4 · BRÉVANE Sentinel, la V2 de Brévane : la vitrine de l'app, étapes cliquées (14,4 → 19,2 s)
 function built(){
  t=b-24;bg(true)
- rise('So we built',960,260,56,muted,0,1400,520,'center',0)
- const u=appear(.7,1.2),pulse=.5+.5*sin(t*3)
- glow(960,520,520*u,'#22D3EE40')
- mark(1020,520,1.15*(.9+.1*u),u,appear(1.8,.8))
- rise('The V2 of Brévane.',960,760,72,navy,2.6,1600,720)
- rise('Same company, same people. A new nervous system.',960,860,40,blue,3.6,1600,560,'center',0)
+ mark(700,110,.62,appear(0,.8),appear(.5,.6))
+ rise('= the V2 of Brévane',1340,110,52,blue,.6,800,680,'left',0)
+ const step=t<2.9?0:t<5.6?2:4,img='app'+step,z=1+.012*t,u=ease((t-.3)/1)
+ c.save();c.globalAlpha*=u
+ const W=1440,sx=100,sy=200,sw=1960,sh=1060
+ browser(img,960,680+60*(1-u),W,sx,sy,sw,sh,z)
+ // clics : étape 3 (bon dicté ou photo) puis étape 5 (messages automatiques)
+ const k=W/sw*z,P=(X,Y)=>[960+(X-sx-sw/2)*k,680+(Y-sy-sh/2)*k]
+ if(t<2.9){const [px,py]=P(615,953),m=smooth((t-1.3)/1);cursor(px+300*(1-m),py-120*(1-m),(t-2.4)*1.6)}
+ else if(t<5.6){const [px,py]=P(659,1050),m=smooth((t-4)/1);const [qx,qy]=P(615,770);cursor(qx+(px-qx)*m,qy+(py-qy)*m,(t-5.1)*1.6)}
+ else{const [px,py]=P(659,1050);cursor(px,py,0)}
+ c.restore()
 }
 
 // 5 · Ce que fait Sentinel : photo, voix, texte → tout le reste (19,2 → 25,2 s)
@@ -218,7 +239,7 @@ function quotes(){
  rise('Ready to send in one click.',960,215,76,blue,.5)
  const u=ease(t/1.2),z=1+.03*t
  c.save();c.globalAlpha*=u
- browser('devis',960,700+80*(1-u),1320,360,330,1800,900,z,0,()=>hilite(370,880,1780,310,360,330,1800,1320,appear(2,1.2)))
+ clickShot('devis',960,700+80*(1-u),1320,360,330,1800,900,z,680,760,1.8,[370,880,1780,310])
  c.restore()
 
 }
@@ -235,26 +256,33 @@ function approve(){
  cursor(bx+260*(1-m),by+160*(1-m),(t-2.3)*1.6)
 }
 
-// 9 · Les 6 agents (40,8 → 47,4 s)
+// 9 · Les 6 agents : chacun avec l'écran où il agit (40,8 → 50,4 s)
 function agents(){
- t=b-68;bg()
- c.save();c.globalAlpha=.1;c.drawImage(imgs.kitchen,1150,360,900,750);c.restore()
- rise('6 AI agents. One per real problem.',960,120,72,white)
- const A=[['Voice report','30 s of voice → report, invoice, summary'],['Billing','every finished job becomes an invoice'],['Warranties','claims prepared before the deadline'],
-  ['Quotes','drafted at the visit, sent in one click'],['Parts','the right part, before the visit'],['Customer service','arrival SMS, fewer calls to the office']]
- A.forEach(([n,d],i)=>{const col=i%3,row=Math.floor(i/3),x=330+col*630,y=380+row*290,u=appear(.6+i*.75,.7);if(u<=0)return
-  c.save();c.globalAlpha*=u;group(x,y+30*(1-u),1,0,()=>{
-   box(-280,-110,560,220,22,'#13294A');c.strokeStyle='#22D3EE55';c.lineWidth=2;path(-280,-110,560,220,22);c.stroke()
-   dot(-215,-48,34,'#0E7490');type(String(i+1),-215,-50,36,white,60,760)
-   type(n,-162,-50,44,white,420,700,'left',0)
-   type(d,-246,40,29,'#BFD0F8',500,520,'left',0)
-  });c.restore()})
- rise('They prepare. People decide. Nobody is replaced.',960,1000,44,cyan,5.4,1800,620,'center',0)
+ const T=b-68;bg()
+ const A=[['Voice report','30 s of voice → report + invoice'],['Billing','every finished job → an invoice'],['Warranties','claims prepared before the deadline'],
+  ['Quotes','drafted at the visit, sent in 1 click'],['Parts','the right part, before the visit'],['Customer service','arrival SMS, fewer calls']]
+ const D=16/6,i=Math.min(5,Math.floor(T/D));t=T-i*D
+ c.save();t=T;rise('6 AI agents',120,110,76,white,0,900,760,'left');c.restore()
+ A.forEach(([n,d],j)=>{const y=250+j*125,on=j===i,seen=j<=i
+  c.save();c.globalAlpha=seen?(on?1:.45):.18
+  box(100,y-50,620,104,18,on?'#13294A':'#0F2240');if(on){c.strokeStyle=cyan;c.lineWidth=3;path(100,y-50,620,104,18);c.stroke()}
+  dot(150,y,24,on?'#0E7490':'#33465E');type(String(j+1),150,y-2,26,white,40,760)
+  type(n,190,y-18,34,white,500,700,'left',0);type(d,190,y+24,24,'#BFD0F8',500,520,'left',0);c.restore()})
+ t=T-i*D;const e=ease(t/.5)
+ c.save();c.globalAlpha*=e
+ if(i===0){phone('step2',1300,560,860,-.03);const k=t%1;c.strokeStyle='rgba(34,211,238,'+(1-k)*.9+')';c.lineWidth=4;c.beginPath();c.arc(1314,520,40+k*60,0,PI*2);c.stroke()}
+ else if(i===1)clickShot('dash',1320,580,1060,780,880,1060,470,1,1040,1328,.9,[805,1120,265,180])
+ else if(i===2)clickShot('dash',1320,580,1060,780,880,1060,470,1,1380,1328,.9,[1145,1095,265,205])
+ else if(i===3)clickShot('devis',1320,580,1060,360,330,1800,900,1,680,760,.9,[370,880,1780,310])
+ else if(i===4)phone('step3',1300,560,860,.03)
+ else phone('step4',1300,560,860,-.02)
+ c.restore()
+ c.save();t=T;rise('They prepare. People decide.',1300,1020,40,cyan,14,1100,620,'center',0);c.restore()
 }
 
 // 10 · Chaque client a son score et sa fiche (47,4 → 52,8 s)
 function scoring(){
- t=b-79;bg(true)
+ t=b-84;bg(true)
  rise('Every client scored.',960,120,76,navy)
  rise('Every file complete.',960,215,76,blue,.5)
  const u=ease(t/1.2),z=1+.025*t
