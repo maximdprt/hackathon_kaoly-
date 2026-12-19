@@ -7,10 +7,8 @@ import {siteName} from '../lib/format'
 import CommandPalette from './CommandPalette'
 import Logo from './Logo'
 const groups=[
-['Pilotage',[['/admin','Admin',LockKeyhole],['/impact','Impact',TrendingUp],['/','Cockpit',Gauge],['/agents','Agents IA',Workflow]]],
-['Clients',[['/clients','Clients',Users],['/machines','Parc machines',Refrigerator],['/commercial','Commercial',Megaphone]]],
-['Opérations',[['/technicien','Technicien',Mic],['/cash','Cash',Wallet],['/atelier','Atelier',PackageSearch],['/devis','Devis',FileClock]]],
-['Présenter',[['/demo','Démo',MonitorPlay],['/offre','L’offre',FileText],['/contrat','Contrat',FileSignature],['/histoire','Le récit',BookOpen],['/pitch','Pitch',Presentation]]],
+['Opérations',[['/','Dashboard',Gauge],['/agents','Agents',Workflow],['/clients','Clients',Users],['/machines','F-gas',Refrigerator],['/cash','Devis et pertes',Wallet],['/atelier','Atelier',PackageSearch]]],
+['Admin',[['/admin','Admin',LockKeyhole],['/impact','Impact',TrendingUp]]],
 ] as const
 // Deux espaces seulement : Admin (direction + bureau, valide les actions) et Technicien
 const roles={Admin:['Admin','Direction et bureau','/impact'],Technicien:['Technicien','Terrain','/technicien']} as const
