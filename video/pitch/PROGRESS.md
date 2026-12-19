@@ -26,3 +26,10 @@
 - 16:44 MP4 et affiche JPEG exportés dans web/public/video/.
 - ffprobe OK, 60 s, 1080p30, H.264 + AAC, 22970188 octets. Pulsation vérifiée et 12 images extraites.
 - 16:44 V2 à relire — 12 vues à 5 s d’intervalle, raccords et affiche contrôlés. Aucun gel de 0,6 s. Copies publiques identiques aux exports, fichiers de travail régénérables retirés.
+- 17:09 Capture Playwright — 306/1800 images.
+- 17:09 Capture Playwright — 756/1800 images.
+- 17:09 Capture Playwright — 1350/1800 images.
+- 17:10 Capture Playwright — 1656/1800 images.
+- 17:10 Capture Playwright — 1800/1800 images.
+- 17:10 MP4 et affiche JPEG exportés dans web/public/video/.
+- ffprobe OK, 60 s, 1080p30, H.264 + AAC, 20696345 octets. Pulsation vérifiée et 12 images extraites.
