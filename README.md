@@ -7,7 +7,7 @@
 | **Équipe** | `sentinel` |
 | **Membres (2)** | Maxim Duprat · Corentin Ballonad |
 | **App en ligne (testable en 1 clic)** | **[https://brevane-os.vercel.app](https://brevane-os.vercel.app)** |
-| **Lien de démo** | à venir |
+| **Lien de démo** | **[Vidéo de 2 min (MP4)](https://brevane-os.vercel.app/video/sentinel-demo.mp4)** |
 | **Schéma d'orchestration IA** | [section 6 ci-dessous](#6-schéma-dorchestration-ia) · fichier [`docs/orchestration.svg`](docs/orchestration.svg) (aussi téléversé sur BuilderBase) |
 | **Base de données (copie publique)** | [`db/README.md`](db/README.md) : schéma SQL + données des 18 tables |
 
