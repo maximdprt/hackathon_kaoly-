@@ -18,6 +18,8 @@ export type LogoVariant=1|2|3
 // Version retenue pour le produit (voir /logos pour comparer)
 export const LOGO_VARIANT:LogoVariant=1
 export const LOOP=VARIANTS[1].loop
+// Moment (0 → 1) où le tracé de la version 1 atteint chaque point : gauche puis droite
+const REACH1=[.59,.75,.91,.089,.25,.41]
 
 type Props={size?:number,site?:string|null,mode?:'static'|'draw'|'busy',className?:string,title?:string,halo?:string,variant?:LogoVariant}
 
@@ -32,8 +34,8 @@ export default function Logo({size=32,site=null,mode='static',className='',title
     {v.track&&<path d={v.loop} fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1.1" pathLength={1} className="logo-path" clipPath={`url(#${clip})`}/>}
   </>
   const node=([cx,cy,rad]:Node,i:number,ai:boolean,k:number)=>v.dots
-    ?<circle key={k} cx={cx} cy={cy} r={rad} fill="#fff" stroke="none" className={'logo-node'+(ai?' ai':'')} style={{'--i':i} as React.CSSProperties}/>
-    :<circle key={k} cx={cx} cy={cy} r={rad} fill="#fff" stroke={ai?(i===v.left.length+Math.floor(v.right.length/2)?'#22D3EE':'#06B6D4'):'#3B5470'} strokeWidth={rad*.64} className={'logo-node'+(ai?' ai':'')} style={{'--i':i} as React.CSSProperties}/>
+    ?<circle key={k} cx={cx} cy={cy} r={rad} fill="#fff" stroke="none" className={'logo-node'+(ai?' ai':'')} style={{'--i':i,'--t':REACH1[i]} as React.CSSProperties}/>
+    :<circle key={k} cx={cx} cy={cy} r={rad} fill="#fff" stroke={ai?(i===v.left.length+Math.floor(v.right.length/2)?'#22D3EE':'#06B6D4'):'#3B5470'} strokeWidth={rad*.64} className={'logo-node'+(ai?' ai':'')} style={{'--i':i,'--t':REACH1[i]} as React.CSSProperties}/>
   return <svg viewBox={v.vb.join(' ')} width={size*w/h} height={size} role={title?'img':undefined} aria-label={title} aria-hidden={title?undefined:true}
     className={'logo-mark '+mode+(site?' site-'+site:'')+' '+className}>
     <defs>
@@ -51,7 +53,7 @@ export default function Logo({size=32,site=null,mode='static',className='',title
     {v.track&&<path d={v.over} stroke="#fff" strokeOpacity=".55" strokeWidth="1.1" className="logo-over"/>}
     <g className="logo-l">{v.left.map((n,i)=>node(n,i,false,i))}</g>
     <g className="logo-r">{v.right.map((n,i)=>node(n,i+v.left.length,true,i))}</g>
-    {mode==='draw'&&<circle r={3.2} fill="#22D3EE" className="logo-runner"><animateMotion dur="2.4s" repeatCount="indefinite" path={v.loop} begin=".9s"/></circle>}
+    {mode==='draw'&&<circle r={3.2} fill="#22D3EE" opacity="0" className="logo-runner"><set attributeName="opacity" to="1" begin="1.9s"/><animateMotion dur="2.4s" repeatCount="indefinite" path={v.loop} begin="1.9s"/></circle>}
   </svg>
 }
 
@@ -62,8 +64,11 @@ function Traced({variant,size,site,mode,className,title,id}:{variant:2|3,size:nu
   const t=TRACES[variant],[,,w,h]=t.vb,mid=w/2,l='l'+id,r='r'+id,m='m'+id,draw=mode==='draw'
   const shape=(clip:string)=><use href={`#sl${variant}-shape`} clipPath={`url(#${clip})`} mask={draw?`url(#${m})`:undefined}/>
   const left=t.nodes.filter(([cx])=>cx<mid),right=t.nodes.filter(([cx])=>cx>=mid)
-  const ring=([cx,cy,rad]:[number,number,number],i:number,ai:boolean)=><circle key={i} cx={cx} cy={cy} r={rad*1.3} fill="none" stroke={draw?(ai?'#22D3EE':'#94A3B8'):'transparent'} strokeWidth={rad*.55}
-    className={'logo-node'+(ai?' ai':'')+(draw?' logo-flash':'')} style={{'--i':ai?i+left.length:i} as React.CSSProperties}/>
+  const ring=([cx,cy,rad,at]:typeof t.nodes[number],i:number,ai:boolean)=><circle key={i} cx={cx} cy={cy} r={rad*1.3} fill="none" stroke={draw?(ai?'#22D3EE':'#94A3B8'):'transparent'} strokeWidth={rad*.55}
+    className={'logo-node'+(ai?' ai':'')+(draw?' logo-flash':'')} style={{'--i':ai?i+left.length:i,'--t':at} as React.CSSProperties}/>
+  // Au chargement, les trous des points sont bouchés de la couleur de la bande, puis chaque point blanc apparaît quand le tracé l'atteint
+  const points=draw&&<>{t.nodes.map(([cx,cy,rad,,c],i)=><circle key={'c'+i} cx={cx} cy={cy} r={rad*1.12} fill={c}/>)}
+    {t.nodes.map(([cx,cy,rad,at],i)=><circle key={'d'+i} cx={cx} cy={cy} r={rad*1.04} fill="#fff" className="logo-node" style={{'--t':at} as React.CSSProperties}/>)}</>
   return <svg viewBox={t.vb.join(' ')} width={size*w/h} height={size} role={title?'img':undefined} aria-label={title} aria-hidden={title?undefined:true}
     className={'logo-mark traced '+mode+(site?' site-'+site:'')+' '+className}>
     <defs>
@@ -72,10 +77,10 @@ function Traced({variant,size,site,mode,className,title,id}:{variant:2|3,size:nu
       {draw&&<mask id={m} maskUnits="userSpaceOnUse" x="0" y="0" width={w} height={h}><path d={t.center} fill="none" stroke="#fff" strokeWidth={t.band} strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="logo-path"/></mask>}
     </defs>
     {/* coupé en deux moitiés seulement pour le filtre de site (sinon une couture apparaît au croisement) */}
-    {site?<><g className="logo-l">{shape(l)}</g><g className="logo-r">{shape(r)}</g></>:<use href={`#sl${variant}-shape`} mask={draw?`url(#${m})`:undefined}/>}
+    {site?<><g className="logo-l">{shape(l)}</g><g className="logo-r">{shape(r)}</g></>:<g mask={draw?`url(#${m})`:undefined}><use href={`#sl${variant}-shape`}/>{points}</g>}
     <g className="logo-l">{left.map((n,i)=>ring(n,i,false))}</g>
     <g className="logo-r">{right.map((n,i)=>ring(n,i,true))}</g>
-    {draw&&<circle r={t.dot} fill="#22D3EE" opacity="0" className="logo-runner"><set attributeName="opacity" to="1" begin=".9s"/><animateMotion dur="2.4s" repeatCount="indefinite" path={t.center} begin=".9s"/></circle>}
+    {draw&&<circle r={t.dot} fill="#22D3EE" opacity="0" className="logo-runner"><set attributeName="opacity" to="1" begin="1.9s"/><animateMotion dur="2.4s" repeatCount="indefinite" path={t.center} begin="1.9s"/></circle>}
   </svg>
 }
 

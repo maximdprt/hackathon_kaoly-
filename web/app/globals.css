@@ -289,14 +289,14 @@ background-image:linear-gradient(rgb(59 84 112/.06) 1px,transparent 1px),linear-
 
 /* ── Charte nuit → cyan (DESIGN.md) ─────────────────────── */
 /* Logo : boucle en 8 */
-.logo-mark{display:block;flex:none;overflow:visible}
+.logo-mark{display:block;flex:none;overflow:visible;--dur:1.8s}
 .logo-mark .logo-node{transform-box:fill-box;transform-origin:center}
 .logo-mark .logo-l,.logo-mark .logo-r{transition:opacity 250ms var(--ease)}
 .logo-mark.site-idf .logo-r,.logo-mark.site-lyon .logo-l{opacity:.18}
 /* Chargement : le tracé se dessine, puis les points s'allument, puis un point parcourt la boucle */
-.logo-mark.draw .logo-path{stroke-dasharray:1;stroke-dashoffset:1;animation:logo-draw .8s var(--ease) forwards}
-.logo-mark.draw .logo-over{opacity:0;animation:logo-in .2s .7s forwards}
-.logo-mark.draw .logo-node{opacity:0;transform:scale(.4);animation:logo-node .35s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(.55s + var(--i) * 70ms)}
+.logo-mark.draw .logo-path{stroke-dasharray:1;stroke-dashoffset:1;animation:logo-draw var(--dur) cubic-bezier(.45,0,.55,1) forwards}
+.logo-mark.draw .logo-over{opacity:0;animation:logo-in .2s calc(var(--dur) * .06) forwards}
+.logo-mark.draw .logo-node{opacity:0;transform:scale(.4);animation:logo-node .4s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--t) * var(--dur))}
 @keyframes logo-draw{to{stroke-dashoffset:0}}
 @keyframes logo-in{to{opacity:1}}
 @keyframes logo-node{to{opacity:1;transform:none}}
@@ -340,6 +340,6 @@ button.ai:hover,.btn.ai:hover{background:var(--ai-light);border-color:var(--ai-l
 .brand .wordmark{color:var(--ink)}
 /* Logos tracés (versions 2 et 3) : le masque suit la boucle comme le trait de la version 1,
    puis les anneaux des points s'allument un à un et s'effacent */
-.logo-mark.traced.draw .logo-flash{opacity:0;transform:scale(.4);animation:logo-flash .7s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(.55s + var(--i) * 70ms)}
+.logo-mark.traced.draw .logo-flash{opacity:0;transform:scale(.4);animation:logo-flash .7s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--t) * var(--dur))}
 @keyframes logo-flash{45%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.25)}}
 @media(prefers-reduced-motion:reduce){.logo-mark.traced.draw .logo-flash{display:none}}
