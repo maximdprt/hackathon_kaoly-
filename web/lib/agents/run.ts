@@ -5,7 +5,7 @@ import { isoDate } from './config'
 // Chaque agent lit une vue ou une requête vérifiée (docs/spec/02-data-contract.md) et prépare des actions.
 // Aucune action n'est exécutée : elles arrivent « en attente » et un salarié valide.
 
-export const AGENTS = ['facturation', 'garanties', 'relances', 'renouvellements', 'fgas', 'radar'] as const
+export const AGENTS = ['facturation', 'garanties', 'relances', 'renouvellements', 'fgas', 'radar', 'service_client'] as const
 export type AgentName = (typeof AGENTS)[number]
 
 const fr = (d: unknown) => (isoDate(d) ?? '').split('-').reverse().join('/')
@@ -184,8 +184,37 @@ async function radar(site: string | null, limit: number): Promise<Action[]> {
   })
 }
 
+
+// Agent service client : prévenir le client de l'heure d'arrivée (« où est le technicien ? » = 18,8 % des appels).
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
+async function service_client(site: string | null, limit: number): Promise<Action[]> {
+  const rows = await sql`
+    select s.planned_id, s.site, s.scheduled_date, to_char(s.slot_start, 'HH24"h"MI') as debut, to_char(s.slot_end, 'HH24"h"MI') as fin,
+           s.client_id, coalesce(c.name, s.client_name) as client_name, c.phone, s.priority, s.status,
+           t.full_name as technicien, e.equipment_type
+    from brevane.scheduled_interventions s
+    left join brevane.clients c on c.client_id = s.client_id
+    left join brevane.technicians t on t.technician_id = s.technician_id
+    left join brevane.equipment e on e.equipment_id = s.equipment_id
+    where s.status in ('planifiee', 'en_cours') and (${site}::text is null or s.site = ${site}::text)
+    order by s.scheduled_date, s.slot_start, s.priority limit ${limit}`
+  return rows.map((r) => {
+    const d = new Date(r.scheduled_date)
+    const jour = `${JOURS[d.getDay()]} ${d.getDate()}/${String(d.getMonth() + 1).padStart(2, '0')}`
+    const prenom = String(r.technicien ?? 'notre technicien').split(' ')[0]
+    const texte = `Brévane Froid & Cuisine : bonjour, ${prenom} interviendra ${jour} entre ${r.debut} et ${r.fin}${r.equipment_type ? ` pour votre ${String(r.equipment_type).toLowerCase()}` : ''}. Il vous préviendra 30 min avant. Répondez STOP pour ne plus recevoir ces messages.`
+    return {
+      agent: 'service_client' as AgentName, kind: 'sms_arrivee', site: r.site, client_id: r.client_id,
+      title: `Prévenir ${r.client_name ?? r.client_id} : ${prenom} arrive ${jour} entre ${r.debut} et ${r.fin}`,
+      detail: `SMS prêt pour ${r.phone ?? 'le numéro du client'}. Évite l'appel « quand arrive le technicien ? » (18,8 % des appels, 32 % d'appels perdus le lundi 8h-10h).`,
+      amount: 0, recurring: false, source_table: 'scheduled_interventions', source_id: r.planned_id,
+      priority: r.priority === 'P1' ? 75 : 45, draft: { texte, telephone: r.phone, planned_id: r.planned_id },
+    }
+  })
+}
+
 const RUNNERS: Record<AgentName, (site: string | null, limit: number) => Promise<Action[]>> = {
-  facturation, garanties, relances, renouvellements, fgas, radar,
+  facturation, garanties, relances, renouvellements, fgas, radar, service_client,
 }
 
 export async function runAgents(agents: AgentName[], site: string | null, limit: number) {

@@ -64,7 +64,7 @@ export const TECH_LEVEL = { junior: 'Junior', 'confirmé': 'Confirmé', senior: 
 
 export const AGENT = {
   facturation: 'Agent Facturation', garanties: 'Agent Garanties', relances: 'Agent Relances',
-  renouvellements: 'Agent Renouvellements', radar: 'Agent Radar commercial', fgas: 'Agent F-gas', bon_vocal: 'Agent Bon vocal',
+  renouvellements: 'Agent Renouvellements', radar: 'Agent Radar commercial', fgas: 'Agent F-gas', bon_vocal: 'Agent Bon vocal', service_client: 'Agent Service client',
 } as const;
 export const AGENT_KIND = {
   facture_oubliee: 'Facture oubliée', reclamation_garantie: 'Réclamation garantie', relance_impaye: 'Relance impayé',
