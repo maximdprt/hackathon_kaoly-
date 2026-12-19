@@ -1,0 +1,1 @@
+export default function Loading(){return <div role="status" className="card h-64 motion-safe:animate-pulse">Chargement des données…</div>}

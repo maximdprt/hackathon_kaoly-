@@ -1,0 +1,1 @@
+export default function Missing(){return <><h1>Page introuvable</h1><a href="/">Retour au cockpit</a></>}
