@@ -13,9 +13,9 @@ type Status='idle'|'loading'|'done'|'error'
 
 const GROUPS:{kind:Kind,title:string,Icon:typeof Users}[]=[
   {kind:'client',title:'Clients',Icon:Users},
-  {kind:'invoice',title:'Factures',Icon:FileText},
+  {kind:'invoice',title:'Invoices',Icon:FileText},
   {kind:'equipment',title:'Machines',Icon:Refrigerator},
-  {kind:'intervention',title:'Interventions',Icon:Wrench},
+  {kind:'intervention',title:'Jobs',Icon:Wrench},
 ]
 const MIN=2, DEBOUNCE=150
 
@@ -114,15 +114,15 @@ export default function CommandPalette(){
 
   const q=query.trim()
   const listbox=`${id}-listbox`
-  const announce=status==='loading'?'Recherche en cours'
-    :status==='error'?'Recherche indisponible'
-    :status==='done'?(ordered.length?`${ordered.length} résultat${ordered.length>1?'s':''}`:'Aucun résultat'):''
+  const announce=status==='loading'?'Searching'
+    :status==='error'?'Search unavailable'
+    :status==='done'?(ordered.length?`${ordered.length} result${ordered.length>1?'s':''}`:'No results'):''
   let index=-1
 
   return <div className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-[8vh] sm:pt-[12vh]" onKeyDown={onKeyDown}>
     <div aria-hidden="true" onClick={close}
       className="absolute inset-0 bg-[rgb(20_24_31/0.32)] transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0"/>
-    <div role="dialog" aria-modal="true" aria-label="Recherche globale"
+    <div role="dialog" aria-modal="true" aria-label="Global search"
       className="relative flex w-full max-w-[640px] max-h-[min(560px,80dvh)] flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-surface shadow-[0_24px_64px_-16px_rgb(20_24_31/0.35),0_2px_6px_rgb(20_24_31/0.08)] origin-center transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0 starting:scale-[0.97] motion-reduce:transition-opacity motion-reduce:starting:scale-100">
       <div className="flex items-center gap-3 border-b border-[var(--line)] px-4">
         {status==='loading'
@@ -130,13 +130,13 @@ export default function CommandPalette(){
           :<Search size={19} aria-hidden="true" className="shrink-0 text-[var(--muted)]!"/>}
         <input ref={input} value={query} onChange={e=>setQuery(e.target.value)}
           role="combobox" aria-expanded={ordered.length>0} aria-controls={listbox} aria-autocomplete="list"
-          aria-activedescendant={ordered.length?optionId(active):undefined} aria-label="Rechercher un client, une facture, une machine ou une intervention"
-          placeholder="Client, facture, machine, intervention…" autoComplete="off" spellCheck={false} enterKeyHint="go"
+          aria-activedescendant={ordered.length?optionId(active):undefined} aria-label="Search for a client, invoice, machine or job"
+          placeholder="Client, invoice, machine, job…" autoComplete="off" spellCheck={false} enterKeyHint="go"
           className="h-14! min-h-0! flex-1 border-0! bg-transparent! px-0! py-0! text-base! outline-none! placeholder:text-[var(--muted)]"/>
-        <kbd className="hidden shrink-0 rounded-md border border-[var(--line)] px-1.5 py-0.5 font-sans text-xs text-[var(--muted)] sm:block">Échap</kbd>
+        <kbd className="hidden shrink-0 rounded-md border border-[var(--line)] px-1.5 py-0.5 font-sans text-xs text-[var(--muted)] sm:block">Esc</kbd>
       </div>
 
-      <div ref={list} id={listbox} role="listbox" aria-label="Résultats" className="flex-1 overflow-y-auto overscroll-contain p-2">
+      <div ref={list} id={listbox} role="listbox" aria-label="Results" className="flex-1 overflow-y-auto overscroll-contain p-2">
         {GROUPS.map(({kind,title,Icon})=>{
           const items=ordered.filter(r=>r.kind===kind)
           if(!items.length)return null
@@ -165,20 +165,20 @@ export default function CommandPalette(){
 
         {ordered.length===0&&<div className="px-4 py-8 text-center">
           {q.length<MIN
-            ?<><p className="text-[15px] font-medium">Rechercher dans Sentinel</p>
-              <p className="mx-auto mt-1 max-w-[420px] text-[13px] text-[var(--muted)]">Saisissez au moins deux caractères : nom de client, n° de facture (FA2025…), machine (EQ-…) ou bon d'intervention (INT-…).</p></>
+            ?<><p className="text-[15px] font-medium">Search Sentinel</p>
+              <p className="mx-auto mt-1 max-w-[420px] text-[13px] text-[var(--muted)]">Type at least two characters: client name, invoice no. (FA2025…), machine (EQ-…) or job report (INT-…).</p></>
             :status==='error'
-              ?<><p className="text-[15px] font-medium">Recherche indisponible</p><p className="mt-1 text-[13px] text-[var(--muted)]">La base ne répond pas pour le moment. Réessayez dans un instant.</p></>
+              ?<><p className="text-[15px] font-medium">Search unavailable</p><p className="mt-1 text-[13px] text-[var(--muted)]">The database is not responding right now. Try again in a moment.</p></>
               :status==='done'
-                ?<><p className="text-[15px] font-medium">Aucun résultat pour « {q} »</p><p className="mt-1 text-[13px] text-[var(--muted)]">Vérifiez l'orthographe, ou cherchez par numéro (facture, machine, intervention).</p></>
-                :<p className="text-[13px] text-[var(--muted)]">Recherche en cours…</p>}
+                ?<><p className="text-[15px] font-medium">No results for “{q}”</p><p className="mt-1 text-[13px] text-[var(--muted)]">Check the spelling, or search by number (invoice, machine, job).</p></>
+                :<p className="text-[13px] text-[var(--muted)]">Searching…</p>}
         </div>}
       </div>
 
       <div className="hidden items-center gap-4 border-t border-[var(--line)] bg-[var(--bg)] px-4 py-2 text-xs text-[var(--muted)] sm:flex">
-        <span><kbd className="font-sans">↑</kbd> <kbd className="font-sans">↓</kbd> naviguer</span>
-        <span><kbd className="font-sans">Entrée</kbd> ouvrir</span>
-        <span><kbd className="font-sans">Échap</kbd> fermer</span>
+        <span><kbd className="font-sans">↑</kbd> <kbd className="font-sans">↓</kbd> navigate</span>
+        <span><kbd className="font-sans">Enter</kbd> open</span>
+        <span><kbd className="font-sans">Esc</kbd> close</span>
         <span className="ml-auto">{/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'}</span>
       </div>
       <p aria-live="polite" className="sr-only">{announce}</p>

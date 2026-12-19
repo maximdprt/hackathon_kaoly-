@@ -10,60 +10,60 @@ import {ArtIcon} from './PageHero'
 export default function Offer({team,visits,reminders,potential}:{team:number,visits:number,reminders:number,potential:number}){
   const [part,set]=useState(b.capture[0])
   const monthly=team*b.monthly,fixed=b.setup+monthly*12,captured=potential*part/100,price=fixed+captured*b.share,cost=b.hosting*12+b.report*visits+b.reminder*reminders
-  const costs:[string,number][]=[['Hébergement Vercel et Supabase · '+euro(b.hosting)+'/mois',b.hosting*12],[n(visits)+' bons analysés × '+euro(b.report),visits*b.report],[n(reminders)+' relances × '+euro(b.reminder),reminders*b.reminder]]
+  const costs:[string,number][]=[['Vercel and Supabase hosting · '+euro(b.hosting)+'/month',b.hosting*12],[n(visits)+' reports analysed × '+euro(b.report),visits*b.report],[n(reminders)+' reminders × '+euro(b.reminder),reminders*b.reminder]]
   return <>
     <section className={s.hero}>
       <div>
-        <h1>Un pilote à Lyon dès lundi, puis Paris</h1>
-        <p>Chez Brévane, une intervention se termine désormais quand elle est prête à être facturée.</p>
+        <h1>A pilot in Lyon from Monday, then Paris</h1>
+        <p>At Brévane, a job is now finished when it is ready to be billed.</p>
         <ul className={s.gets}>
-          <li><Check/>Un bon dicté ou écrit, relu dans le camion.</li>
-          <li><Check/>Les factures, garanties et relances prêtes à valider.</li>
-          <li><Check/>Les contrats à renouveler et les contrôles à proposer.</li>
-          <li><Check/>Une fiche client commune à Paris et Lyon.</li>
+          <li><Check/>A report dictated or typed, reviewed in the van.</li>
+          <li><Check/>Invoices, warranty claims and reminders ready to approve.</li>
+          <li><Check/>Contracts to renew and checks to offer.</li>
+          <li><Check/>One shared client record for Paris and Lyon.</li>
         </ul>
-        <div className={s.actions}><button className={s.print} onClick={()=>window.print()}><Printer size={16}/>Imprimer l’offre</button></div>
+        <div className={s.actions}><button className={s.print} onClick={()=>window.print()}><Printer size={16}/>Print the offer</button></div>
       </div>
       <ArtIcon art="contrat" className="self-center justify-self-center"/>
     </section>
 
-    <section className={s.price} aria-label="Proposition commerciale hors taxes">
-      <div><span className={s.label}>Abonnement <Evidence kind="mesure" note="Nombre de techniciens lu dans le planning."/></span><span className={s.big}>{euro(monthly)}<small> HT/mois</small></span><span className={s.note}>{n(team)} techniciens au planning × {euro(b.monthly)} par mois</span></div>
-      <div><span className={s.label}>Mise en place unique</span><span className={s.mid}>{euro(b.setup)}</span><span className={s.note}>Une seule fois, au démarrage du pilote.</span></div>
-      <div><span className={s.label}>Part au succès</span><span className={s.mid}>{n(100*b.share)} %</span><span className={s.note}>Uniquement sur les sommes effectivement encaissées grâce aux actions validées.</span></div>
+    <section className={s.price} aria-label="Commercial proposal excluding VAT">
+      <div><span className={s.label}>Subscription <Evidence kind="mesure" note="Number of technicians read from the schedule."/></span><span className={s.big}>{euro(monthly)}<small> excl. VAT/month</small></span><span className={s.note}>{n(team)} scheduled technicians × {euro(b.monthly)} per month</span></div>
+      <div><span className={s.label}>One-off setup</span><span className={s.mid}>{euro(b.setup)}</span><span className={s.note}>Once only, at the start of the pilot.</span></div>
+      <div><span className={s.label}>Success fee</span><span className={s.mid}>{n(100*b.share)}%</span><span className={s.note}>Only on amounts actually collected thanks to approved actions.</span></div>
     </section>
 
     <div className={s.two}>
       <section className={s.panel}>
-        <h2>Notre coût réel sur un an <Evidence kind="simule" note="Coûts unitaires supposés, appliqués aux volumes mesurés."/></h2>
+        <h2>Our real cost over one year <Evidence kind="simule" note="Assumed unit costs, applied to measured volumes."/></h2>
         <div className={s.table}>
           {costs.map(([l,v])=><div key={l}><span>{l}</span><b>{euro(v)}</b></div>)}
-          <div className={s.total}><span>Total annuel</span><b>{euro(cost)}</b></div>
-          <div className={s.margin}><span>Marge technique hors succès</span><b>{euro(monthly*12-cost)}</b></div>
+          <div className={s.total}><span>Annual total</span><b>{euro(cost)}</b></div>
+          <div className={s.margin}><span>Technical margin excl. success fee</span><b>{euro(monthly*12-cost)}</b></div>
         </div>
-        <small>Hypothèses unitaires appliquées aux visites terminées et aux relances des factures émises sur douze mois. Hors accompagnement et salaires.</small>
+        <small>Unit assumptions applied to completed visits and reminders on invoices issued over twelve months. Excludes support and salaries.</small>
       </section>
 
       <section className={s.panel}>
-        <h2>Retour sur investissement, première année</h2>
-        <p className={s.note}>{euro(potential)} HT de potentiel annuel <Evidence kind="mesure"/> : contrôles, contrats échus et non-facturé. Quelle part sera encaissée ?</p>
-        <div className={s.seg} role="group" aria-label="Part encaissée">{b.capture.map(v=><button key={v} aria-pressed={part===v} onClick={()=>set(v)}>{v} %</button>)}</div>
+        <h2>Return on investment, first year</h2>
+        <p className={s.note}>{euro(potential)} excl. VAT of annual potential <Evidence kind="mesure"/>: checks, expired contracts and unbilled work. How much will be collected?</p>
+        <div className={s.seg} role="group" aria-label="Share collected">{b.capture.map(v=><button key={v} aria-pressed={part===v} onClick={()=>set(v)}>{v}%</button>)}</div>
         <div className={s.table}>
-          <div><span>Encaissements simulés <Evidence kind="simule" note="Dépend de la part encaissée choisie ci-dessus."/></span><b>{euro(captured)}</b></div>
-          <div><span>Prix annuel, mise en place et succès inclus</span><b>{euro(price)}</b></div>
+          <div><span>Simulated collections <Evidence kind="simule" note="Depends on the share collected chosen above."/></span><b>{euro(captured)}</b></div>
+          <div><span>Annual price, setup and success fee included</span><b>{euro(price)}</b></div>
         </div>
-        <div className={s.ratio}><strong>{n(captured/price,2)} €</strong><span>encaissés par euro payé</span></div>
-        <small>Scénario de chiffre d’affaires, avant coûts d’intervention. Aucun encaissement garanti.</small>
+        <div className={s.ratio}><strong>€{n(captured/price,2)}</strong><span>collected per euro paid</span></div>
+        <small>Revenue scenario, before job costs. No collection guaranteed.</small>
       </section>
     </div>
 
     <section className={s.why}>
-      <h2>Pourquoi Marion signe</h2>
+      <h2>Why Marion signs</h2>
       <ul className={s.reasons}>
-        <li><UserCheck/><b>Le bureau garde la décision</b><p>Chaque facture, relance ou réclamation attend un clic de validation. Rien ne part seul chez un client.</p></li>
-        <li><Users/><b>Aucun recrutement, aucun poste supprimé</b><p>La même équipe traite plus de dossiers, plus vite.</p></li>
-        <li><FileSearch/><b>Des preuves pour l’administratrice judiciaire</b><p>Chaque montant renvoie à sa source. Marion présente les validations telles quelles.</p></li>
-        <li><HandCoins/><b>Payé quand Brévane encaisse</b><p>Au-delà de l’abonnement, nous ne gagnons que sur l’argent réellement récupéré.</p></li>
+        <li><UserCheck/><b>The office keeps the decision</b><p>Every invoice, reminder or claim waits for an approval click. Nothing goes to a client on its own.</p></li>
+        <li><Users/><b>No hiring, no jobs cut</b><p>The same team handles more cases, faster.</p></li>
+        <li><FileSearch/><b>Evidence for the court administrator</b><p>Every amount links to its source. Marion presents the approvals as they are.</p></li>
+        <li><HandCoins/><b>Paid when Brévane gets paid</b><p>Beyond the subscription, we only earn on money actually recovered.</p></li>
       </ul>
     </section>
   </>

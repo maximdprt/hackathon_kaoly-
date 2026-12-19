@@ -9,8 +9,8 @@ export const AGENTS = ['facturation', 'garanties', 'relances', 'renouvellements'
 export type AgentName = (typeof AGENTS)[number]
 
 const fr = (d: unknown) => (isoDate(d) ?? '').split('-').reverse().join('/')
-const eur = (v: unknown) => Number(v ?? 0).toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' €'
-const VISIT: Record<string, string> = { depannage: 'dépannage', revisite: 'retour', controle_etancheite: "contrôle d'étanchéité", preventive: 'visite préventive', installation: 'installation', visite_devis: 'visite pour devis' }
+const eur = (v: unknown) => Number(v ?? 0).toLocaleString('en-GB', { maximumFractionDigits: 0 }) + ' €'
+const VISIT: Record<string, string> = { depannage: 'repair call', revisite: 'return visit', controle_etancheite: 'leak check', preventive: 'preventive visit', installation: 'installation', visite_devis: 'quote visit' }
 
 type Action = {
   agent: AgentName; kind: string; site: string | null; client_id: string | null; title: string; detail: string
@@ -41,8 +41,8 @@ async function facturation(site: string | null, limit: number): Promise<Action[]
     order by visit_date desc, estimated_amount_ht desc limit ${limit}`
   return rows.map((r) => ({
     agent: 'facturation', kind: 'facture_oubliee', site: r.site, client_id: r.client_id,
-    title: `Facturer le ${VISIT[r.visit_type] ?? r.visit_type} du ${fr(r.visit_date)} : ${r.client_name ?? r.client_id}`,
-    detail: `Intervention terminée il y a ${r.days_since_visit} jours, aucune facture émise. ${r.coverage_tier ? `Contrat ${r.coverage_tier}` : 'Hors contrat'}. Montant calculé sur la grille 2026.`,
+    title: `Invoice the ${VISIT[r.visit_type] ?? r.visit_type} of ${fr(r.visit_date)}: ${r.client_name ?? r.client_id}`,
+    detail: `Job completed ${r.days_since_visit} days ago, no invoice issued. ${r.coverage_tier ? `${r.coverage_tier} contract` : 'No contract'}. Amount computed from the 2026 price list.`,
     amount: Number(r.estimated_amount_ht), recurring: false, source_table: 'interventions', source_id: r.intervention_id,
     priority: clamp(60 + Number(r.estimated_amount_ht) / 50), draft: { intervention_id: r.intervention_id, montant_ht: Number(r.estimated_amount_ht) },
   }))
@@ -75,8 +75,8 @@ async function garanties(site: string | null, limit: number): Promise<Action[]> 
     order by days_left, claim_value_eur desc limit ${limit}`
   return rows.map((r) => ({
     agent: 'garanties', kind: 'reclamation_garantie', site: r.site, client_id: r.client_id,
-    title: `Réclamer la garantie ${r.brand} : ${r.part_label}`,
-    detail: `Pièce remplacée le ${fr(r.visit_date)} chez ${r.client_name ?? r.client_id}, machine sous garantie ${r.brand}. Plus que ${r.days_left} jours avant le refus automatique (délai de 60 jours).`,
+    title: `Claim the ${r.brand} warranty: ${r.part_label}`,
+    detail: `Part replaced on ${fr(r.visit_date)} at ${r.client_name ?? r.client_id}, machine under ${r.brand} warranty. Only ${r.days_left} days left before automatic rejection (60-day deadline).`,
     amount: Number(r.claim_value_eur), recurring: false, source_table: 'interventions', source_id: `${r.intervention_id}:${r.part_ref}`,
     priority: clamp(100 - Number(r.days_left)), due_on: isoDate(r.claim_deadline),
     draft: { intervention_id: r.intervention_id, equipment_id: r.equipment_id, part_ref: r.part_ref, fabricant: r.brand },
@@ -97,8 +97,8 @@ async function relances(site: string | null, limit: number): Promise<Action[]> {
     order by days_overdue desc limit ${Math.floor(limit / 2)}`
   return [...big, ...small].map((r) => ({
     agent: 'relances', kind: 'relance_impaye', site: r.site, client_id: r.client_id,
-    title: `Relancer ${r.client_name ?? r.client_id} : ${eur(r.amount_ttc)} TTC, ${r.days_overdue} jours de retard`,
-    detail: `Facture ${r.invoice_id} du ${fr(r.invoice_date)}, échue le ${fr(r.due_date)}. ${Number(r.reminder_count) > 0 ? `${r.reminder_count} relance(s) déjà envoyée(s).` : 'Jamais relancée.'}`,
+    title: `Chase ${r.client_name ?? r.client_id}: ${eur(r.amount_ttc)} incl. VAT, ${r.days_overdue} days overdue`,
+    detail: `Invoice ${r.invoice_id} of ${fr(r.invoice_date)}, due on ${fr(r.due_date)}. ${Number(r.reminder_count) > 0 ? `${r.reminder_count} reminder(s) already sent.` : 'Never chased.'}`,
     amount: Number(r.amount_ttc), recurring: false, source_table: 'invoices', source_id: r.invoice_id,
     priority: clamp(40 + Number(r.days_overdue) / 10), draft: { invoice_id: r.invoice_id, montant_ttc: Number(r.amount_ttc) },
   }))
@@ -118,11 +118,11 @@ async function renouvellements(site: string | null, limit: number): Promise<Acti
     return {
       agent: 'renouvellements', kind: 'renouvellement', site: r.site, client_id: r.client_id,
       title: active
-        ? `Envoyer le renouvellement ${r.tier} avant le ${fr(r.next_anniversary)} : ${r.client_name ?? r.client_id}`
-        : `Reconquérir ${r.client_name ?? r.client_id} : contrat ${r.tier} échu le ${fr(r.end_date)}`,
+        ? `Send the ${r.tier} renewal before ${fr(r.next_anniversary)}: ${r.client_name ?? r.client_id}`
+        : `Win back ${r.client_name ?? r.client_id}: ${r.tier} contract expired on ${fr(r.end_date)}`,
       detail: active
-        ? 'Contrat à renouvellement exprès : sans proposition signée, il s\'arrête à l\'échéance.'
-        : 'Contrat arrivé à échéance sans proposition de renouvellement. Le client fait toujours appel à nous.',
+        ? 'Explicit-renewal contract: without a signed proposal, it ends on its expiry date.'
+        : 'Contract expired with no renewal proposal. The customer still calls us.',
       amount: Number(r.annual_price_ht), recurring: true, source_table: 'contracts', source_id: r.contract_id,
       priority: active ? 85 : 65, due_on: active ? isoDate(r.next_anniversary) : null,
       draft: { contract_id: r.contract_id, tier: r.tier, montant_annuel: Number(r.annual_price_ht) },
@@ -148,8 +148,8 @@ async function fgas(site: string | null, limit: number): Promise<Action[]> {
     group by m.client_id, c.name, m.site order by annual_eur desc, machines_due desc limit ${limit}`
   return rows.map((r) => ({
     agent: 'fgas', kind: 'controle_fgas', site: r.site, client_id: r.client_id,
-    title: `Proposer le contrôle d'étanchéité obligatoire : ${r.client_name ?? r.client_id} (${r.machines_due} machine${r.machines_due > 1 ? 's' : ''})`,
-    detail: `Jusqu'à ${String(r.max_t).replace('.', ',')} t équivalent CO2 : contrôle obligatoire pour le client, aucun contrôle à jour. Pas de contrat avec nous.`,
+    title: `Offer the mandatory leak check: ${r.client_name ?? r.client_id} (${r.machines_due} machine${r.machines_due > 1 ? 's' : ''})`,
+    detail: `Up to ${String(r.max_t)} t CO2 equivalent: the check is mandatory for the customer, none is up to date. No contract with us.`,
     amount: Number(r.annual_eur), recurring: true, source_table: 'clients', source_id: r.client_id,
     priority: clamp(50 + Number(r.machines_due) * 5), draft: { client_id: r.client_id, machines: r.machines_due },
   }))
@@ -176,8 +176,8 @@ async function radar(site: string | null, limit: number): Promise<Action[]> {
     const essentiel = 480 + 60 * Number(r.machines)
     return {
       agent: 'radar', kind: 'offre_contrat', site: r.site, client_id: r.client_id,
-      title: `Proposer un contrat Essentiel : ${r.client_name ?? r.client_id} (${r.breakdowns_12m} pannes en 12 mois)`,
-      detail: `A payé ${eur(r.paid_12m)} HT de dépannages en 12 mois ; le contrat Essentiel coûte ${eur(essentiel)} HT/an (déplacement inclus, intervention garantie sous 48 h).`,
+      title: `Offer an Essential contract: ${r.client_name ?? r.client_id} (${r.breakdowns_12m} breakdowns in 12 months)`,
+      detail: `Paid ${eur(r.paid_12m)} excl. VAT in repair calls over 12 months; the Essential contract costs ${eur(essentiel)} excl. VAT/year (travel included, visit guaranteed within 48 h).`,
       amount: essentiel, recurring: true, source_table: 'clients', source_id: r.client_id,
       priority: clamp(40 + Number(r.breakdowns_12m) * 3), draft: { client_id: r.client_id, machines: r.machines, essentiel, paye_12m: Number(r.paid_12m) },
     }
@@ -186,10 +186,10 @@ async function radar(site: string | null, limit: number): Promise<Action[]> {
 
 
 // Agent service client : prévenir le client de l'heure d'arrivée (« où est le technicien ? » = 18,8 % des appels).
-const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
+const JOURS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 async function service_client(site: string | null, limit: number): Promise<Action[]> {
   const rows = await sql`
-    select s.planned_id, s.site, s.scheduled_date, to_char(s.slot_start, 'HH24"h"MI') as debut, to_char(s.slot_end, 'HH24"h"MI') as fin,
+    select s.planned_id, s.site, s.scheduled_date, to_char(s.slot_start, 'HH24:MI') as debut, to_char(s.slot_end, 'HH24:MI') as fin,
            s.client_id, coalesce(c.name, s.client_name) as client_name, c.phone, s.priority, s.status,
            t.full_name as technicien, e.equipment_type
     from brevane.scheduled_interventions s
@@ -201,12 +201,12 @@ async function service_client(site: string | null, limit: number): Promise<Actio
   return rows.map((r) => {
     const d = new Date(r.scheduled_date)
     const jour = `${JOURS[d.getDay()]} ${d.getDate()}/${String(d.getMonth() + 1).padStart(2, '0')}`
-    const prenom = String(r.technicien ?? 'notre technicien').split(' ')[0]
-    const texte = `Brévane Froid & Cuisine : bonjour, ${prenom} interviendra ${jour} entre ${r.debut} et ${r.fin}${r.equipment_type ? ` pour votre ${String(r.equipment_type).toLowerCase()}` : ''}. Il vous préviendra 30 min avant. Suivi : https://brevane-os.vercel.app/suivi/${r.planned_id} . Répondez STOP pour ne plus recevoir ces messages.`
+    const prenom = String(r.technicien ?? 'our technician').split(' ')[0]
+    const texte = `Brévane Froid & Cuisine: hello, ${prenom} will visit on ${jour} between ${r.debut} and ${r.fin}${r.equipment_type ? ` for your ${String(r.equipment_type).toLowerCase()}` : ''}. They will let you know 30 min before. Tracking: https://brevane-os.vercel.app/suivi/${r.planned_id} . Reply STOP to opt out.`
     return {
       agent: 'service_client' as AgentName, kind: 'sms_arrivee', site: r.site, client_id: r.client_id,
-      title: `Prévenir ${r.client_name ?? r.client_id} : ${prenom} arrive ${jour} entre ${r.debut} et ${r.fin}`,
-      detail: `SMS prêt pour ${r.phone ?? 'le numéro du client'}. Évite l'appel « quand arrive le technicien ? » (18,8 % des appels, 32 % d'appels perdus le lundi 8h-10h).`,
+      title: `Notify ${r.client_name ?? r.client_id}: ${prenom} arrives ${jour} between ${r.debut} and ${r.fin}`,
+      detail: `SMS ready for ${r.phone ?? 'the customer number'}. Avoids the “when is the technician coming?” call (18.8% of calls, 32% of calls missed on Mondays 8–10 am).`,
       amount: 0, recurring: false, source_table: 'scheduled_interventions', source_id: r.planned_id,
       priority: r.priority === 'P1' ? 75 : 45, draft: { texte, telephone: r.phone, planned_id: r.planned_id },
     }
@@ -218,7 +218,7 @@ async function service_client(site: string | null, limit: number): Promise<Actio
 // Grille 2026 : Paris déplacement 79 €, 92 €/h, contrôle 145 € ; Lyon 69 €, 86 €/h, 135 €.
 
 const TIER_COVERS: Record<string, string> = {
-  Essentiel: 'le déplacement', Confort: 'le déplacement et la main d\'œuvre', Premium: 'le déplacement, la main d\'œuvre et les pièces',
+  Essentiel: 'travel', Confort: 'travel and labour', Premium: 'travel, labour and parts',
 }
 
 // Agent avoirs : facturé à tort. Intervention facturée alors que la machine était couverte par un contrat
@@ -258,14 +258,14 @@ async function avoirs(site: string | null, limit: number): Promise<Action[]> {
     order by over_eur desc, invoice_date desc limit ${limit}`
   return rows.map((r) => ({
     agent: 'avoirs' as AgentName, kind: 'facture_a_tort', site: r.site, client_id: r.client_id,
-    title: `Émettre un avoir de ${eur(r.over_eur)} HT à ${r.client_name ?? r.client_id}`,
-    detail: `Facture ${r.invoice_id} du ${fr(r.invoice_date)} : ${VISIT[r.visit_type] ?? r.visit_type} du ${fr(r.visit_date)} sur une machine couverte par le contrat ${r.coverage_tier} ${r.active_contract_id}, qui inclut ${r.visit_type === 'controle_etancheite' ? 'le contrôle d\'étanchéité' : TIER_COVERS[r.coverage_tier] ?? 'cette prestation'}. Facturé ${eur(r.amount_ht)} HT, dû selon la grille 2026 : ${eur(r.due_eur)} HT.`,
+    title: `Issue a ${eur(r.over_eur)} credit note (excl. VAT) to ${r.client_name ?? r.client_id}`,
+    detail: `Invoice ${r.invoice_id} of ${fr(r.invoice_date)}: ${VISIT[r.visit_type] ?? r.visit_type} of ${fr(r.visit_date)} on a machine covered by ${r.coverage_tier} contract ${r.active_contract_id}, which includes ${r.visit_type === 'controle_etancheite' ? 'the leak check' : TIER_COVERS[r.coverage_tier] ?? 'this service'}. Billed ${eur(r.amount_ht)} excl. VAT, due per the 2026 price list: ${eur(r.due_eur)} excl. VAT.`,
     amount: Number(r.over_eur), recurring: false, source_table: 'invoices', source_id: r.invoice_id,
     priority: clamp(55 + Number(r.over_eur) / 10),
     draft: {
       invoice_id: r.invoice_id, intervention_id: r.intervention_id, contract_id: r.active_contract_id, palier: r.coverage_tier,
       facture_ht: Number(r.amount_ht), du_ht: Number(r.due_eur), avoir_ht: Number(r.over_eur),
-      message: `Bonjour, en relisant nos factures nous avons constaté que la facture ${r.invoice_id} vous a compté ${TIER_COVERS[r.coverage_tier] ?? 'une prestation'} alors que votre contrat ${r.coverage_tier} l'inclut. Nous vous adressons un avoir de ${eur(r.over_eur)} HT. Toutes nos excuses pour cette erreur.`,
+      message: `Hello, while reviewing our invoices we noticed that invoice ${r.invoice_id} charged you for ${TIER_COVERS[r.coverage_tier] ?? 'a service'} although your ${r.coverage_tier} contract includes it. We are sending you a ${eur(r.over_eur)} credit note (excl. VAT). Our apologies for this error.`,
     },
   }))
 }
@@ -299,17 +299,17 @@ async function pieces(site: string | null, limit: number): Promise<Action[]> {
     where w.part_ref is not null or v.technician_id is not null
     order by s.scheduled_date, s.sale_price_ht desc nulls last limit ${limit}`
   return rows.map((r) => {
-    const where = r.warehouse ? `au magasin de ${r.warehouse} (${r.wh_qty} en stock)` : `dans le camion de ${r.van_tech}`
+    const where = r.warehouse ? `in the ${r.warehouse} warehouse (${r.wh_qty} in stock)` : `in ${r.van_tech}'s van`
     return {
       agent: 'pieces' as AgentName, kind: 'transfert_piece', site: r.site, client_id: r.client_id,
-      title: `Débloquer ${r.client_name ?? r.client_id} : la pièce ${r.expected_part_ref} est ${r.warehouse ? `au magasin de ${r.warehouse}` : `dans le camion de ${r.van_tech}`}`,
-      detail: `Retour prévu le ${fr(r.scheduled_date)} avec ${r.technicien ?? 'un technicien'}, bloqué « en attente de pièce » (${r.part_label ?? r.expected_part_ref}). Or la pièce est ${where}${r.warehouse && r.van_tech ? ` et aussi dans le camion de ${r.van_tech}` : ''} : inutile d'attendre la commande fournisseur.`,
+      title: `Unblock ${r.client_name ?? r.client_id}: part ${r.expected_part_ref} is ${r.warehouse ? `in the ${r.warehouse} warehouse` : `in ${r.van_tech}'s van`}`,
+      detail: `Return visit on ${fr(r.scheduled_date)} with ${r.technicien ?? 'a technician'}, blocked “waiting for part” (${r.part_label ?? r.expected_part_ref}). Yet the part is ${where}${r.warehouse && r.van_tech ? ` and also in ${r.van_tech}'s van` : ''}: no need to wait for the supplier order.`,
       amount: Number(r.sale_price_ht ?? 0), recurring: false, source_table: 'scheduled_interventions', source_id: r.planned_id,
       priority: clamp(90 - (new Date(r.scheduled_date).getDate() - 1) * 5), due_on: isoDate(r.scheduled_date),
       draft: {
         planned_id: r.planned_id, part_ref: r.expected_part_ref, source: r.warehouse ? 'magasin' : 'camion',
         magasin: r.warehouse ?? null, camion_de: r.van_tech ?? null, technicien_prevu: r.technicien,
-        message: `${String(r.technicien ?? '').split(' ')[0] || 'Bonjour'}, la pièce ${r.expected_part_ref} pour ${r.client_name ?? r.client_id} est ${where}. Récupère-la avant le ${fr(r.scheduled_date)}.`,
+        message: `${String(r.technicien ?? '').split(' ')[0] || 'Hello'}, part ${r.expected_part_ref} for ${r.client_name ?? r.client_id} is ${where}. Pick it up before ${fr(r.scheduled_date)}.`,
       },
     }
   })
@@ -330,15 +330,15 @@ async function devis(site: string | null, limit: number): Promise<Action[]> {
     const send = r.status === 'a_envoyer'
     return {
       agent: 'devis' as AgentName, kind: send ? 'envoi_devis' : 'relance_devis', site: r.site, client_id: r.client_id,
-      title: `${send ? 'Envoyer' : 'Relancer'} le devis de ${eur(r.amount_ht)} HT à ${r.client_name ?? r.client_id}`,
+      title: `${send ? 'Send' : 'Follow up'} the ${eur(r.amount_ht)} quote (excl. VAT) to ${r.client_name ?? r.client_id}`,
       detail: send
-        ? `Devis ${r.quote_id} (${r.work_type ?? 'travaux'}) demandé le ${fr(r.requested_on)}, prêt mais jamais envoyé depuis ${r.days_waiting} jours.`
-        : `Devis ${r.quote_id} (${r.work_type ?? 'travaux'}) envoyé le ${fr(r.sent_on ?? r.requested_on)}, sans réponse depuis ${r.days_waiting} jours. Plus on attend, moins il est signé.`,
+        ? `Quote ${r.quote_id} (${r.work_type ?? 'works'}) requested on ${fr(r.requested_on)}, ready but unsent for ${r.days_waiting} days.`
+        : `Quote ${r.quote_id} (${r.work_type ?? 'works'}) sent on ${fr(r.sent_on ?? r.requested_on)}, no reply for ${r.days_waiting} days. The longer we wait, the less likely it is signed.`,
       amount: Number(r.amount_ht), recurring: false, source_table: 'quotes', source_id: r.quote_id,
       priority: clamp((send ? 70 : 50) + Number(r.amount_ht) / 2000),
       draft: {
         quote_id: r.quote_id, montant_ht: Number(r.amount_ht), destinataire: r.email ?? null,
-        message: `Bonjour${r.contact_name ? ' ' + r.contact_name : ''}, ${send ? 'vous trouverez ci-joint notre devis' : 'je reviens vers vous au sujet de notre devis'} ${r.quote_id} (${r.work_type ?? 'travaux'}) d'un montant de ${eur(r.amount_ht)} HT. Nous pouvons intervenir dès votre accord. Bien cordialement, Brévane Froid & Cuisine.`,
+        message: `Hello${r.contact_name ? ' ' + r.contact_name : ''}, ${send ? 'please find attached our quote' : 'I am following up on our quote'} ${r.quote_id} (${r.work_type ?? 'works'}) for ${eur(r.amount_ht)} excl. VAT. We can start as soon as you approve. Kind regards, Brévane Froid & Cuisine.`,
       },
     }
   })
@@ -367,7 +367,7 @@ async function kit_camion(site: string | null): Promise<Action[]> {
     ),
     g as (select c.*, sum(cout) over (order by retours / nullif(cout, 0) desc, part_ref) as cumul from c)
     select site, max(vans)::int as vans, count(*)::int as refs, sum(retours)::int as retours, round(sum(cout), 2) as cout, round(sum(gain), 2) as gain,
-           (array_agg(label || ' : ' || retours || ' retours' order by retours desc))[1:5] as top5,
+           (array_agg(label || ': ' || retours || ' returns' order by retours desc))[1:5] as top5,
            json_agg(json_build_object('part_ref', part_ref, 'famille', family, 'retours', retours, 'cout_ht', round(cout, 2)) order by retours desc) as lignes
     from g where cumul <= 10000 and (${site}::text is null or site = ${site}::text)
     group by site order by site`
@@ -375,8 +375,8 @@ async function kit_camion(site: string | null): Promise<Action[]> {
     const ville = r.site === 'idf' ? 'Paris' : 'Lyon'
     return {
       agent: 'kit_camion' as AgentName, kind: 'commande_kit', site: r.site, client_id: null,
-      title: `Ajouter ${r.refs} pièces au kit des camions de ${ville} : ${eur(r.cout)} HT d'achat, ≈ ${r.retours} retours évités par an`,
-      detail: `Sur 12 mois, ces pièces absentes du kit 2019 ont obligé à repasser ${r.retours} fois (déplacement + 1 h facturable perdus à chaque fois, soit ≈ ${eur(r.gain)} HT). Une unité par camion (${r.vans} camions). Commande totale des deux agences sous 10 000 €. Top 5 : ${(r.top5 as string[]).join(' ; ')}.`,
+      title: `Add ${r.refs} parts to the ${ville} van kit: ${eur(r.cout)} purchase cost (excl. VAT), ≈ ${r.retours} return visits avoided per year`,
+      detail: `Over 12 months, these parts missing from the 2019 kit forced ${r.retours} return visits (travel + 1 billable hour lost each time, ≈ ${eur(r.gain)} excl. VAT). One unit per van (${r.vans} vans). Total order for both branches under €10,000. Top 5: ${(r.top5 as string[]).join('; ')}.`,
       amount: Number(r.gain), recurring: true, source_table: 'van_stock', source_id: `kit-${r.site}-2026-12`,
       priority: 80,
       draft: { site: r.site, camions: r.vans, cout_achat_ht: Number(r.cout), retours_evites_an: r.retours, lignes: r.lignes },
@@ -416,13 +416,13 @@ async function pannes_repetees(site: string | null, limit: number): Promise<Acti
     const covered = r.contract_status === 'actif'
     return {
       agent: 'pannes_repetees' as AgentName, kind: 'alerte_panne_repetee', site: r.site, client_id: r.client_id,
-      title: `Alerte : la machine ${r.equipment_id} (${machine}) chez ${r.client_name ?? r.client_id} est tombée en panne ${r.pannes} fois en 6 mois, proposer ${age && age >= 10 ? 'son remplacement' : 'un devis de remise en état'}`,
-      detail: `${r.pannes} dépannages du ${fr(r.premiere)} au ${fr(r.derniere)} (${r.visites} passages au total, ${r.techniciens} techniciens différents, ${r.non_resolues} non résolus du premier coup). Panne la plus fréquente : ${r.panne_type ?? 'non renseignée'}. ${covered ? `Sous contrat ${r.tier} : chaque panne nous coûte.` : `Hors contrat : ${eur(r.facture_6m)} HT facturés en 6 mois au client.`}${age ? ` Machine de ${age} ans.` : ''}`,
+      title: `Alert: machine ${r.equipment_id} (${machine}) at ${r.client_name ?? r.client_id} broke down ${r.pannes} times in 6 months, offer ${age && age >= 10 ? 'a replacement' : 'a refurbishment quote'}`,
+      detail: `${r.pannes} repair calls from ${fr(r.premiere)} to ${fr(r.derniere)} (${r.visites} visits in total, ${r.techniciens} different technicians, ${r.non_resolues} not fixed first time). Most frequent fault: ${r.panne_type ?? 'not recorded'}. ${covered ? `Under ${r.tier} contract: every breakdown costs us.` : `No contract: ${eur(r.facture_6m)} excl. VAT billed to the customer in 6 months.`}${age ? ` Machine is ${age} years old.` : ''}`,
       amount: Number(r.facture_6m), recurring: false, source_table: 'equipment', source_id: r.equipment_id,
       priority: clamp(50 + Number(r.pannes) * 8),
       draft: {
         equipment_id: r.equipment_id, pannes_6m: r.pannes, techniciens: r.techniciens, pieces_changees: pieces,
-        brief: `Machine ${machine} (${r.equipment_id})${age ? `, ${age} ans` : ''}, ${r.pannes} pannes depuis le ${fr(r.premiere)}, vue par ${r.techniciens} techniciens. Panne récurrente : ${r.panne_type ?? 'non renseignée'}. ${pieces.length ? `Déjà changé : ${pieces.join(', ')}.` : 'Aucune pièce changée : chercher la cause racine.'} Vérifier l'installation et proposer au client ${age && age >= 10 ? 'un remplacement' : 'un devis de remise en état'}${covered ? '' : ' ou un contrat d\'entretien'}.`,
+        brief: `Machine ${machine} (${r.equipment_id})${age ? `, ${age} years old` : ''}, ${r.pannes} breakdowns since ${fr(r.premiere)}, seen by ${r.techniciens} technicians. Recurring fault: ${r.panne_type ?? 'not recorded'}. ${pieces.length ? `Already replaced: ${pieces.join(', ')}.` : 'No part replaced: look for the root cause.'} Check the installation and offer the customer ${age && age >= 10 ? 'a replacement' : 'a refurbishment quote'}${covered ? '' : ' or a maintenance contract'}.`,
       },
     }
   })

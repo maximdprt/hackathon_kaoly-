@@ -6,8 +6,8 @@ import {business} from '../config/business'
 // Chaque requête renvoie Paris, Lyon et Groupe (grouping sets) : le filtre de site choisit la série côté serveur.
 // Le texte de chaque requête est affiché tel quel sous son graphique (« Source »).
 export const ADMIN_SQL={
-unbilled:`-- Non facturé : visites facturables (règles 2026) jamais facturées 6 semaines après, par mois de visite
--- (visites ≤ 20/10/2026 ; même règle que la vue v_unbilled_interventions)
+unbilled:`-- Unbilled: billable visits (2026 rules) still not invoiced 6 weeks later, by visit month
+-- (visits ≤ 20/10/2026; same rule as the v_unbilled_interventions view)
 with v as (select ie.site,ie.visit_date,ie.status,ie.visit_type,ie.coverage_tier,
   (exists(select 1 from brevane.parts_used p where p.intervention_id=ie.intervention_id)
    or (cardinality(ie.part_refs_in_notes)>0 and ie.outcome='resolu')) has_parts
@@ -23,7 +23,7 @@ u as (select site,date_trunc('month',visit_date)::date m,count(*) n,sum(estimate
 select coalesce(b.site,'groupe') scope,b.m::text m,sum(b.n)::int billable,coalesce(sum(u.n),0)::int unbilled,
  coalesce(sum(u.eur),0)::float8 eur
 from b left join u using(site,m) group by grouping sets((b.site,b.m),(b.m)) order by 1,2`,
-quotes:`-- Devis : délai demande → envoi et taux d'acceptation (devis ayant reçu une réponse ou expirés), par mois de demande
+quotes:`-- Quotes: request → sent delay and acceptance rate (quotes answered or expired), by request month
 select coalesce(site,'groupe') scope,date_trunc('month',requested_on)::date::text m,
  avg(sent_on-requested_on)::float8 delay,
  avg((status='accepte')::int) filter(where status in ('accepte','refuse','sans_reponse'))::float8 accept,
@@ -31,7 +31,7 @@ select coalesce(site,'groupe') scope,date_trunc('month',requested_on)::date::tex
  count(*)::int n,coalesce(sum(amount_ht) filter(where sent_on is null),0)::float8 unsent
 from brevane.quotes where requested_on<date '2026-12-01'
 group by grouping sets((site,2),(2)) order by 1,2`,
-warranty:`-- Garanties : remplacements de pièces sous garantie fabricant (règle § 5.4) et part réclamée, par mois de visite
+warranty:`-- Warranty: part replacements under manufacturer warranty (rule § 5.4) and share claimed, by visit month
 with wm(brand,months) as (values ('Polarys',24),('Glacéo',24),('Vulcane',24),('Frigonord',12),('Thermaline',12),('Inoxa',12),('Kalda',12)),
 pr as (select pu.intervention_id,pu.part_ref,pu.quantity from brevane.parts_used pu
  union select i.intervention_id,x.ref,1 from brevane.interventions i,unnest(i.part_refs_in_notes) x(ref)
@@ -47,8 +47,8 @@ el as (select i.site,date_trunc('month',i.visit_date)::date m,pc.purchase_price_
 select coalesce(site,'groupe') scope,m::text m,count(*)::int eligible,count(*) filter(where claimed)::int claimed,
  coalesce(sum(v) filter(where not claimed),0)::float8 unclaimed_eur
 from el group by grouping sets((site,m),(m)) order by 1,2`,
-renewal:`-- Renouvellements exprès : chaque anniversaire de contrat est un renouvellement (contrat encore actif ensuite),
--- chaque date de fin d'un contrat échu est une perte ; par trimestre, janvier 2025 → novembre 2026
+renewal:`-- Explicit renewals: each contract anniversary is a renewal (contract still active afterwards),
+-- each end date of an expired contract is a loss; by quarter, January 2025 → November 2026
 with c as (select site,start_date,status,end_date from brevane.contracts where renewal_type='expresse'),
 ev as (select site,a::date d,true renewed from c,
    generate_series(start_date+interval '1 year',coalesce(end_date-1,date '2026-12-01'),interval '1 year') a
@@ -56,8 +56,8 @@ ev as (select site,a::date d,true renewed from c,
 select coalesce(site,'groupe') scope,date_trunc('quarter',d)::date::text q,
  count(*) filter(where renewed)::int renewed,count(*) filter(where not renewed)::int lost
 from ev where d>=date '2025-01-01' and d<date '2026-12-01' group by grouping sets((site,2),(2)) order by 1,2`,
-receivables:`-- Impayés : encours échu TTC et DSO (encours ouvert / ventes TTC des 90 jours × 90) en fin de mois
--- (factures postérieures à l'export exclues)
+receivables:`-- Overdue: overdue receivables incl. VAT and DSO (open receivables / 90-day sales incl. VAT × 90) at month end
+-- (invoices after the export excluded)
 with m as (select (d+interval '1 month'-interval '1 day')::date eom,d::date m
   from generate_series(date '2025-03-01',date '2026-11-01',interval '1 month') d),
 f as (select site,invoice_date,due_date,paid_date,amount_ttc from brevane.invoices where not coalesce(after_export_date,false))
@@ -67,7 +67,7 @@ select coalesce(f.site,'groupe') scope,m.m::text m,
  coalesce(sum(f.amount_ttc) filter(where f.paid_date is null or f.paid_date>m.eom),0)::float8 open,
  coalesce(sum(f.amount_ttc) filter(where f.invoice_date>m.eom-90),0)::float8 sales90
 from m join f on f.invoice_date<=m.eom group by grouping sets((f.site,m.m),(m.m)) order by 1,2`,
-agents:`-- Ce que Sentinel rapporte : actions préparées par les agents, montants préparés et validés par un salarié
+agents:`-- What Sentinel brings in: actions prepared by the agents, amounts prepared and approved by an employee
 select coalesce(site,'groupe') scope,agent,count(*)::int n,count(*) filter(where status='validee')::int validated,
  coalesce(sum(amount_eur),0)::float8 prepared_eur,
  coalesce(sum(amount_eur) filter(where status='validee'),0)::float8 validated_eur,

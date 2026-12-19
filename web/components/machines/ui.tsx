@@ -21,7 +21,7 @@ return <section aria-label={label} className="kpi-row grid grid-cols-2 gap-3 lg:
 
 // Onglets pilotés par l'URL (?tab=), sans JavaScript.
 export function Tabs({tabs,current,href}:{tabs:{id:string,label:string,count?:number}[],current:string,href:(id:string)=>string}){
-return <nav aria-label="Sections de la fiche" className="-mb-px flex gap-1 overflow-x-auto border-b border-line">
+return <nav aria-label="Record sections" className="-mb-px flex gap-1 overflow-x-auto border-b border-line">
 {tabs.map(t=>{const on=t.id===current
 return <a key={t.id} href={href(t.id)} aria-current={on?'page':undefined} className={'inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 px-3 text-sm font-medium whitespace-nowrap hover:no-underline! '+(on?'border-[var(--ink)] text-[var(--ink)]!':'border-transparent text-[var(--muted)]! hover:text-[var(--ink)]!')}>
 {t.label}{t.count!=null&&<span className={'rounded-full px-1.5 text-xs tabular-nums leading-5 '+(on?'bg-[var(--ink)] text-white':'bg-[var(--sunken)] text-[var(--muted)]')}>{n(t.count)}</span>}</a>})}
@@ -36,4 +36,4 @@ return <label className="relative inline-flex"><span className="sr-only">{label}
 
 // « Voir plus » : passe de 10 à 50 lignes (puis pagination).
 export function More({href,shown,total}:{href:string,shown:number,total:number}){
-return total>shown?<div className="border-t border-line px-4 py-3 text-center"><a href={href} className="inline-flex items-center gap-1 text-sm font-medium">Voir plus <span className="text-[var(--muted)] font-normal">· {n(total-shown)} autres</span><ChevronDown size={15} aria-hidden/></a></div>:null}
+return total>shown?<div className="border-t border-line px-4 py-3 text-center"><a href={href} className="inline-flex items-center gap-1 text-sm font-medium">Show more <span className="text-[var(--muted)] font-normal">· {n(total-shown)} more</span><ChevronDown size={15} aria-hidden/></a></div>:null}

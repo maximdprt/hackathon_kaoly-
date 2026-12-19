@@ -9,14 +9,14 @@ export const SEUIL_EUR=10000
 
 // Libellés des familles de pièces (catalogue parts_catalog.family)
 export const FAMILY:Record<string,string>={
-REGUL:'Cartes de régulation',ELECV:'Électrovannes',COMP:'Compresseurs',POMPE:'Pompes de vidange',VEVAP:'Ventilateurs d’évaporateur',
-VCOND:'Ventilateurs de condenseur',JOINT:'Joints de porte',CONTA:'Contacteurs et relais',FLUID:'Fluide frigorigène',GENVA:'Générateurs de vapeur',
-RESIS:'Résistances de dégivrage',SONDE:'Sondes de température',SURCH:'Surchauffeurs',CONDO:'Condensateurs de démarrage',MOTEX:'Moteurs d’extraction',
-BRAS:'Bras de lavage',FILTR:'Filtres déshydrateurs',CHARN:'Charnières',DETEN:'Détendeurs',THERM:'Thermostats'}
+REGUL:'Control boards',ELECV:'Solenoid valves',COMP:'Compressors',POMPE:'Drain pumps',VEVAP:'Evaporator fans',
+VCOND:'Condenser fans',JOINT:'Door gaskets',CONTA:'Contactors and relays',FLUID:'Refrigerant',GENVA:'Steam generators',
+RESIS:'Defrost heaters',SONDE:'Temperature probes',SURCH:'Superheaters',CONDO:'Start capacitors',MOTEX:'Extraction motors',
+BRAS:'Wash arms',FILTR:'Filter driers',CHARN:'Hinges',DETEN:'Expansion valves',THERM:'Thermostats'}
 export const family=(f:string)=>FAMILY[f]??f
 
 export const atelierQueries={
-blocked:`-- Interventions en attente de pièce et source possible le jour prévu
+blocked:`-- Jobs waiting for a part and possible source on the scheduled day
 select s.planned_id, s.expected_part_ref,
   (select sum(quantity) from brevane.warehouse_stock w where w.site=s.site and w.part_ref=s.expected_part_ref and w.quantity>0) as magasin,
   (select jsonb_agg(jsonb_build_object('tech',t.full_name,'qte',v.quantity)) from brevane.van_stock v
@@ -25,22 +25,22 @@ select s.planned_id, s.expected_part_ref,
    where v.site=s.site and v.part_ref=s.expected_part_ref and v.quantity>0 and v.technician_id is distinct from s.technician_id) as camions
 from brevane.scheduled_interventions s
 where s.status='en_attente_piece'`,
-returns:`-- Pièces qui causent un retour (visites « pièce à commander », 12 derniers mois) vs kit camion 2019
+returns:`-- Parts causing a return visit (“part to order” visits, last 12 months) vs 2019 van kit
 with kit as (select distinct site,part_ref from brevane.van_stock where kit_target_quantity>0),
 r as (select i.site,p.part_ref from brevane.interventions i cross join unnest(i.part_refs_in_notes) p(part_ref)
       where i.outcome='piece_a_commander' and i.visit_date>date '2026-12-01'-365 and i.visit_date<=date '2026-12-01')
 select r.site,c.family,count(*) retours,count(*) filter(where k.part_ref is null) hors_kit
 from r join brevane.parts_catalog c using(part_ref) left join kit k on k.site=r.site and k.part_ref=r.part_ref group by 1,2`,
-kit:`-- Compléter les camions : 1 pièce par camion, références hors kit classées par retours évités par euro, sous le seuil
+kit:`-- Restock the vans: 1 part per van, non-kit references ranked by return visits avoided per euro, under the threshold
 with kit as (...), r as (...),
 refs as (select site,part_ref,count(*) retours from r where not exists(kit) group by 1,2),
 vans as (select site,count(distinct technician_id) camions from brevane.van_stock group by site)
 select ..., purchase_price_ht*camions cout, sum(cout) over(order by retours/cout desc) cumul where cumul<=10000`,
-firstPass:`-- Bonne pièce au premier passage : dépannages qui demandaient une pièce, part posée dès la 1re visite
+firstPass:`-- Right part first time: repair calls needing a part, share fitted on the 1st visit
 select count(*) filter(where outcome='resolu' and cardinality(part_refs_in_notes)>0) posees,
        count(*) filter(where outcome='piece_a_commander') a_commander
 from brevane.interventions where visit_type='depannage' and visit_date>date '2026-12-01'-365 and visit_date<=date '2026-12-01'`,
-repeat:`-- Machines en panne répétée : ≥ 3 dépannages en 6 mois
+repeat:`-- Machines with repeat failures: ≥ 3 repair calls in 6 months
 select equipment_id,count(*) depannages,count(distinct technician_id) techniciens,max(visit_date) derniere
 from brevane.interventions where visit_type='depannage' and equipment_id is not null
   and visit_date>date '2026-12-01'-182 and visit_date<=date '2026-12-01'

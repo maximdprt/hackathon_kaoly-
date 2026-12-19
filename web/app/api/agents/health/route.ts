@@ -8,6 +8,6 @@ export async function GET() {
     const [r] = await sql`select count(*)::int as n, count(*) filter (where status = 'en_attente')::int as pending from brevane.agent_actions`
     return Response.json({ ok: true, agents: [...AGENTS, 'bon_vocal'], model: hasLlm() ? MODEL : null, mode: hasLlm() ? 'llm' : 'regles', actions: r.n, pending: r.pending })
   } catch {
-    return Response.json({ ok: false, error: 'Base de données injoignable' }, { status: 503 })
+    return Response.json({ ok: false, error: 'Database unreachable' }, { status: 503 })
   }
 }

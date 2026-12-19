@@ -38,21 +38,21 @@ export default function Deck({slides}:{slides:Slide[]}){
 
   return <div className={s.screen}>
     <p className={s.rotate} aria-hidden><Smartphone/>Turn your phone to see the pitch full size.</p>
-    <section className={s.stage} onClick={click} aria-roledescription="présentation" aria-label={`Slide ${i+1} sur ${slides.length} : ${slide.title}`}>
+    <section className={s.stage} onClick={click} aria-roledescription="presentation" aria-label={`Slide ${i+1} of ${slides.length}: ${slide.title}`}>
       <div key={i} className={s.slide}>{slide.body}</div>
       <footer className={s.footer} onClick={e=>e.stopPropagation()}>
         <span className={s.brand}><Logo size={18}/>Brévane Sentinel</span>
         <span>Brévane figures computed live on its database · data as of 1 Dec 2026</span>
-        <nav className={s.dots} aria-label="Slides">{slides.map((x,k)=><button key={k} aria-label={`Aller à la slide ${k+1} : ${x.title}`} aria-current={k===i} onClick={()=>go(k)}/>)}</nav>
-        <button className={s.nav} onClick={()=>go(i-1)} disabled={i===0} aria-label="Slide précédente"><ChevronLeft/></button>
+        <nav className={s.dots} aria-label="Slides">{slides.map((x,k)=><button key={k} aria-label={`Go to slide ${k+1}: ${x.title}`} aria-current={k===i} onClick={()=>go(k)}/>)}</nav>
+        <button className={s.nav} onClick={()=>go(i-1)} disabled={i===0} aria-label="Previous slide"><ChevronLeft/></button>
         <span className={s.count} aria-live="polite">{i+1} / {slides.length}</span>
-        <button className={s.nav} onClick={()=>go(i+1)} disabled={i===last} aria-label="Slide suivante"><ChevronRight/></button>
+        <button className={s.nav} onClick={()=>go(i+1)} disabled={i===last} aria-label="Next slide"><ChevronRight/></button>
       </footer>
     </section>
-    {notes&&<div role="region" className={s.notes} aria-label="Notes du présentateur">
-      <header><b>{slide.title}</b><span>{slide.seconds} s · de {clock(before)} à {clock(before+slide.seconds)} sur {clock(total)}</span><span>N pour masquer</span></header>
+    {notes&&<div role="region" className={s.notes} aria-label="Speaker notes">
+      <header><b>{slide.title}</b><span>{slide.seconds} s · from {clock(before)} to {clock(before+slide.seconds)} of {clock(total)}</span><span>N to hide</span></header>
       <p>{slide.say}</p>
-      {slide.sources&&<details><summary>Requêtes utilisées</summary>{slide.sources}</details>}
+      {slide.sources&&<details><summary>Queries used</summary>{slide.sources}</details>}
     </div>}
   </div>
 }

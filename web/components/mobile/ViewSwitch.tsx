@@ -10,7 +10,7 @@ const [top,setTop]=useState(false)
 useEffect(()=>{setTop(window.top===window.self)},[])
 if(!top)return null
 const space=path.startsWith('/m/admin')?'admin':'tech'
-return <div className={s.viewSwitch} role="group" aria-label="Version téléphone">
-<button type="button" onClick={()=>{setView('25d');location.href=phoneUrl(space,'25d',location.pathname+location.search)}} title="Afficher l’app dans un téléphone 2.5D"><Box aria-hidden/><span>2.5D</span></button>
-<button type="button" aria-pressed="true" title="App complète dans le navigateur"><Maximize2 aria-hidden/><span>Complète</span></button>
+return <div className={s.viewSwitch} role="group" aria-label="Phone view">
+<button type="button" onClick={()=>{setView('25d');location.href=phoneUrl(space,'25d',location.pathname+location.search)}} title="Show the app in a 2.5D phone"><Box aria-hidden/><span>2.5D</span></button>
+<button type="button" aria-pressed="true" title="Full app in the browser"><Maximize2 aria-hidden/><span>Full</span></button>
 </div>}

@@ -49,7 +49,7 @@ where a.source_table='bon_vocal' and s.technician_id=${id} order by a.created_at
 sql`select count(*)::int n,count(*) filter(where outcome='resolu')::int resolu,count(*) filter(where visit_type='depannage')::int depannages,
  count(*) filter(where outcome='piece_a_commander')::int a_commander
 from brevane.interventions where technician_id=${id} and visit_date>date '2026-12-01'-30 and visit_date<=date '2026-12-01'`,
-sql`select intervention_id,visit_date,visit_type,outcome,coalesce(c.name,'Client') client_name from brevane.interventions i left join brevane.clients c using(client_id)
+sql`select intervention_id,visit_date,visit_type,outcome,coalesce(c.name,'Customer') client_name from brevane.interventions i left join brevane.clients c using(client_id)
 where i.technician_id=${id} and visit_date>date '2026-12-01'-30 and visit_date<=date '2026-12-01' order by visit_date desc limit 5`])
 const list=plain(bons)
 const reports=list.filter(b=>b.kind==='bon_intervention')

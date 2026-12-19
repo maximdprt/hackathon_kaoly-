@@ -1,89 +1,89 @@
-export const SITE = { idf: 'Paris', lyon: 'Lyon' } as const;           // null => 'Groupe' (filtre) / '—' (donnée)
+export const SITE = { idf: 'Paris', lyon: 'Lyon' } as const;           // null => 'Group' (filter) / '—' (data)
 
 export const VISIT_TYPE = {   // interventions.visit_type, scheduled_interventions.visit_type
-  depannage: 'Dépannage', revisite: 'Retour (2e passage)', preventive: 'Maintenance préventive',
-  controle_etancheite: "Contrôle d'étanchéité", installation: 'Installation', visite_devis: 'Visite pour devis',
+  depannage: 'Repair call', revisite: 'Return visit', preventive: 'Preventive maintenance',
+  controle_etancheite: 'Leak check', installation: 'Installation', visite_devis: 'Quote visit',
 } as const;
 
-export const OUTCOME = {      // interventions.outcome (NULL sur les 1 072 visites annulées)
-  resolu: 'Résolu', piece_a_commander: 'Pièce à commander', non_resolu: 'Non résolu', devis_a_faire: 'Devis à faire',
+export const OUTCOME = {      // interventions.outcome (NULL on the 1,072 cancelled visits)
+  resolu: 'Resolved', piece_a_commander: 'Part to order', non_resolu: 'Unresolved', devis_a_faire: 'Quote needed',
 } as const;
 
-export const INTERVENTION_STATUS = { terminee: 'Terminée', client_absent: 'Client absent', annulee: 'Annulée' } as const;
-export const SCHEDULED_STATUS = { planifiee: 'Planifiée', en_cours: 'En cours', en_attente_piece: 'En attente de pièce' } as const;
+export const INTERVENTION_STATUS = { terminee: 'Completed', client_absent: 'Customer absent', annulee: 'Cancelled' } as const;
+export const SCHEDULED_STATUS = { planifiee: 'Scheduled', en_cours: 'In progress', en_attente_piece: 'Waiting for part' } as const;
 
-export const PRIORITY = { P1: 'P1 · Urgent', P2: 'P2 · Normal', P3: 'P3 · Planifiable' } as const;   // NULL sur 3 911 visites
+export const PRIORITY = { P1: 'P1 · Urgent', P2: 'P2 · Normal', P3: 'P3 · Plannable' } as const;   // NULL on 3,911 visits
 
-export const CHANNEL = {      // interventions.channel (NULL sur 4 577)
-  telephone: 'Téléphone', email: 'E-mail', whatsapp: 'WhatsApp', portail: 'Portail client',
-  commercial: 'Commercial', interne: 'Interne',
+export const CHANNEL = {      // interventions.channel (NULL on 4,577)
+  telephone: 'Phone', email: 'Email', whatsapp: 'WhatsApp', portail: 'Customer portal',
+  commercial: 'Sales', interne: 'Internal',
 } as const;
 
-export const CONTRACT_TIER = { Essentiel: 'Essentiel', Confort: 'Confort', Premium: 'Premium' } as const;
-export const CONTRACT_STATUS = { 'actif': 'Actif', 'échu non renouvelé': 'Échu, non renouvelé', 'résilié': 'Résilié' } as const;
-export const RENEWAL_TYPE = { expresse: 'Renouvellement exprès', tacite: 'Tacite reconduction' } as const;
+export const CONTRACT_TIER = { Essentiel: 'Essential', Confort: 'Comfort', Premium: 'Premium' } as const;
+export const CONTRACT_STATUS = { 'actif': 'Active', 'échu non renouvelé': 'Expired, not renewed', 'résilié': 'Terminated' } as const;
+export const RENEWAL_TYPE = { expresse: 'Explicit renewal', tacite: 'Automatic renewal' } as const;
 
 export const INVOICE_CATEGORY = {
-  intervention: 'Intervention', contrat: 'Contrat', acompte: 'Acompte', installation: 'Installation',
-  vente_materiel: 'Vente de matériel', reparation: 'Réparation',
+  intervention: 'Service call', contrat: 'Contract', acompte: 'Deposit', installation: 'Installation',
+  vente_materiel: 'Equipment sale', reparation: 'Repair',
 } as const;
 
 export const AGING_BUCKET = {   // v_receivables.aging_bucket
-  not_due: 'Non échue', '1-30': '1 à 30 j', '31-60': '31 à 60 j', '61-90': '61 à 90 j', '91-365': '91 j à 1 an', '>365': 'Plus d’un an',
+  not_due: 'Not due', '1-30': '1–30 days', '31-60': '31–60 days', '61-90': '61–90 days', '91-365': '91 days–1 year', '>365': 'Over a year',
 } as const;
 
 export const QUOTE_STATUS = {
-  accepte: 'Accepté', refuse: 'Refusé', sans_reponse: 'Sans réponse', en_attente: 'En attente', a_envoyer: 'À envoyer',
+  accepte: 'Accepted', refuse: 'Declined', sans_reponse: 'No reply', en_attente: 'Pending', a_envoyer: 'To send',
 } as const;
 
 export const WARRANTY_STATUS = {
-  'acceptée': 'Acceptée', 'en attente': 'En attente', 'refusée': 'Refusée', 'refusée (hors délai)': 'Refusée (hors délai)',
+  'acceptée': 'Accepted', 'en attente': 'Pending', 'refusée': 'Rejected', 'refusée (hors délai)': 'Rejected (late)',
 } as const;
 
-export const EMAIL_DIRECTION = { inbound: 'Reçu', outbound: 'Envoyé', internal: 'Interne' } as const;
+export const EMAIL_DIRECTION = { inbound: 'Received', outbound: 'Sent', internal: 'Internal' } as const;
 
-export const CALL_REASON = {    // calls.reason (NULL sur 28 152 appels = 30 %)
-  suivi_intervention: 'Suivi d’intervention (« où est le technicien ? »)', nouvelle_panne: 'Nouvelle panne',
-  question: 'Question', facture: 'Facture', devis: 'Devis', autre: 'Autre',
-} as const;                      // NULL => 'Motif non renseigné'
+export const CALL_REASON = {    // calls.reason (NULL on 28,152 calls = 30%)
+  suivi_intervention: 'Visit follow-up (“where is the technician?”)', nouvelle_panne: 'New breakdown',
+  question: 'Question', facture: 'Invoice', devis: 'Quote', autre: 'Other',
+} as const;                      // NULL => 'Reason not recorded'
 
-export const CALL_QUEUE = { 'SAV IDF': 'SAV Paris', 'SAV Lyon': 'SAV Lyon', Standard: 'Standard', 'Comptabilité': 'Comptabilité', Commercial: 'Commercial' } as const;
+export const CALL_QUEUE = { 'SAV IDF': 'Service Paris', 'SAV Lyon': 'Service Lyon', Standard: 'Switchboard', 'Comptabilité': 'Accounting', Commercial: 'Sales' } as const;
 
 export const MAILBOX = {
-  'sav@brevane-fc.fr': 'SAV Paris', 'sav-lyon@brevane-fc.fr': 'SAV Lyon', 'compta@brevane-fc.fr': 'Comptabilité',
-  'devis@brevane-fc.fr': 'Devis', 'contrats@brevane-fc.fr': 'Contrats', 'achats@brevane-fc.fr': 'Achats', 'direction@brevane-fc.fr': 'Direction',
+  'sav@brevane-fc.fr': 'Service Paris', 'sav-lyon@brevane-fc.fr': 'Service Lyon', 'compta@brevane-fc.fr': 'Accounting',
+  'devis@brevane-fc.fr': 'Quotes', 'contrats@brevane-fc.fr': 'Contracts', 'achats@brevane-fc.fr': 'Purchasing', 'direction@brevane-fc.fr': 'Management',
 } as const;
 
 export const TECHNICIAN_MATCH = {   // interventions.technician_match
-  matricule: 'Matricule', initials_unique: 'Initiales (unique)', initials_roster: 'Initiales (planning)',
-  initials_ambiguous: 'Initiales ambiguës', initials_unknown: 'Initiales inconnues', missing: 'Non renseigné',
+  matricule: 'Employee ID', initials_unique: 'Initials (unique)', initials_roster: 'Initials (roster)',
+  initials_ambiguous: 'Ambiguous initials', initials_unknown: 'Unknown initials', missing: 'Not recorded',
 } as const;
 
-export const ROSTER_STATUS = { travail: 'Au travail', conge: 'Congé', maladie: 'Maladie', formation: 'Formation' } as const;
-export const TECH_LEVEL = { junior: 'Junior', 'confirmé': 'Confirmé', senior: 'Senior' } as const;
+export const ROSTER_STATUS = { travail: 'Working', conge: 'On leave', maladie: 'Sick leave', formation: 'Training' } as const;
+export const TECH_LEVEL = { junior: 'Junior', 'confirmé': 'Experienced', senior: 'Senior' } as const;
 
 export const AGENT = {
-  facturation: 'Agent Facturation', garanties: 'Agent Garanties', relances: 'Agent Relances',
-  renouvellements: 'Agent Renouvellements', radar: 'Agent Radar commercial', fgas: 'Agent F-gas', bon_vocal: 'Agent Bon vocal', service_client: 'Agent Service client',
-  avoirs: 'Agent Avoirs', pieces: 'Agent Pièces', devis: 'Agent Devis', kit_camion: 'Agent Kit camion', pannes_repetees: 'Agent Pannes répétées',
+  facturation: 'Billing agent', garanties: 'Warranty agent', relances: 'Collections agent',
+  renouvellements: 'Renewals agent', radar: 'Sales radar agent', fgas: 'F-gas agent', bon_vocal: 'Voice report agent', service_client: 'Customer service agent',
+  avoirs: 'Credit notes agent', pieces: 'Parts agent', devis: 'Quotes agent', kit_camion: 'Van kit agent', pannes_repetees: 'Repeat failures agent',
 } as const;
-/** Les 6 agents de Sentinel : un par vrai problème du terrain. */
+/** Sentinel's 6 agents: one per real problem in the field. */
 export const CORE_AGENTS = [
-  {key:'bon_vocal',name:'Rapport vocal',problem:'Le soir, le technicien ressaisit ses bons.',help:"Il dicte 30 secondes ou photographie la plaque : le bon, la facture et le compte rendu client sont prêts."},
-  {key:'facturation',name:'Facturation',problem:'Des interventions faites ne sont jamais facturées.',help:'Chaque intervention terminée devient une facture prête à valider : son travail est payé.'},
-  {key:'garanties',name:'Garanties',problem:'Les pièces sous garantie fabricant sont payées par Brévane.',help:'La garantie est repérée sur le numéro de série et la réclamation est préparée avant la date limite.'},
-  {key:'devis',name:'Devis',problem:'Un devis envoyé tard se signe moins.',help:'Le devis est préparé dès la visite, avec son message : un clic au bureau et il part.'},
-  {key:'pieces',name:'Pièces',problem:'Le technicien arrive sans la bonne pièce et doit revenir.',help:"La pièce manquante est trouvée avant la visite : au magasin ou chez un collègue du même site."},
-  {key:'service_client',name:'Service client',problem:'Les clients appellent pour savoir où est le technicien.',help:"Le client reçoit un SMS d'arrivée avec un lien de suivi : moins d'appels, moins d'interruptions."},
+  {key:'bon_vocal',name:'Voice report',problem:'In the evening, technicians retype their job sheets.',help:'They dictate 30 seconds or photograph the rating plate: the job sheet, invoice and customer report are ready.'},
+  {key:'facturation',name:'Billing',problem:'Completed jobs never get invoiced.',help:'Every completed job becomes an invoice ready to approve: the work gets paid.'},
+  {key:'garanties',name:'Warranty',problem:'Parts under manufacturer warranty are paid for by Brévane.',help:'The warranty is spotted from the serial number and the claim is prepared before the deadline.'},
+  {key:'devis',name:'Quotes',problem:'A quote sent late is less likely to be signed.',help:'The quote is prepared during the visit, with its message: one click at the office and it is sent.'},
+  {key:'pieces',name:'Parts',problem:'The technician arrives without the right part and has to come back.',help:'The missing part is found before the visit: in the warehouse or with a colleague at the same site.'},
+  {key:'service_client',name:'Customer service',problem:'Customers call to ask where the technician is.',help:'The customer gets an arrival SMS with a tracking link: fewer calls, fewer interruptions.'},
 ] as const
 export const CORE_KEYS = CORE_AGENTS.map(a=>a.key) as string[]
 export const AGENT_KIND = {
-  facture_oubliee: 'Facture oubliée', reclamation_garantie: 'Réclamation garantie', relance_impaye: 'Relance impayé',
-  renouvellement: 'Renouvellement', offre_contrat: 'Offre de contrat', controle_fgas: 'Contrôle F-gas', bon_intervention: "Bon d'intervention",
-  sms_arrivee: "SMS d'arrivée", facture_a_tort: 'Facturé à tort', transfert_piece: 'Transfert de pièce', envoi_devis: 'Envoi de devis',
-  relance_devis: 'Relance de devis', commande_kit: 'Commande kit camion', alerte_panne_repetee: 'Panne répétée',
-  devis_remplacement: 'Devis de remplacement', compte_rendu_client: 'Compte rendu client',
+  facture_oubliee: 'Missed invoice', reclamation_garantie: 'Warranty claim', relance_impaye: 'Overdue payment reminder',
+  renouvellement: 'Renewal', offre_contrat: 'Contract offer', controle_fgas: 'F-gas check', bon_intervention: 'Job sheet',
+  sms_arrivee: 'Arrival SMS', facture_a_tort: 'Wrongly invoiced', transfert_piece: 'Part transfer', envoi_devis: 'Quote to send',
+  relance_devis: 'Quote follow-up', commande_kit: 'Van kit order', alerte_panne_repetee: 'Repeat failure',
+  devis_remplacement: 'Replacement quote', compte_rendu_client: 'Customer report',
 } as const;
-export const AGENT_STATUS = { en_attente: 'À valider', validee: 'Validée', ignoree: 'Ignorée' } as const;
+export const AGENT_STATUS = { en_attente: 'To approve', validee: 'Approved', ignoree: 'Dismissed' } as const;
 
 export function label(map:Record<string,string>,key:string){return Object.hasOwn(map,key)?map[key]:'—'}

@@ -1,11 +1,11 @@
 'use server'
 import {sql} from '@/lib/db'
 
-const d=(v:unknown)=>v?new Date(String(v instanceof Date?v.toISOString():v)).toLocaleDateString('fr-FR',{day:'numeric',month:'long',timeZone:'UTC'}):''
-const VT:Record<string,string>={depannage:'dépannage',revisite:'retour',preventive:'maintenance préventive',controle_etancheite:'contrôle d’étanchéité',installation:'installation',visite_devis:'visite pour devis'}
-const OC:Record<string,string>={resolu:'résolu',non_resolu:'non résolu',piece_a_commander:'pièce à commander',devis_a_faire:'devis à faire'}
+const d=(v:unknown)=>v?new Date(String(v instanceof Date?v.toISOString():v)).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'}):''
+const VT:Record<string,string>={depannage:'repair',revisite:'return',preventive:'preventive maintenance',controle_etancheite:'leak check',installation:'installation',visite_devis:'quote'}
+const OC:Record<string,string>={resolu:'resolved',non_resolu:'not resolved',piece_a_commander:'part to order',devis_a_faire:'quote to prepare'}
 
-// Brief audio du technicien : résumé déterministe, construit uniquement à partir des données de la base.
+// Technician audio brief: deterministic summary, built only from database data.
 export async function brief(plannedId:string){
 if(!/^PLAN-\d{4}-\d{4}$/.test(plannedId))return ''
 const [j]=await sql`select s.planned_id,s.scheduled_date,s.slot_start,s.visit_type,s.priority,s.expected_part_ref,s.dispatch_notes,
@@ -19,14 +19,14 @@ if(!j)return ''
 const last=j.equipment_id?await sql`select visit_date,visit_type,outcome,fault_code,part_refs_in_notes from brevane.interventions where equipment_id=${j.equipment_id} and visit_date<=date '2026-12-01' order by visit_date desc limit 3`:[]
 const [rep]=j.equipment_id?await sql`select count(*)::int n,count(distinct coalesce(technician_id,technician_raw))::int techs from brevane.interventions where equipment_id=${j.equipment_id} and visit_type='depannage' and visit_date>date '2026-12-01'-182 and visit_date<=date '2026-12-01'`:[{n:0,techs:0}]
 const out:string[]=[]
-out.push(`${j.client}${j.city?', à '+j.city:''}.`)
-if(j.address)out.push(`Adresse : ${j.address}${j.postal_code?', '+j.postal_code:''}.`)
-if(j.contact_name)out.push(`Contact sur place : ${j.contact_name}.`)
-out.push(`Visite de ${VT[j.visit_type]??'intervention'}${j.slot_start?' à '+String(j.slot_start).slice(0,5).replace(':',' heures '):''}${j.priority==='P1'?', urgente':''}.`)
-if(j.equipment_type)out.push(`Machine : ${String(j.equipment_type).toLowerCase()} ${j.brand??''}${j.model?', modèle '+j.model:''}${j.age!=null?', '+j.age+' an'+(j.age>1?'s':''):''}.`)
-out.push(j.tier?`Sous contrat ${j.tier}${j.tier!=='Essentiel'?', main-d’œuvre incluse':''}.`:'Hors contrat : tout est facturable.')
-if(last.length){out.push('Dernières visites : '+Array.from(last).map(v=>`le ${d(v.visit_date)}, ${VT[v.visit_type]??'visite'}${v.outcome?', '+(OC[v.outcome]??v.outcome):''}${v.part_refs_in_notes?.length?', pièce '+v.part_refs_in_notes[0]:''}`).join(' ; ')+'.')}
-if(j.expected_part_ref)out.push(`Pièce attendue : ${j.part_label??j.expected_part_ref}, référence ${j.expected_part_ref}. Vérifie qu’elle est dans ton camion avant de partir.`)
-if(rep&&Number(rep.n)>=3)out.push(`Attention, panne répétée : ${rep.n} dépannages en six mois, par ${rep.techs} techniciens différents. Cherche la cause de fond et signale-la au bureau.`)
+out.push(`${j.client}${j.city?', in '+j.city:''}.`)
+if(j.address)out.push(`Address: ${j.address}${j.postal_code?', '+j.postal_code:''}.`)
+if(j.contact_name)out.push(`On-site contact: ${j.contact_name}.`)
+out.push(`${(VT[j.visit_type]??'job').replace(/^./,(c:string)=>c.toUpperCase())} visit${j.slot_start?' at '+String(j.slot_start).slice(0,5):''}${j.priority==='P1'?', urgent':''}.`)
+if(j.equipment_type)out.push(`Machine: ${String(j.equipment_type).toLowerCase()} ${j.brand??''}${j.model?', model '+j.model:''}${j.age!=null?', '+j.age+' year'+(j.age>1?'s':'')+' old':''}.`)
+out.push(j.tier?`Under ${j.tier} contract${j.tier!=='Essentiel'?', labour included':''}.`:'No contract: everything is billable.')
+if(last.length){out.push('Last visits: '+Array.from(last).map(v=>`${d(v.visit_date)}, ${VT[v.visit_type]??'visit'}${v.outcome?', '+(OC[v.outcome]??v.outcome):''}${v.part_refs_in_notes?.length?', part '+v.part_refs_in_notes[0]:''}`).join('; ')+'.')}
+if(j.expected_part_ref)out.push(`Expected part: ${j.part_label??j.expected_part_ref}, reference ${j.expected_part_ref}. Check it’s in your van before you leave.`)
+if(rep&&Number(rep.n)>=3)out.push(`Warning, repeat breakdown: ${rep.n} repairs in six months, by ${rep.techs} different technicians. Look for the root cause and report it to the office.`)
 return out.join(' ')
 }

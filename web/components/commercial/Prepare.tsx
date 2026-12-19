@@ -10,9 +10,9 @@ const ready=useAgent('run'),[busy,setBusy]=useState(false),[done,setDone]=useSta
 if(!ready)return null
 const suffix=site?'?site='+site:''
 return <div className="flex flex-col gap-2">
-<button className="primary w-full !min-h-12 !text-[15px]" disabled={busy} onClick={async()=>{setBusy(true);setError('');try{const r=await post('run',{agents:[agent],limit:20,site});setDone(Number(r.created)||0)}catch{setError('Préparation impossible pour le moment. Réessayez.')}finally{setBusy(false)}}}>
-<Send size={17} aria-hidden/>{busy?'Préparation en cours…':'Préparer la campagne'}</button>
+<button className="primary w-full !min-h-12 !text-[15px]" disabled={busy} onClick={async()=>{setBusy(true);setError('');try{const r=await post('run',{agents:[agent],limit:20,site});setDone(Number(r.created)||0)}catch{setError('Unable to prepare right now. Please try again.')}finally{setBusy(false)}}}>
+<Send size={17} aria-hidden/>{busy?'Preparing…':'Prepare campaign'}</button>
 <p role="status" className="text-[13px] leading-snug text-[var(--muted)]">
 {error?<span className="text-[var(--loss)]">{error}</span>
-:done!==null?<>{done===0?'Aucune nouvelle action : la campagne est déjà préparée.':done===1?'1 action préparée.':done.toLocaleString('fr-FR')+' actions préparées.'} <Link href={'/agents'+suffix} className="font-medium">Les valider dans le journal des agents →</Link></>
-:'Les courriers sont préparés, rien n’est envoyé sans validation commerciale.'}</p></div>}
+:done!==null?<>{done===0?'No new actions: the campaign is already prepared.':done===1?'1 action prepared.':done.toLocaleString('en-GB')+' actions prepared.'} <Link href={'/agents'+suffix} className="font-medium">Approve them in the agent log →</Link></>
+:'Letters are prepared; nothing is sent without sales approval.'}</p></div>}

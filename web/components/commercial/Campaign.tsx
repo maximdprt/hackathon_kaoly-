@@ -20,7 +20,7 @@ return <article className="card flex flex-col gap-4 !p-5 shadow-[0_1px_2px_rgba(
 <h2 className="!gap-3 text-[17px] leading-tight"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">{icon}</span>{title}</h2>
 
 <div className="flex flex-col gap-2">
-<p className="-mb-1.5 text-[13px] text-[var(--muted)]">Potentiel annuel</p>
+<p className="-mb-1.5 text-[13px] text-[var(--muted)]">Annual potential</p>
 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><p className="text-[28px] leading-[1.15] font-semibold tracking-[-.02em] text-[var(--accent)] tabular-nums">{potential}</p><Sql keys={potentialKeys}/></div>
 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><p className="flex items-center gap-2 text-[15px] font-medium"><Users size={17} className="text-[var(--muted)]" aria-hidden/>{n(count)} {countLabel}</p><Sql keys={countKeys}/></div>
 </div>
@@ -28,14 +28,14 @@ return <article className="card flex flex-col gap-4 !p-5 shadow-[0_1px_2px_rgba(
 <div className="mt-auto flex flex-col gap-3">
 <Prepare agent={agent} site={site}/>
 <details className="group rounded-lg border border-[var(--line)]">
-<summary className="flex min-h-11 list-none items-center justify-between gap-2 px-4 text-[14px] font-medium [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-2"><Mail size={16} className="text-[var(--muted)]" aria-hidden/>Pourquoi · aperçu du courrier</span><ChevronDown size={18} aria-hidden className="shrink-0 transition-transform group-open:rotate-180"/></summary>
-<section className="flex flex-col gap-3 border-t border-[var(--line)] p-4" aria-label={'Aperçu du courrier · '+title}>
+<summary className="flex min-h-11 list-none items-center justify-between gap-2 px-4 text-[14px] font-medium [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-2"><Mail size={16} className="text-[var(--muted)]" aria-hidden/>Why · letter preview</span><ChevronDown size={18} aria-hidden className="shrink-0 transition-transform group-open:rotate-180"/></summary>
+<section className="flex flex-col gap-3 border-t border-[var(--line)] p-4" aria-label={'Letter preview · '+title}>
 <div className="max-w-prose text-[14px] leading-relaxed text-[var(--ink-3)]">{why}</div>
-<span className="badge w-fit !text-[12px]">Modèle, non envoyé</span>
+<span className="badge w-fit !text-[12px]">Template, not sent</span>
 {letter?<div className="flex flex-col gap-2.5 rounded-lg border border-[var(--line)] bg-subtle p-4 text-[14px] leading-relaxed">
-<p className="font-semibold">À : {letter.to??'Client sans nom'} <span className="font-normal text-[var(--muted)]">· {siteName(letter.site)}</span></p>
-<p>Bonjour,</p>{letter.lines.map((l,i)=><p key={i}>{l}</p>)}<p className="text-[var(--muted)]">L’équipe Brévane</p></div>
-:<p className="text-[var(--muted)]">Aucun client ciblé sur ce périmètre.</p>}
+<p className="font-semibold">To: {letter.to??'Unnamed client'} <span className="font-normal text-[var(--muted)]">· {siteName(letter.site)}</span></p>
+<p>Hello,</p>{letter.lines.map((l,i)=><p key={i}>{l}</p>)}<p className="text-[var(--muted)]">The Brévane team</p></div>
+:<p className="text-[var(--muted)]">No targeted clients in this scope.</p>}
 </section></details>
 {list}
 </div></article>}
@@ -47,7 +47,7 @@ return <details className="group rounded-lg border border-[var(--line)]">
 <ul className="max-h-[420px] overflow-auto border-t border-[var(--line)]">{children}</ul></details>}
 
 export function Target({href,name,meta,value}:{href:string|null,name:string|null,meta:ReactNode,value:ReactNode}){
-const body=<><span className="flex min-w-0 flex-col"><span className="truncate font-medium text-[var(--ink)]">{name??'Client sans nom'}</span><span className="text-[13px] text-[var(--muted)]">{meta}</span></span><b className="shrink-0 text-right text-[14px] text-[var(--ink)]">{value}</b></>
+const body=<><span className="flex min-w-0 flex-col"><span className="truncate font-medium text-[var(--ink)]">{name??'Unnamed client'}</span><span className="text-[13px] text-[var(--muted)]">{meta}</span></span><b className="shrink-0 text-right text-[14px] text-[var(--ink)]">{value}</b></>
 return <li className="border-b border-[var(--line)] last:border-b-0">{href
 ?<a href={href} className="flex items-center justify-between gap-3 px-4 py-2.5 text-[14px] hover:bg-[var(--accent-soft)] hover:no-underline">{body}</a>
 :<div className="flex items-center justify-between gap-3 px-4 py-2.5 text-[14px]">{body}</div>}</li>}

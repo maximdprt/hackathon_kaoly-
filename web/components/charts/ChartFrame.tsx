@@ -10,9 +10,9 @@ export type ChartBase = {
   source?: ReactNode
 }
 
-export const money = (v: number) => Math.round(v).toLocaleString('fr-FR') + ' €'
-export const pct = (v: number) => v.toLocaleString('fr-FR', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' %'
-export const count = (v: number) => v.toLocaleString('fr-FR')
+export const money = (v: number) => Math.round(v).toLocaleString('en-GB') + ' €'
+export const pct = (v: number) => v.toLocaleString('en-GB', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%'
+export const count = (v: number) => v.toLocaleString('en-GB')
 export const plural = (v: number, one: string, many: string) => count(v) + ' ' + (v > 1 ? many : one)
 
 export default function ChartFrame({title, level = 2, sub, headline, legend, note, source, children, label}: ChartBase & {

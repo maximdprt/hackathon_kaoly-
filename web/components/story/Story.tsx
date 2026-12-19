@@ -20,12 +20,12 @@ export default function Story({unbilled,demo}:Props){
     <DotsScene {...unbilled}/>
     <BonScene d={demo}/>
     <section className={s.end}>
-      <h2>Chez Brévane, une intervention se termine quand elle est prête à être facturée.</h2>
-      <p>Tout ce qui précède a été calculé sur la vraie base Brévane, au 1<sup>er</sup> décembre 2026.</p>
+      <h2>At Brévane, a job is finished when it is ready to invoice.</h2>
+      <p>Everything above was calculated on Brévane’s real database, as of 1 December 2026.</p>
       <div className={s.ctas}>
-        <a className={s.cta} href="/demo">Voir la démo en direct <ArrowRight/></a>
-        <a className={s.ghost} href="/pitch">Le pitch</a>
-        <a className={s.ghost} href="/">Le cockpit de Marion</a>
+        <a className={s.cta} href="/demo">See the live demo <ArrowRight/></a>
+        <a className={s.ghost} href="/pitch">The pitch</a>
+        <a className={s.ghost} href="/">Marion’s cockpit</a>
       </div>
     </section>
   </div>
@@ -37,9 +37,9 @@ const T=TRACES[2],mid=T.vb[2]/2
 const reached=(left:boolean)=>Math.max(...T.nodes.filter(([x])=>(x<mid)===left).map(x=>x[3]))
 function LogoScene(){
   const ref=useScrollProgress<HTMLElement>()
-  return <section ref={ref} className={s.track+' '+s.logoTrack} aria-label="Deux agences, un seul système">
+  return <section ref={ref} className={s.track+' '+s.logoTrack} aria-label="Two branches, one system">
     <div className={s.sticky}>
-      <p className={s.kicker}>Brévane Froid & Cuisine · Paris et Lyon</p>
+      <p className={s.kicker}>Brévane Froid & Cuisine · Paris and Lyon</p>
       <div className={s.mark}>
         <span className={s.city} style={vars({'--at':reached(true)})}>Paris</span>
         <svg viewBox={T.vb.join(' ')} aria-hidden>
@@ -51,10 +51,10 @@ function LogoScene(){
         <span className={s.city+' '+s.lyon} style={vars({'--at':reached(false)})}>Lyon</span>
       </div>
       <h1 className={s.swap}>
-        <span className={s.before}>Deux agences. Deux CRM. Deux facturations.</span>
-        <span className={s.after}>Un seul système, préparé par des agents IA.</span>
+        <span className={s.before}>Two branches. Two CRMs. Two billing systems.</span>
+        <span className={s.after}>One system, prepared by AI agents.</span>
       </h1>
-      <p className={s.hint}><ArrowDown/>Faites défiler</p>
+      <p className={s.hint}><ArrowDown/>Scroll down</p>
     </div>
   </section>
 }
@@ -99,15 +99,15 @@ function DotsScene({count,lyon,amount}:Props['unbilled']){
     return()=>ro.disconnect()
   },[count])
 
-  return <section ref={ref} className={s.track+' '+s.dotsTrack} aria-label="Les interventions jamais facturées">
+  return <section ref={ref} className={s.track+' '+s.dotsTrack} aria-label="Jobs never invoiced">
     <div className={s.sticky+' '+s.dotsStage}>
       <div className={s.dotsText}>
-        <p className={s.kicker}>Le travail déjà fait</p>
-        <h2 className={s.big}><b className={s.loss}>{n(shown)}</b> interventions terminées, jamais facturées</h2>
-        <p className={s.lead}>{euro(Math.round(amount))} HT estimés sur la grille 2026, dont {n(lyon)} à Lyon. Chaque point est une intervention.</p>
-        <p className={s.aiLine} style={vars({'--at':.5})}><span aria-hidden>✦ </span>Agent Facturation · <b>{n(prepared)}</b> factures préparées</p>
-        <p className={s.note} style={vars({'--at':.88})}>Préparées, pas encaissées : chacune attend la validation du bureau.</p>
-        <p className="sr-only">{n(count)} interventions terminées jamais facturées, soit {euro(Math.round(amount))} HT estimés. L’Agent Facturation prépare une facture pour chacune ; le bureau valide.</p>
+        <p className={s.kicker}>Work already done</p>
+        <h2 className={s.big}><b className={s.loss}>{n(shown)}</b> completed jobs, never invoiced</h2>
+        <p className={s.lead}>{euro(Math.round(amount))} excl. VAT estimated on the 2026 price list, including {n(lyon)} in Lyon. Each dot is one job.</p>
+        <p className={s.aiLine} style={vars({'--at':.5})}><span aria-hidden>✦ </span>Billing Agent · <b>{n(prepared)}</b> invoices prepared</p>
+        <p className={s.note} style={vars({'--at':.88})}>Prepared, not collected: each one waits for office approval.</p>
+        <p className="sr-only">{n(count)} completed jobs never invoiced, worth an estimated {euro(Math.round(amount))} excl. VAT. The Billing Agent prepares an invoice for each; the office approves.</p>
       </div>
       <canvas ref={canvas} className={s.dots} aria-hidden/>
     </div>
@@ -119,17 +119,17 @@ function BonScene({d}:{d:Demo}){
   const [p,set]=useState(0),ref=useScrollProgress<HTMLElement>(set)
   const first=d.tech.split(' ')[0]
   const steps=[
-    {at:0,icon:Truck,title:`${first} dicte son bon dans le camion`,text:'Elle parle, elle ne tape rien. Pas de bon papier à ressaisir des semaines plus tard.'},
-    {at:.2,icon:Mic,ai:true,title:'L’agent remplit le bon',text:`Client, machine, panne, pièces du catalogue et temps passé, tirés de ce qu’elle a dit.`},
-    {at:.4,icon:ShieldCheck,ai:true,title:'Garantie et facture préparées',text:[d.warranty&&`Garantie ${d.warranty.brand} détectée : ${euro(d.warranty.amount)} HT à réclamer.`,d.invoice!=null&&`Facture chiffrée sur la grille 2026 : ${euro(d.invoice)} HT.`].filter(Boolean).join(' ')||'Le serveur vérifie la garantie et chiffre la facture.'},
-    {at:.58,icon:Building2,title:'Sandrine valide au bureau',text:'Rien ne part sans un humain : Valider, Modifier ou Ignorer.'},
-    {at:.8,icon:LayoutDashboard,title:'Facturé le jour même',text:'La facture part le jour de l’intervention, et la garantie est réclamée avant le délai du fabricant.'},
+    {at:0,icon:Truck,title:`${first} dictates the job sheet in the van`,text:'She talks, she types nothing. No paper sheet to re-enter weeks later.'},
+    {at:.2,icon:Mic,ai:true,title:'The agent fills in the sheet',text:`Customer, machine, fault, catalogue parts and time spent, taken from what she said.`},
+    {at:.4,icon:ShieldCheck,ai:true,title:'Warranty and invoice prepared',text:[d.warranty&&`${d.warranty.brand} warranty detected: ${euro(d.warranty.amount)} excl. VAT to claim.`,d.invoice!=null&&`Invoice priced on the 2026 list: ${euro(d.invoice)} excl. VAT.`].filter(Boolean).join(' ')||'The server checks the warranty and prices the invoice.'},
+    {at:.58,icon:Building2,title:'Sandrine approves at the office',text:'Nothing goes out without a human: Approve, Edit or Ignore.'},
+    {at:.8,icon:LayoutDashboard,title:'Invoiced the same day',text:'The invoice goes out on the day of the job, and the warranty is claimed before the manufacturer’s deadline.'},
   ]
   const step=steps.reduce((k,x,i)=>p>=x.at?i:k,0)
   const chars=Math.round(d.text.length*phase(p,.02,.17)),validated=p>=.72
-  const fields:[string,string][]=[['Client',d.client],['Machine',d.machine],['Panne',d.panne],['Pièces',d.pieces.join(', ')||'Aucune'],['Temps passé',duration(d.minutes)]]
+  const fields:[string,string][]=[['Customer',d.client],['Machine',d.machine],['Fault',d.panne],['Parts',d.pieces.join(', ')||'None'],['Time spent',duration(d.minutes)]]
 
-  return <section ref={ref} className={s.track+' '+s.bonTrack} aria-label="La vie d’un bon">
+  return <section ref={ref} className={s.track+' '+s.bonTrack} aria-label="The life of a job sheet">
     <div className={s.sticky+' '+s.bonStage} data-step={step}>
       <ol className={s.steps}>
         {steps.map((x,i)=><li key={x.title} className={i===step?s.current:i<step?s.past:undefined} aria-current={i===step?'step':undefined}>
@@ -140,33 +140,33 @@ function BonScene({d}:{d:Demo}){
 
       <div className={s.scene} aria-hidden>
         <div className={s.panel+' '+s.phone}>
-          <header><Truck/>Camion · {d.tech}</header>
+          <header><Truck/>Van · {d.tech}</header>
           <div className={s.bubble}><span className={s.mic}><Mic/></span><p>{d.text.slice(0,chars)}{chars<d.text.length&&chars>0&&<i className={s.caret}/>}</p></div>
           <div className={s.bon}>
-            <p className={s.aiTag}>✦ Rempli par l’IA</p>
+            <p className={s.aiTag}>✦ Filled in by AI</p>
             <dl>{fields.map(([k,val],i)=><div key={k} className={s.field} style={vars({'--at':.21+i*.035})}><dt>{k}</dt><dd>{val}</dd></div>)}</dl>
           </div>
-          {d.warranty&&<div className={s.flag+' '+s.warranty} style={vars({'--at':.41})}><ShieldCheck/><span><b>Garantie {d.warranty.brand} détectée</b><small>{d.warranty.parts.join(', ')} · {euro(d.warranty.amount)} HT à réclamer</small></span></div>}
-          {d.invoice!=null&&<div className={s.flag+' '+s.invoice} style={vars({'--at':.46})}><FileOutput/><span><b>Facture prête · {euro(d.invoice)} HT</b><small>Part au bureau dès que le bon est validé</small></span></div>}
+          {d.warranty&&<div className={s.flag+' '+s.warranty} style={vars({'--at':.41})}><ShieldCheck/><span><b>{d.warranty.brand} warranty detected</b><small>{d.warranty.parts.join(', ')} · {euro(d.warranty.amount)} excl. VAT to claim</small></span></div>}
+          {d.invoice!=null&&<div className={s.flag+' '+s.invoice} style={vars({'--at':.46})}><FileOutput/><span><b>Invoice ready · {euro(d.invoice)} excl. VAT</b><small>Sent to the office as soon as the sheet is approved</small></span></div>}
         </div>
 
         <div className={s.panel+' '+s.desk}>
-          <header><Building2/>Bureau · Lyon</header>
-          <p className={s.waiting}>En attente du bon de {first}…</p>
+          <header><Building2/>Office · Lyon</header>
+          <p className={s.waiting}>Waiting for {first}’s job sheet…</p>
           {d.invoice!=null&&<div className={s.card} style={vars({'--at':.6})}>
-            <span className={s.fresh}>✦ Nouveau</span>
-            <p className={s.agent}>✦ Agent Facturation</p>
-            <div className={s.cardRow}><b>Facture {d.client}</b><strong>{euro(d.invoice)} <small>HT</small></strong></div>
-            {validated?<p className={s.validated}><CircleCheck/>Validé par Sandrine</p>:<p className={s.actions}><span className={s.validate}><Check/>Valider</span><span className={s.pendingChip}><Clock/>À valider</span></p>}
+            <span className={s.fresh}>✦ New</span>
+            <p className={s.agent}>✦ Billing Agent</p>
+            <div className={s.cardRow}><b>Invoice {d.client}</b><strong>{euro(d.invoice)} <small>excl. VAT</small></strong></div>
+            {validated?<p className={s.validated}><CircleCheck/>Approved by Sandrine</p>:<p className={s.actions}><span className={s.validate}><Check/>Approve</span><span className={s.pendingChip}><Clock/>To approve</span></p>}
           </div>}
           {d.warranty&&<div className={s.card} style={vars({'--at':.63})}>
-            <span className={s.fresh}>✦ Nouveau</span>
-            <p className={s.agent}>✦ Agent Garanties</p>
-            <div className={s.cardRow}><b>Réclamer la garantie {d.warranty.brand}</b><strong>{euro(d.warranty.amount)} <small>HT</small></strong></div>
-            <p className={s.actions}><span className={s.pendingChip}><Clock/>À valider</span></p>
+            <span className={s.fresh}>✦ New</span>
+            <p className={s.agent}>✦ Warranty Agent</p>
+            <div className={s.cardRow}><b>Claim the {d.warranty.brand} warranty</b><strong>{euro(d.warranty.amount)} <small>excl. VAT</small></strong></div>
+            <p className={s.actions}><span className={s.pendingChip}><Clock/>To approve</span></p>
           </div>}
           {d.invoice!=null&&<div className={s.cockpit} style={vars({'--at':.82})}>
-            <LayoutDashboard/><span>Cockpit de Marion<small>Facturé le jour de l’intervention</small></span><strong>+{euro(d.invoice)} HT</strong>
+            <LayoutDashboard/><span>Marion’s cockpit<small>Invoiced on the day of the job</small></span><strong>+{euro(d.invoice)} excl. VAT</strong>
           </div>}
         </div>
       </div>

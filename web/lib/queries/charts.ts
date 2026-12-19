@@ -13,7 +13,7 @@ export type Site = 'idf' | 'lyon' | null
 
 /* 1. Balance âgée (§ 5.3) */
 export const AGING_LABEL: Record<string, string> = {
-  not_due: 'Non échues', '1-30': '1 à 30 j', '31-60': '31 à 60 j', '61-90': '61 à 90 j', '91-365': '91 j à 1 an', '>365': 'Plus d’un an',
+  not_due: 'Not due', '1-30': '1–30 days', '31-60': '31–60 days', '61-90': '61–90 days', '91-365': '91 days–1 year', '>365': 'Over a year',
 }
 const AGING_ORDER = Object.keys(AGING_LABEL)
 export type AgingRow = {bucket: string; label: string; overdue: boolean; invoices: number; amount: number}

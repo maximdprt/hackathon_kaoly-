@@ -114,8 +114,8 @@ function rulesExtract(text: string, parts: Awaited<ReturnType<typeof candidatePa
     : pieces.some((p) => p.a_commander) ? 'piece_a_commander'
     : /pas r[ée]gl[ée]|toujours en panne|non r[ée]solu/i.test(text) ? 'non_resolu' : 'resolu'
   return {
-    panne: temp ? `${temp[1]} °C au lieu de ${temp[2]} °C` : text.split(/[.]/)[0].slice(0, 120),
-    travail: pieces.length ? 'Remplacement : ' + pieces.map((p) => parts.find((x) => x.part_ref === p.part_ref)?.label).join(', ') : 'Diagnostic et réglage',
+    panne: temp ? `${temp[1]} °C instead of ${temp[2]} °C` : text.split(/[.]/)[0].slice(0, 120),
+    travail: pieces.length ? 'Replaced: ' + pieces.map((p) => parts.find((x) => x.part_ref === p.part_ref)?.label).join(', ') : 'Diagnosis and adjustment',
     pieces,
     temps_min: minutesFromText(text) ?? 60,
     temps_renseigne: minutesFromText(text) != null,
@@ -127,37 +127,37 @@ function rulesExtract(text: string, parts: Awaited<ReturnType<typeof candidatePa
 // ---------- Extraction par le modèle ----------
 const BON_TOOL = {
   name: 'bon_intervention',
-  description: "Bon d'intervention structuré à partir du compte rendu oral d'un technicien frigoriste.",
+  description: "Structured job sheet built from a refrigeration technician's spoken report.",
   input_schema: {
     type: 'object',
     properties: {
-      panne: { type: 'string', description: 'Panne constatée, courte, en français (ex. « 9 °C au lieu de 3 °C »).' },
-      travail: { type: 'string', description: 'Travail effectué, une phrase.' },
+      panne: { type: 'string', description: 'Fault found, short, in English (e.g. "9 °C instead of 3 °C").' },
+      travail: { type: 'string', description: 'Work done, one sentence, in English.' },
       pieces: {
         type: 'array',
         items: {
           type: 'object',
           properties: {
-            part_ref: { type: 'string', description: 'Référence EXACTE choisie dans la liste fournie.' },
+            part_ref: { type: 'string', description: 'EXACT reference picked from the list provided.' },
             quantity: { type: 'number' },
-            a_commander: { type: 'boolean', description: 'true si la pièce manque et doit être commandée.' },
+            a_commander: { type: 'boolean', description: 'true if the part is missing and must be ordered.' },
           },
           required: ['part_ref', 'quantity', 'a_commander'],
         },
       },
-      temps_min: { type: 'integer', description: 'Temps passé sur place en minutes.' },
+      temps_min: { type: 'integer', description: 'Time spent on site, in minutes.' },
       resultat: { type: 'string', enum: ['resolu', 'piece_a_commander', 'non_resolu', 'devis_a_faire'] },
       fluide_manipule: { type: 'boolean' },
       fluide_kg: { type: ['number', 'null'] },
       photo: {
         type: 'object',
-        description: "Uniquement si une photo est jointe : ce qui est LISIBLE sur la photo (plaque signalétique, pièce, installation). null pour tout ce qui n'est pas lisible ; n'invente rien.",
+        description: "Only if a photo is attached: what is READABLE on the photo (rating plate, part, installation). null for anything unreadable; invent nothing.",
         properties: {
           marque: { type: ['string', 'null'] }, modele: { type: ['string', 'null'] }, numero_serie: { type: ['string', 'null'] },
-          fluide: { type: ['string', 'null'], description: 'Fluide frigorigène inscrit (ex. R744).' },
-          charge_kg: { type: ['number', 'null'], description: 'Charge de fluide inscrite, en kg.' },
-          piece_visible: { type: ['string', 'null'], description: 'Pièce visible, en français, courte.' },
-          etat_constate: { type: ['string', 'null'], description: "État visible (usure, givre, fuite, corrosion…), une phrase courte, ou null." },
+          fluide: { type: ['string', 'null'], description: 'Refrigerant written on the plate (e.g. R744).' },
+          charge_kg: { type: ['number', 'null'], description: 'Refrigerant charge written on the plate, in kg.' },
+          piece_visible: { type: ['string', 'null'], description: 'Visible part, in English, short.' },
+          etat_constate: { type: ['string', 'null'], description: "Visible condition (wear, frost, leak, corrosion…), one short sentence in English, or null." },
         },
       },
     },
@@ -169,19 +169,20 @@ type LlmPhoto = { marque?: string | null; modele?: string | null; numero_serie?:
 type LlmBon = { panne: string; travail: string; pieces: { part_ref: string; quantity: number; a_commander: boolean }[]; temps_min: number; resultat: Bon['resultat']; fluide_manipule: boolean; fluide_kg?: number | null; photo?: LlmPhoto | null }
 
 async function llmExtract(text: string, ctx: Context | null, parts: Awaited<ReturnType<typeof candidateParts>>, photo: ImageInput | null) {
-  const machine = ctx ? `${ctx.equipment_type ?? 'machine'} ${ctx.brand ?? ''} ${ctx.model ?? ''}, fluide ${ctx.refrigerant ?? 'inconnu'}` : 'inconnue'
+  const machine = ctx ? `${ctx.equipment_type ?? 'machine'} ${ctx.brand ?? ''} ${ctx.model ?? ''}, refrigerant ${ctx.refrigerant ?? 'unknown'}` : 'unknown'
   const catalogue = parts.map((p) => `${p.part_ref} | ${p.label} | ${p.family}`).join('\n')
   return extract<LlmBon>(
-    "Tu remplis le bon d'intervention d'un technicien frigoriste français à partir de ce qu'il a dicté dans son camion. " +
-      "N'invente rien : seulement ce qui est dit. Un technicien ne dit jamais les références : pour chaque pièce qu'il cite " +
-      "(« le ventilateur », « le joint »…), choisis TOI-MÊME la référence la plus proche dans le catalogue fourni (bonne famille ; " +
-      "si la pièce appartient à la machine, la marque de la machine, sinon une référence universelle UNI). C'est attendu, ne demande pas de confirmation. " +
-      "N'ajoute aucune pièce qui n'est pas citée. Texte court, sans commentaire." +
-      (photo ? " Une photo prise sur place est jointe (plaque signalétique, pièce ou installation) : remplis le champ photo avec ce qui est LISIBLE " +
-        "(marque, modèle, numéro de série, fluide, charge, pièce visible, état constaté), recopié exactement, null si illisible. " +
-        "Tu peux t'en servir pour compléter panne et travail, sans contredire le technicien." : ''),
-    `Machine : ${machine}\nCatalogue des pièces possibles :\n${catalogue}\n\n` +
-      (text ? `Ce que le technicien a dicté :\n« ${text} »` : "Le technicien n'a rien dicté : il a seulement envoyé la photo. Déduis panne et travail de ce qui est visible, sans inventer (« À préciser » sinon). temps_min = 0 si inconnu."),
+    "You fill in the job sheet of a French refrigeration technician from what they dictated in their van. " +
+      "The dictation is usually in French (e.g. « le ventilateur », « le joint », « deux heures et demie »): understand it, but write every text field in English. " +
+      "Invent nothing: only what is said. A technician never says part references: for each part they mention, " +
+      "pick YOURSELF the closest reference in the catalogue provided (right family; " +
+      "if the part belongs to the machine, the machine's brand, otherwise a universal UNI reference). This is expected, do not ask for confirmation. " +
+      "Add no part that is not mentioned. Short text, no commentary." +
+      (photo ? " A photo taken on site is attached (rating plate, part or installation): fill the photo field with what is READABLE " +
+        "(brand, model, serial number, refrigerant, charge, visible part, condition), copied exactly, null if unreadable. " +
+        "You may use it to complete fault and work, without contradicting the technician." : ''),
+    `Machine: ${machine}\nCatalogue of possible parts:\n${catalogue}\n\n` +
+      (text ? `What the technician dictated:\n"${text}"` : "The technician dictated nothing: they only sent the photo. Infer fault and work from what is visible, without inventing (\"To be specified\" otherwise). temps_min = 0 if unknown."),
     BON_TOOL,
     photo ? 35000 : 20000,
     photo ? [photo] : [],
@@ -198,7 +199,7 @@ export async function analyseBon(input: { text: string; planned_id?: string | nu
   const parts = await candidateParts(brand)
   let mode: 'llm' | 'regles' = 'regles'
   let raw: ReturnType<typeof rulesExtract>
-  let photoInfo: PhotoInfo | null = photo ? emptyPhoto("Photo reçue mais non lue : la lecture des photos demande le modèle IA, indisponible ici. Le bon est rempli à partir du texte.") : null
+  let photoInfo: PhotoInfo | null = photo ? emptyPhoto("Photo received but not read: reading photos needs the AI model, unavailable here. The job sheet is filled from the text.") : null
   if (hasLlm() && !input.rules) {
     try {
       const r = await llmExtract(text, ctx, parts, photo)
@@ -210,7 +211,7 @@ export async function analyseBon(input: { text: string; planned_id?: string | nu
       if (photo) photoInfo = readPhoto(r.photo ?? null, ctx)
     } catch {
       raw = rulesExtract(text, parts, brand)
-      if (photo) photoInfo = emptyPhoto("Photo reçue mais la lecture a échoué (modèle IA indisponible). Le bon est rempli à partir du texte.")
+      if (photo) photoInfo = emptyPhoto("Photo received but reading failed (AI model unavailable). The job sheet is filled from the text.")
     }
   } else raw = rulesExtract(text, parts, brand)
   return withQuote(finalize(text, mode, raw, ctx, parts, photoInfo), ctx)
@@ -225,28 +226,28 @@ const clean = (v: unknown, max = 120) => (v == null || String(v).trim() === '' ?
 /** Réconcilie la plaque lue sur la photo avec la machine prévue pour l'intervention. */
 function readPhoto(p: LlmPhoto | null, ctx: Context | null): PhotoInfo {
   const info = emptyPhoto(null)
-  if (!p) return { ...info, message: "Rien de lisible sur la photo." }
+  if (!p) return { ...info, message: "Nothing readable on the photo." }
   info.marque = clean(p.marque); info.modele = clean(p.modele); info.numero_serie = clean(p.numero_serie); info.fluide = clean(p.fluide, 20)
   info.charge_kg = p.charge_kg == null || isNaN(Number(p.charge_kg)) ? null : Number(p.charge_kg)
   info.piece_visible = clean(p.piece_visible); info.etat_constate = clean(p.etat_constate, 200)
   info.lue = Boolean(info.marque || info.modele || info.numero_serie || info.fluide || info.piece_visible || info.etat_constate)
-  if (!info.lue) return { ...info, message: "Rien de lisible sur la photo." }
+  if (!info.lue) return { ...info, message: "Nothing readable on the photo." }
   const compared: [string, string | null, string | null | undefined][] = [
-    ['Marque', info.marque, ctx?.brand], ['Modèle', info.modele, ctx?.model], ['N° de série', info.numero_serie, ctx?.serial_number], ['Fluide', info.fluide, ctx?.refrigerant],
+    ['Brand', info.marque, ctx?.brand], ['Model', info.modele, ctx?.model], ['Serial no.', info.numero_serie, ctx?.serial_number], ['Refrigerant', info.fluide, ctx?.refrigerant],
   ]
   let n = 0
   for (const [label, read, expected] of compared) {
     if (!read || !expected) continue
     n++
-    if (norm(read) !== norm(expected)) info.ecarts.push(`${label} : photo « ${read} », fiche « ${expected} »`)
+    if (norm(read) !== norm(expected)) info.ecarts.push(`${label}: photo "${read}", record "${expected}"`)
   }
   if (ctx?.charge_kg && info.charge_kg != null) {
     n++
-    if (Math.abs(ctx.charge_kg - info.charge_kg) > 0.01) info.ecarts.push(`Charge : photo ${String(info.charge_kg).replace('.', ',')} kg, fiche ${String(ctx.charge_kg).replace('.', ',')} kg`)
+    if (Math.abs(ctx.charge_kg - info.charge_kg) > 0.01) info.ecarts.push(`Charge: photo ${info.charge_kg} kg, record ${ctx.charge_kg} kg`)
   }
   info.correspond = n ? info.ecarts.length === 0 : null
-  info.message = info.correspond === false ? "La plaque ne correspond pas à la machine prévue : vérifie que tu es sur le bon appareil, sinon le bureau corrigera la fiche."
-    : info.correspond ? 'Plaque conforme à la fiche de la machine.' : null
+  info.message = info.correspond === false ? "The plate does not match the scheduled machine: check you are on the right unit, otherwise the office will fix the record."
+    : info.correspond ? 'Plate matches the machine record.' : null
   return info
 }
 
@@ -316,21 +317,21 @@ function finalize(text: string, mode: 'llm' | 'regles', raw: ReturnType<typeof r
   const billedParts = pieces.filter((p) => !p.a_commander && !warrantyParts.includes(p))
   const hours = labourHours(bon.temps_min)
   const isRevisit = bon.visit_type === 'revisite'
-  if (!coverage && !isRevisit) lignes.push({ label: `Déplacement ${rate.label}`, montant: rate.travel })
-  if (!coverage || coverage === 'Essentiel') lignes.push({ label: `Main d'œuvre ${String(hours).replace('.', ',')} h × ${rate.labourPerHour} €`, montant: hours * rate.labourPerHour })
+  if (!coverage && !isRevisit) lignes.push({ label: `Travel ${rate.label}`, montant: rate.travel })
+  if (!coverage || coverage === 'Essentiel') lignes.push({ label: `Labour ${hours} h × ${rate.labourPerHour} €`, montant: hours * rate.labourPerHour })
   if (coverage !== 'Premium') for (const p of billedParts) lignes.push({ label: `${p.label} × ${p.quantity}`, montant: Math.round(p.sale_price_ht * p.quantity * 100) / 100 })
-  for (const p of warrantyParts) lignes.push({ label: `${p.label} (garantie ${brand}, réclamée au fabricant)`, montant: 0 })
+  for (const p of warrantyParts) lignes.push({ label: `${p.label} (${brand} warranty, claimed from manufacturer)`, montant: 0 })
   const montant = Math.round(lignes.reduce((s, l) => s + l.montant, 0) * 100) / 100
   const facture = {
     a_facturer: montant > 0,
-    motif: coverage ? `Sous contrat ${coverage}` : 'Hors contrat',
+    motif: coverage ? `Under ${coverage} contract` : 'No contract',
     montant_ht: montant,
     lignes,
   }
   // Devis : le technicien conclut « devis à faire » ou conseille de remplacer l'appareil.
   const replace = REPLACE.test([text, bon.travail, bon.panne].join(' '))
   const necessaire = bon.resultat === 'devis_a_faire' || replace
-  const devis = { necessaire, motif: necessaire ? (bon.resultat === 'devis_a_faire' ? 'Devis à faire selon le technicien' : 'Remplacement conseillé par le technicien') : null, estimation: null }
+  const devis = { necessaire, motif: necessaire ? (bon.resultat === 'devis_a_faire' ? 'Quote needed per the technician' : 'Replacement advised by the technician') : null, estimation: null }
 
   const score = scoreBon(bon, raw.temps_renseigne, photo, Boolean(months))
   return { mode, transcript: text, bon, garantie, facture, devis, photo, score, compte_rendu_client: clientReport(bon), contact: { nom: ctx?.contact_name ?? null, email: ctx?.email ?? null }, actions_creees: [] }
@@ -371,27 +372,27 @@ const described = (s: string) => s.trim().length >= 8 && !/^[àa] pr[ée]ciser/i
 function scoreBon(b: Bon, tempsRenseigne: boolean, photo: PhotoInfo | null, brandWarranty: boolean): Score {
   const piecesOk = b.pieces.every((p) => p.part_ref)
   const criteres = [
-    { id: 'machine', label: 'Machine identifiée', max: 15, ok: Boolean(b.equipment_id) || Boolean(photo?.lue && (photo.numero_serie || photo.modele)),
-      detail: b.equipment_id ? b.equipment_id : photo?.lue ? 'Lue sur la plaque' : 'Aucune machine rattachée' },
-    { id: 'panne', label: 'Panne décrite', max: 15, ok: described(b.panne), detail: described(b.panne) ? 'Constat précis' : 'Panne à préciser' },
-    { id: 'travail', label: 'Travail décrit', max: 15, ok: described(b.travail), detail: described(b.travail) ? 'Travail détaillé' : 'Travail à préciser' },
-    { id: 'pieces', label: 'Pièces référencées', max: 15, ok: piecesOk, detail: b.pieces.length ? `${b.pieces.length} réf. catalogue` : 'Aucune pièce posée' },
-    { id: 'temps', label: 'Temps renseigné', max: 10, ok: tempsRenseigne, detail: tempsRenseigne ? `${b.temps_min} min` : 'Non dit : 1 h par défaut' },
-    { id: 'resultat', label: 'Résultat indiqué', max: 10, ok: Boolean(b.resultat), detail: b.resultat === 'resolu' ? 'Résolu' : 'Suite à donner' },
-    { id: 'photo', label: 'Photo jointe', max: 10, ok: Boolean(photo?.jointe), detail: photo?.lue ? 'Plaque ou pièce lue' : photo?.jointe ? 'Jointe' : 'Aucune photo' },
-    { id: 'fluide', label: 'Fluide renseigné', max: 10, ok: !b.fluide.manipule || b.fluide.kg != null,
-      detail: !b.fluide.manipule ? 'Pas de manipulation' : b.fluide.kg != null ? `${String(b.fluide.kg).replace('.', ',')} kg ${b.fluide.gaz ?? ''}`.trim() : 'Quantité manquante (registre F-gas)' },
+    { id: 'machine', label: 'Machine identified', max: 15, ok: Boolean(b.equipment_id) || Boolean(photo?.lue && (photo.numero_serie || photo.modele)),
+      detail: b.equipment_id ? b.equipment_id : photo?.lue ? 'Read from the plate' : 'No machine linked' },
+    { id: 'panne', label: 'Fault described', max: 15, ok: described(b.panne), detail: described(b.panne) ? 'Precise finding' : 'Fault to specify' },
+    { id: 'travail', label: 'Work described', max: 15, ok: described(b.travail), detail: described(b.travail) ? 'Work detailed' : 'Work to specify' },
+    { id: 'pieces', label: 'Parts referenced', max: 15, ok: piecesOk, detail: b.pieces.length ? `${b.pieces.length} catalogue ref.` : 'No part fitted' },
+    { id: 'temps', label: 'Time recorded', max: 10, ok: tempsRenseigne, detail: tempsRenseigne ? `${b.temps_min} min` : 'Not stated: 1 h by default' },
+    { id: 'resultat', label: 'Outcome stated', max: 10, ok: Boolean(b.resultat), detail: b.resultat === 'resolu' ? 'Resolved' : 'Follow-up needed' },
+    { id: 'photo', label: 'Photo attached', max: 10, ok: Boolean(photo?.jointe), detail: photo?.lue ? 'Plate or part read' : photo?.jointe ? 'Attached' : 'No photo' },
+    { id: 'fluide', label: 'Refrigerant recorded', max: 10, ok: !b.fluide.manipule || b.fluide.kg != null,
+      detail: !b.fluide.manipule ? 'Not handled' : b.fluide.kg != null ? `${b.fluide.kg} kg ${b.fluide.gaz ?? ''}`.trim() : 'Quantity missing (F-gas register)' },
   ].map((c) => ({ ...c, points: c.ok ? c.max : 0 }))
   const total = criteres.reduce((s, c) => s + c.points, 0)
   const ADVICE: Record<string, string> = {
-    fluide: 'Indique les kg de fluide ajoutés : le registre F-gas est obligatoire.',
-    photo: brandWarranty ? 'Ajoute une photo de la plaque pour sécuriser la garantie.' : 'Ajoute une photo de la plaque ou de la pièce : elle sert de preuve au client.',
-    machine: 'Prends la plaque signalétique en photo pour identifier la machine.',
-    panne: 'Précise la panne constatée (température, symptôme).',
-    travail: 'Décris ce que tu as fait en une phrase.',
-    temps: 'Dis le temps passé sur place : la main d’œuvre est facturée au temps réel.',
-    pieces: 'Cite les pièces posées pour qu’elles soient facturées.',
-    resultat: 'Dis si c’est réglé ou s’il faut revenir.',
+    fluide: 'State the kg of refrigerant added: the F-gas register is mandatory.',
+    photo: brandWarranty ? 'Add a photo of the rating plate to secure the warranty.' : 'Add a photo of the plate or the part: it is proof for the customer.',
+    machine: 'Photograph the rating plate to identify the machine.',
+    panne: 'Specify the fault found (temperature, symptom).',
+    travail: 'Describe what you did in one sentence.',
+    temps: 'Say how long you spent on site: labour is billed on actual time.',
+    pieces: 'Name the parts fitted so they get invoiced.',
+    resultat: 'Say whether it is fixed or a return visit is needed.',
   }
   const order = ['fluide', 'photo', 'machine', 'panne', 'travail', 'temps', 'pieces', 'resultat']
   const miss = order.find((id) => !criteres.find((c) => c.id === id)!.ok)
@@ -400,29 +401,29 @@ function scoreBon(b: Bon, tempsRenseigne: boolean, photo: PhotoInfo | null, bran
 
 // ---------- Compte rendu client : court, vouvoiement, sans prix ----------
 const RESULT_SENTENCE: Record<Bon['resultat'], string> = {
-  resolu: "L'installation fonctionne de nouveau normalement.",
-  piece_a_commander: 'Une pièce a été commandée ; nous reviendrons la poser dès réception et vous recontacterons pour fixer le rendez-vous.',
-  non_resolu: 'Le dépannage n’est pas terminé : nous revenons vers vous rapidement pour la suite de l’intervention.',
-  devis_a_faire: 'Le remplacement de l’appareil est recommandé : nous vous adressons un devis sous peu.',
+  resolu: 'The installation is working normally again.',
+  piece_a_commander: 'A part has been ordered; we will come back to fit it as soon as it arrives and will contact you to book the visit.',
+  non_resolu: 'The repair is not finished: we will get back to you shortly about the next visit.',
+  devis_a_faire: 'Replacing the unit is recommended: we will send you a quote shortly.',
 }
 const lowerFirst = (s: string) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s)
 const noDot = (s: string) => s.trim().replace(/[.\s]+$/, '')
 function clientReport(b: Bon): string {
   const day = b.visit_date.split('-').reverse().join('/')
-  const machine = b.equipment_label ? `votre ${lowerFirst(b.equipment_label)}` : 'votre installation'
+  const machine = b.equipment_label ? `your ${lowerFirst(b.equipment_label)}` : 'your installation'
   const lines = [
-    'Bonjour,',
+    'Hello,',
     '',
-    `Notre technicien est intervenu le ${day} sur ${machine}.`,
-    described(b.panne) ? `Constat : ${lowerFirst(noDot(b.panne))}.` : null,
-    described(b.travail) ? `Intervention réalisée : ${lowerFirst(noDot(b.travail))}.` : null,
-    b.pieces.filter((p) => !p.a_commander).length ? `Pièces remplacées : ${b.pieces.filter((p) => !p.a_commander).map((p) => lowerFirst(p.label)).join(', ')}.` : null,
+    `Our technician visited on ${day} to work on ${machine}.`,
+    described(b.panne) ? `Finding: ${lowerFirst(noDot(b.panne))}.` : null,
+    described(b.travail) ? `Work carried out: ${lowerFirst(noDot(b.travail))}.` : null,
+    b.pieces.filter((p) => !p.a_commander).length ? `Parts replaced: ${b.pieces.filter((p) => !p.a_commander).map((p) => lowerFirst(p.label)).join(', ')}.` : null,
     RESULT_SENTENCE[b.resultat],
-    b.fluide.manipule ? 'La manipulation de fluide frigorigène a été consignée au registre réglementaire.' : null,
+    b.fluide.manipule ? 'The refrigerant handling has been logged in the regulatory register.' : null,
     '',
-    'Nous restons à votre disposition pour toute question.',
-    'Bien cordialement,',
-    "L'équipe technique Brévane",
+    'Please do not hesitate to contact us with any questions.',
+    'Kind regards,',
+    'The Brévane technical team',
   ]
   return lines.filter((l) => l !== null).join('\n')
 }
@@ -442,62 +443,62 @@ export async function confirmBon(r: BonResult, technicianId: string | null): Pro
       returning id`
     ids.push(Number(rows[0].id))
   }
-  const client = b.client_name ?? 'client'
+  const client = b.client_name ?? 'customer'
   if (r.facture.a_facturer) {
     await insert({
       agent: 'facturation', kind: 'facture_du_jour', priority: 80, amount: r.facture.montant_ht,
-      title: `Facture prête : ${client}`,
-      detail: `Bon dicté par le technicien${technicianId ? ` (${technicianId})` : ''} le ${b.visit_date.split('-').reverse().join('/')}. ${r.facture.motif}. Facture préparée le jour même au lieu d'attendre la ressaisie.`,
+      title: `Invoice ready: ${client}`,
+      detail: `Job sheet dictated by the technician${technicianId ? ` (${technicianId})` : ''} on ${b.visit_date.split('-').reverse().join('/')}. ${r.facture.motif}. Invoice prepared the same day instead of waiting for re-entry.`,
       draft: { lignes: r.facture.lignes, montant_ht: r.facture.montant_ht, bon: b },
     })
   }
   if (r.garantie.eligible) {
     await insert({
       agent: 'garanties', kind: 'reclamation_garantie', priority: 90, amount: r.garantie.montant_eur, due_on: r.garantie.date_limite,
-      title: `Réclamer la garantie ${r.garantie.fabricant} : ${r.garantie.pieces.join(', ')}`,
-      detail: `Machine sous garantie jusqu'au ${r.garantie.fin_garantie?.split('-').reverse().join('/')}. À déposer avant le ${r.garantie.date_limite?.split('-').reverse().join('/')} (${r.garantie.procedure}).`,
+      title: `Claim the ${r.garantie.fabricant} warranty: ${r.garantie.pieces.join(', ')}`,
+      detail: `Machine under warranty until ${r.garantie.fin_garantie?.split('-').reverse().join('/')}. File before ${r.garantie.date_limite?.split('-').reverse().join('/')} (${r.garantie.procedure}).`,
       draft: { fabricant: r.garantie.fabricant, pieces: r.garantie.pieces, montant_eur: r.garantie.montant_eur, equipment_id: b.equipment_id, procedure: r.garantie.procedure },
     })
   }
   const day = b.visit_date.split('-').reverse().join('/')
   const to = r.contact?.email ?? null
   const e = r.devis.estimation
-  const scope = (x: QuoteEstimate) => `${x.comparables} devis ${x.perimetre === 'site' ? (b.site === 'idf' ? 'de Paris' : 'de Lyon') : 'du groupe'}`
+  const scope = (x: QuoteEstimate) => `${x.comparables} ${x.perimetre === 'site' ? (b.site === 'idf' ? 'Paris' : 'Lyon') : 'group'} quotes`
   if (r.devis.necessaire) {
     await insert({
       agent: 'devis', kind: 'devis_remplacement', priority: 75, amount: e?.montant_ht ?? null,
-      title: e ? `Devis préparé : ${client} · ${e.work_type.toLowerCase()}` : `Devis de remplacement à chiffrer : ${client}`,
-      detail: `${b.equipment_label ?? 'Appareil'} : ${b.panne}. ${r.devis.motif}.` +
-        (e ? ` Montant proposé : médiane des ${scope(e)} « ${e.work_type} » (moitié des devis entre ${e.bas_ht.toLocaleString('fr-FR')} et ${e.haut_ht.toLocaleString('fr-FR')} € HT). À ajuster avant envoi.` : ' Aucun devis comparable en base : à chiffrer au bureau.'),
-      draft: e ? { lignes: [{ label: `${e.work_type} · ${b.equipment_label ?? 'appareil'} (médiane de ${scope(e)})`, montant: e.montant_ht }], montant_ht: e.montant_ht, estimation: e, bon: b } : { bon: b },
+      title: e ? `Quote prepared: ${client} · ${e.work_type.toLowerCase()}` : `Replacement quote to price: ${client}`,
+      detail: `${b.equipment_label ?? 'Unit'}: ${b.panne}. ${r.devis.motif}.` +
+        (e ? ` Proposed amount: median of ${scope(e)} "${e.work_type}" (half of quotes between €${e.bas_ht.toLocaleString('en-GB')} and €${e.haut_ht.toLocaleString('en-GB')} excl. VAT). Adjust before sending.` : ' No comparable quote in the database: to be priced at the office.'),
+      draft: e ? { lignes: [{ label: `${e.work_type} · ${b.equipment_label ?? 'unit'} (median of ${scope(e)})`, montant: e.montant_ht }], montant_ht: e.montant_ht, estimation: e, bon: b } : { bon: b },
     })
   }
   // Messages au client : préparés ici, envoyés seulement après validation au bureau.
   await insert({
     agent: 'service_client', kind: 'compte_rendu_client', priority: 50, amount: null,
-    title: `Compte rendu à envoyer : ${client}`,
-    detail: `Par e-mail${to ? ` à ${to}` : ' (adresse à compléter : aucune sur la fiche client)'}, rédigé à partir du bon du ${day}. Rien ne part sans validation.`,
-    draft: { canal: 'email', to, objet: `Compte rendu de notre intervention du ${day}`, texte: r.compte_rendu_client },
+    title: `Report to send: ${client}`,
+    detail: `By email${to ? ` to ${to}` : ' (address missing: none on the customer record)'}, written from the job sheet of ${day}. Nothing is sent without approval.`,
+    draft: { canal: 'email', to, objet: `Report on our visit of ${day}`, texte: r.compte_rendu_client },
   })
   if (r.devis.necessaire) {
     const due = addDays(b.visit_date, 2)
-    const machine = b.equipment_label ? `votre ${lowerFirst(b.equipment_label)}` : 'votre installation'
+    const machine = b.equipment_label ? `your ${lowerFirst(b.equipment_label)}` : 'your installation'
     await insert({
       agent: 'devis', kind: 'relance_devis', priority: 60, amount: null, due_on: due, // montant déjà porté par le devis : pas de double compte
-      title: `Relance du devis à J+2 : ${client}`,
-      detail: `Prête pour le ${due.split('-').reverse().join('/')}${to ? `, à ${to}` : ''}. Partira seulement si le devis a été envoyé et validé.`,
+      title: `Quote follow-up at D+2: ${client}`,
+      detail: `Ready for ${due.split('-').reverse().join('/')}${to ? `, to ${to}` : ''}. Only sent if the quote was sent and approved.`,
       draft: {
-        canal: 'email', to, objet: 'Votre devis de remplacement Brévane',
-        texte: ['Bonjour,', '', `Suite au passage de notre technicien le ${day} sur ${machine}, nous vous avons adressé un devis de remplacement` +
-          (e ? ` de ${e.montant_ht.toLocaleString('fr-FR')} € HT.` : '.'), 'Avez-vous pu en prendre connaissance ? Nous pouvons planifier la pose dès votre accord.', '',
-          'Bien cordialement,', "L'équipe technique Brévane"].join('\n'),
+        canal: 'email', to, objet: 'Your Brévane replacement quote',
+        texte: ['Hello,', '', `Following our technician's visit on ${day} to ${machine}, we sent you a replacement quote` +
+          (e ? ` for €${e.montant_ht.toLocaleString('en-GB')} excl. VAT.` : '.'), 'Have you had a chance to review it? We can schedule the installation as soon as you approve.', '',
+          'Kind regards,', 'The Brévane technical team'].join('\n'),
       },
     })
   }
   await insert({
     agent: 'bon_vocal', kind: 'bon_intervention', priority: 40, amount: null,
-    title: `Bon d'intervention reçu : ${client}`,
-    detail: `${b.panne} · ${b.travail} · ${b.temps_min} min sur place.`,
+    title: `Job sheet received: ${client}`,
+    detail: `${b.panne} · ${b.travail} · ${b.temps_min} min on site.`,
     draft: { bon: b, transcript: r.transcript, mode: r.mode, photo: r.photo, score: r.score, compte_rendu_client: r.compte_rendu_client },
   })
   return ids

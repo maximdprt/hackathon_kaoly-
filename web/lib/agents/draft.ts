@@ -3,31 +3,31 @@ import { sql } from '../db'
 import { hasLlm, write } from './llm'
 
 const SYSTEM =
-  "Tu rédiges pour Brévane Froid & Cuisine, PME de froid commercial (Paris et Lyon). Français professionnel, chaleureux, court (6 à 10 lignes), " +
-  "vouvoiement, aucune formule creuse, aucun chiffre qui ne figure pas dans les données fournies. Signe « Le service client Brévane ». " +
-  "Rends seulement le texte du message, sans objet ni commentaire."
+  "You write for Brévane Froid & Cuisine, a commercial refrigeration SME (Paris and Lyon). Professional, warm, short English (6 to 10 lines), " +
+  "polite, no filler phrases, no figure that is not in the data provided. Sign off « The Brévane customer service team ». " +
+  "Return only the message text, with no subject line or commentary."
 
 const BRIEF: Record<string, string> = {
-  relance_impaye: 'Relance de paiement courtoise mais ferme pour une facture échue. Propose un échéancier si besoin.',
-  renouvellement: 'Proposition de renouvellement du contrat de maintenance, rappelle ce que le contrat couvre et la date limite.',
-  controle_fgas: "Proposition de contrôle d'étanchéité obligatoire (réglementation sur les gaz fluorés) : c'est une obligation du client, nous l'organisons.",
-  offre_contrat: 'Proposition de contrat de maintenance Essentiel en comparant ce que le client a payé en dépannages et le prix du contrat.',
-  reclamation_garantie: 'Message au fabricant pour réclamer la garantie de la pièce remplacée (référence, machine, date), demande un avoir.',
-  facture_oubliee: "Message au client accompagnant la facture d'une intervention réalisée, avec excuses pour le délai.",
-  facture_du_jour: "Message au client accompagnant la facture de l'intervention du jour.",
+  relance_impaye: 'Polite but firm payment reminder for an overdue invoice. Offer a payment plan if needed.',
+  renouvellement: 'Proposal to renew the maintenance contract; recall what the contract covers and the deadline.',
+  controle_fgas: 'Proposal for the mandatory leak check (fluorinated gas regulation): it is the customer\'s obligation, we organise it.',
+  offre_contrat: 'Proposal for an Essential maintenance contract, comparing what the customer paid in repair calls with the contract price.',
+  reclamation_garantie: 'Message to the manufacturer claiming the warranty on the replaced part (reference, machine, date), asking for a credit note.',
+  facture_oubliee: 'Message to the customer sent with the invoice for a completed job, apologising for the delay.',
+  facture_du_jour: 'Message to the customer sent with the invoice for today\'s job.',
 }
 
 function fallback(kind: string, a: Record<string, unknown>) {
-  const client = String(a.client_name ?? 'Madame, Monsieur')
+  const client = String(a.client_name ?? 'Sir or Madam')
   switch (kind) {
     case 'relance_impaye':
-      return `Bonjour,\n\nSauf erreur de notre part, ${String(a.title).split(':')[1]?.trim() ?? 'une facture'} reste impayée à ce jour. Pourriez-vous nous indiquer la date de règlement prévue ? Nous pouvons convenir d'un échéancier si besoin.\n\nLe service client Brévane`
+      return `Hello,\n\nUnless we are mistaken, ${String(a.title).split(':')[1]?.trim() ?? 'an invoice'} is still unpaid. Could you let us know the expected payment date? We can agree on a payment plan if needed.\n\nThe Brévane customer service team`
     case 'renouvellement':
-      return `Bonjour,\n\nVotre contrat de maintenance arrive à échéance. Pour garder vos visites préventives et nos délais d'intervention garantis, il suffit de signer la proposition jointe.\n\nLe service client Brévane`
+      return `Hello,\n\nYour maintenance contract is coming to an end. To keep your preventive visits and guaranteed response times, simply sign the attached proposal.\n\nThe Brévane customer service team`
     case 'controle_fgas':
-      return `Bonjour,\n\nCertaines de vos installations frigorifiques doivent faire l'objet d'un contrôle d'étanchéité obligatoire (réglementation sur les gaz fluorés). Nous pouvons l'organiser à la date qui vous convient.\n\nLe service client Brévane`
+      return `Hello,\n\nSome of your refrigeration installations require a mandatory leak check (fluorinated gas regulation). We can organise it on a date that suits you.\n\nThe Brévane customer service team`
     default:
-      return `Bonjour ${client},\n\n${String(a.detail ?? '')}\n\nLe service client Brévane`
+      return `Hello ${client},\n\n${String(a.detail ?? '')}\n\nThe Brévane customer service team`
   }
 }
 
@@ -44,7 +44,7 @@ export async function draftAction(actionId: number) {
     try {
       texte = await write(
         SYSTEM,
-        `${BRIEF[kind]}\n\nDonnées :\n- Client : ${a.client_name ?? a.client_id} (${a.city ?? ''}), contact : ${a.contact_name ?? 'non renseigné'}\n- Action : ${a.title}\n- Contexte : ${a.detail}\n- Montant : ${a.amount_eur ?? 'non applicable'} €\n- Détails : ${JSON.stringify(a.draft ?? {})}`,
+        `${BRIEF[kind]}\n\nData:\n- Customer: ${a.client_name ?? a.client_id} (${a.city ?? ''}), contact: ${a.contact_name ?? 'not recorded'}\n- Action: ${a.title}\n- Context: ${a.detail}\n- Amount: ${a.amount_eur ?? 'not applicable'} €\n- Details: ${JSON.stringify(a.draft ?? {})}`,
       )
       mode = 'llm'
     } catch {

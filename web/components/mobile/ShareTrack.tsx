@@ -7,8 +7,8 @@ export default function ShareTrack({id,client}:{id:string,client?:string}){
 const [copied,setCopied]=useState(false)
 async function share(){
 const url=location.origin+'/suivi/'+encodeURIComponent(id)
-const text='Bonjour, voici le suivi de votre intervention Brévane'+(client?' ('+client+')':'')+' : vous verrez l’heure d’arrivée et le compte rendu.'
-try{if(navigator.share){await navigator.share({title:'Suivi de votre intervention',text,url});return}}catch(e){if((e as Error).name==='AbortError')return}
-try{await navigator.clipboard.writeText(url);setCopied(true);setTimeout(()=>setCopied(false),2200)}catch{window.prompt('Lien de suivi à envoyer au client',url)}}
+const text='Hello, here is the tracking link for your Brévane visit'+(client?' ('+client+')':'')+': you will see the arrival time and the job summary.'
+try{if(navigator.share){await navigator.share({title:'Track your visit',text,url});return}}catch(e){if((e as Error).name==='AbortError')return}
+try{await navigator.clipboard.writeText(url);setCopied(true);setTimeout(()=>setCopied(false),2200)}catch{window.prompt('Tracking link to send to the client',url)}}
 return <button type="button" className={s.btn+' '+s.full} onClick={share} aria-live="polite">
-{copied?<><Check/>Lien copié, collez-le dans un SMS</>:<><Share2/>Partager le suivi au client</>}</button>}
+{copied?<><Check/>Link copied, paste it into a text</>:<><Share2/>Share tracking with client</>}</button>}

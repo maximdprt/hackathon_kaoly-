@@ -6,7 +6,7 @@ import Logo from '@/components/Logo'
 import {setView} from '@/lib/space'
 import s from './showcase.module.css'
 // Espace Admin en 2.5D : l'app admin (/m/admin) dans un vrai téléphone, avec ses quatre onglets et ses chiffres.
-const TABS=[['impact','Impact','Pertes évitées, heures rendues, plan de sauvegarde',TrendingUp],['valider','À valider','Les actions préparées par les agents, en un geste',ListChecks],['clients','Clients','Fiche client, machines, historique',Users],['moi','Mon profil','Changer d’espace ou de profil',UserRound]] as const
+const TABS=[['impact','Impact','Losses avoided, hours saved, recovery plan',TrendingUp],['valider','To approve','Actions prepared by the agents, in one tap',ListChecks],['clients','Customers','Customer record, machines, history',Users],['moi','My profile','Switch workspace or profile',UserRound]] as const
 type Tab=typeof TABS[number][0]
 export default function AdminDevice({start='impact'}:{start?:string}){
 const first=(TABS.find(t=>t[0]===start)?.[0]??'impact') as Tab
@@ -23,27 +23,27 @@ const synced=()=>{setLoading(false);const l=frame.current?.contentWindow?.locati
 return <div className={s.wrap}>
 <section className={s.side}>
 <header className={s.brand}><Logo size={30}/><span>BRÉVANE <small style={{fontSize:".55em",color:"var(--ai-ink)"}}>Sentinel</small></span></header>
-<h1 className={s.title}>L’espace admin, dans la poche</h1>
-<p className={s.lead}>Direction et bureau : les chiffres qui comptent et les décisions à valider, sur les vraies données de Brévane, depuis un téléphone.</p>
+<h1 className={s.title}>The admin workspace, in your pocket</h1>
+<p className={s.lead}>Management and office: the figures that matter and the decisions to approve, on Brévane’s real data, from a phone.</p>
 <ol className={s.steps}>
 {TABS.map(([k,l,hint,I],i)=><li key={k}><button type="button" className={s.step} aria-current={k===tab?'step':undefined} onClick={()=>go(k)}>
 <span className={s.num} aria-hidden>{i+1}</span><span className={s.stepText}><b><I aria-hidden/>{l}</b><span className={s.benefit}>{hint}</span></span></button></li>)}
 </ol>
-<div className={s.viewSwitch} role="group" aria-label="Version téléphone">
-<button type="button" aria-pressed="true" title="L’app admin dans un téléphone 2.5D"><Box aria-hidden/>2.5D</button>
-<button type="button" title="L’app admin complète dans le navigateur" onClick={()=>{setView('full');location.href='/m/admin?tab='+tab}}><Maximize2 aria-hidden/>Complète</button>
+<div className={s.viewSwitch} role="group" aria-label="Phone view">
+<button type="button" aria-pressed="true" title="The admin app in a 2.5D phone"><Box aria-hidden/>2.5D</button>
+<button type="button" title="The full admin app in the browser" onClick={()=>{setView('full');location.href='/m/admin?tab='+tab}}><Maximize2 aria-hidden/>Full</button>
 </div>
-<nav className={s.links} aria-label="Aller plus loin"><Link href="/"><Monitor aria-hidden/>Interface ordinateur</Link></nav>
+<nav className={s.links} aria-label="Go further"><Link href="/"><Monitor aria-hidden/>Desktop view</Link></nav>
 </section>
 <div className={s.stage}>
 <div className={s.device}>
 <div className={s.screen} ref={screen}>
 <div className={s.status} aria-hidden><span className={s.island}/></div>
-<iframe ref={frame} className={s.iframe} src={'/m/admin?tab='+first} title="Espace admin de Sentinel" onLoad={synced}/>
+<iframe ref={frame} className={s.iframe} src={'/m/admin?tab='+first} title="Sentinel admin workspace" onLoad={synced}/>
 <div className={s.home} aria-hidden><span/></div>
-<div className={s.loader} data-on={loading} aria-hidden={!loading}><Logo size={44} mode="busy"/><span>Ouverture de l’app…</span></div>
+<div className={s.loader} data-on={loading} aria-hidden={!loading}><Logo size={44} mode="busy"/><span>Opening the app…</span></div>
 </div>
 </div>
-<p className={s.caption}>Espace admin · Paris et Lyon · application réelle, cliquable</p>
+<p className={s.caption}>Admin workspace · Paris and Lyon · real, clickable app</p>
 </div>
 </div>}

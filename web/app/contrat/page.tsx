@@ -8,9 +8,9 @@ import PrintButton from '@/components/contrat/PrintButton'
 import {terms as t} from '@/components/contrat/terms'
 import s from './contrat.module.css'
 
-export const metadata={title:'Projet de contrat · Brévane Sentinel'}
+export const metadata={title:'Draft contract · Brévane Sentinel'}
 
-// Montants arrondis à l'euro pour le texte du contrat
+// Amounts rounded to the euro for the contract text
 const eur=(v:unknown)=>n(v)+' €'
 const hours=(minutes:number)=>n(minutes/60)+' h'
 
@@ -27,150 +27,150 @@ const saved={reports:group.visits*b.minutes.facturation,reminders:group.reminder
 const scenarios=b.capture.map(p=>{const cashed=recurring*p/100,fee=Math.min(cashed*b.share,cap),price=b.setup+monthlyGroup*12+fee;return {p,cashed,fee,price,ratio:cashed/price}})
 
 return <>
-<div className={s.toolbar}><p>Projet à signer. Chiffres calculés sur les données de Brévane au {date(REFERENCE_DATE)}.</p><div className={s.actions}><Proof keys={['unbilled','due','gas','overdue','warranty']}/><PrintButton/></div></div>
+<div className={s.toolbar}><p>Draft for signature. Figures computed from Brévane data as of {date(REFERENCE_DATE)}.</p><div className={s.actions}><Proof keys={['unbilled','due','gas','overdue','warranty']}/><PrintButton/></div></div>
 
 <article className={s.sheet}>
 <header className={s.masthead}>
 <div className={s.mark}><Logo size={20}/>Brévane Sentinel</div>
-<div className={s.ref}>{t.provider} pour {t.client}<br/>Projet soumis à la signature, non contractuel avant signature<br/>Données arrêtées au {date(REFERENCE_DATE)}</div>
+<div className={s.ref}>{t.provider} for {t.client}<br/>Draft submitted for signature, non-binding until signed<br/>Data as of {date(REFERENCE_DATE)}</div>
 </header>
 
-<h1 className={s.title}>Proposition commerciale et projet de contrat — Sentinel</h1>
-<p className={s.lede}>Un outil unique pour Paris et Lyon, dans lequel des agents IA préparent les bons, les factures, les relances et les renouvellements, et où un salarié de Brévane valide chaque action. Pilote à Lyon dès le lundi suivant la signature, extension à Paris ensuite.</p>
+<h1 className={s.title}>Commercial proposal and draft contract — Sentinel</h1>
+<p className={s.lede}>One tool for Paris and Lyon, in which AI agents prepare work orders, invoices, reminders and renewals, and a Brévane employee approves every action. Pilot in Lyon from the Monday after signature, then rollout to Paris.</p>
 
 <div className={s.parties}>
-<div className={s.party}><small>Le prestataire</small><strong>{t.provider}</strong><span>Agence de conseil et d’intégration en intelligence artificielle</span><span>Ci-après « le Prestataire »</span></div>
-<div className={s.party}><small>Le client</small><strong>{t.client}</strong><span>Représentée par {t.ceo}, Présidente</span><span>Sous procédure de sauvegarde depuis le {t.procedureSince}, administratrice judiciaire : {t.administrator}</span><span>Ci-après « Brévane »</span></div>
+<div className={s.party}><small>The provider</small><strong>{t.provider}</strong><span>AI consulting and integration agency</span><span>Hereinafter “the Provider”</span></div>
+<div className={s.party}><small>The client</small><strong>{t.client}</strong><span>Represented by {t.ceo}, President</span><span>Under safeguard proceedings since {t.procedureSince}, court-appointed administrator: {t.administrator}</span><span>Hereinafter “Brévane”</span></div>
 </div>
 
 <section className={s.article}>
-<h2><span>Article 1.</span>Objet</h2>
-<p>Le Prestataire met en place et exploite pour Brévane l’outil Sentinel, qui comprend :</p>
+<h2><span>Article 1.</span>Purpose</h2>
+<p>The Provider sets up and runs the Sentinel tool for Brévane, which includes:</p>
 <ul>
-<li><b>Le bon vocal des techniciens</b> : le technicien dicte ou écrit son compte rendu depuis son téléphone ; l’outil en tire la machine, les pièces, la garantie et la facture du jour.</li>
-<li><b>Le chasseur de cash</b> : factures oubliées préparées en brouillon, réclamations de garantie pré-remplies, relances d’impayés, propositions de renouvellement de contrat.</li>
-<li><b>Le radar clients</b> : alertes sur les clients à suivre (pannes répétées sans contrat, contrôle F-gas dû, contrat qui expire) avec une offre chiffrée.</li>
-<li><b>L’unification Paris et Lyon</b> : une fiche client, une liste de machines et un suivi de facturation communs aux deux agences, à partir de Sellsy, Sage 100 et EBP.</li>
+<li><b>Technicians’ voice work order</b>: the technician dictates or types the report from their phone; the tool extracts the machine, parts, warranty and the day’s invoice.</li>
+<li><b>The cash hunter</b>: forgotten invoices prepared as drafts, pre-filled warranty claims, overdue payment reminders, contract renewal proposals.</li>
+<li><b>The client radar</b>: alerts on clients to follow up (repeated breakdowns without a contract, F-gas check due, contract expiring) with a priced offer.</li>
+<li><b>Paris and Lyon unified</b>: one client record, one machine list and one billing tracker shared by both branches, built from Sellsy, Sage 100 and EBP.</li>
 </ul>
 </section>
 
 <section className={s.article}>
-<h2><span>Article 2.</span>Ce que Brévane reçoit le lundi suivant la signature</h2>
+<h2><span>Article 2.</span>What Brévane gets the Monday after signature</h2>
 <ul>
-<li>Les {n(lyon.team)} techniciens de Lyon au planning reçoivent un lien sur leur téléphone. Le bon papier est remplacé par un bon dicté, relu dans le camion et validé d’un clic.</li>
-<li>Le bureau de Lyon voit chaque matin les actions préparées par les agents (factures, relances, garanties) et les valide, les corrige ou les refuse.</li>
-<li>{t.ceo} dispose d’un cockpit qui chiffre ce qui a été validé, avec la source de chaque montant, présentable à l’administratrice judiciaire.</li>
+<li>The {n(lyon.team)} scheduled Lyon technicians receive a link on their phone. The paper work order is replaced by a dictated one, reviewed in the van and approved in one click.</li>
+<li>The Lyon office sees the actions prepared by the agents every morning (invoices, reminders, warranties) and approves, edits or rejects them.</li>
+<li>{t.ceo} gets a cockpit that quantifies what has been approved, with the source of every amount, ready to show the court-appointed administrator.</li>
 </ul>
-<p>Paris rejoint l’outil après le bilan du pilote (article 4), sans changer ses habitudes de saisie sur l’application mobile existante.</p>
+<p>Paris joins the tool after the pilot review (article 4), without changing its data entry habits on the existing mobile app.</p>
 </section>
 
 <section className={s.article}>
-<h2><span>Article 3.</span>Prix</h2>
+<h2><span>Article 3.</span>Pricing</h2>
 <div className={s.scroll}><table className={s.table}>
-<thead><tr><th>Élément</th><th className={s.num}>Montant HT</th></tr></thead>
+<thead><tr><th>Item</th><th className={s.num}>Amount excl. VAT</th></tr></thead>
 <tbody>
-<tr><td>Mise en place unique<small>Import des données des deux agences, comptes des techniciens, paramétrage des agents, formation sur le terrain.</small></td><td className={s.num}>{euro(b.setup)}</td></tr>
-<tr><td>Abonnement mensuel par technicien actif au planning<small>Hébergement, modèle d’IA, maintenance et support compris.</small></td><td className={s.num}>{euro(b.monthly)}</td></tr>
-<tr><td>Pendant le pilote à Lyon<small>{n(lyon.team)} techniciens × {euro(b.monthly)}</small></td><td className={s.num}>{euro(monthlyLyon)} / mois</td></tr>
-<tr><td>Après l’extension à Paris<small>{n(group.team)} techniciens au planning du groupe × {euro(b.monthly)}</small></td><td className={s.num}>{euro(monthlyGroup)} / mois</td></tr>
-<tr><td>Part au succès<small>Uniquement sur les sommes réellement encaissées par Brévane issues d’une action préparée par l’outil et validée par un salarié de Brévane : factures créées par l’outil, avoirs de garantie obtenus, contrats signés ou renouvelés, factures relancées. Pour un contrat, seule la première année est concernée.</small></td><td className={s.num}>{n(100*b.share)} %</td></tr>
-<tr><td>Plafond annuel de la part au succès<small>{n(100*b.share)} % de l’objectif de {eur(b.target)} par an fixé pour le plan de sauvegarde. Au-delà, tout reste à Brévane.</small></td><td className={s.num}>{euro(cap)}</td></tr>
+<tr><td>One-off setup<small>Import of both branches’ data, technician accounts, agent configuration, on-site training.</small></td><td className={s.num}>{euro(b.setup)}</td></tr>
+<tr><td>Monthly subscription per scheduled active technician<small>Hosting, AI model, maintenance and support included.</small></td><td className={s.num}>{euro(b.monthly)}</td></tr>
+<tr><td>During the Lyon pilot<small>{n(lyon.team)} technicians × {euro(b.monthly)}</small></td><td className={s.num}>{euro(monthlyLyon)} / month</td></tr>
+<tr><td>After rollout to Paris<small>{n(group.team)} scheduled group technicians × {euro(b.monthly)}</small></td><td className={s.num}>{euro(monthlyGroup)} / month</td></tr>
+<tr><td>Success fee<small>Only on amounts actually collected by Brévane from an action prepared by the tool and approved by a Brévane employee: invoices created by the tool, warranty credits obtained, contracts signed or renewed, invoices chased. For a contract, only the first year counts.</small></td><td className={s.num}>{n(100*b.share)} %</td></tr>
+<tr><td>Annual success fee cap<small>{n(100*b.share)} % of the {eur(b.target)} yearly target set for the safeguard plan. Anything above stays with Brévane.</small></td><td className={s.num}>{euro(cap)}</td></tr>
 </tbody>
-<tfoot><tr><td>Montant maximal la première année, plafond atteint</td><td className={s.num}>{euro(yearMax)}</td></tr></tfoot>
+<tfoot><tr><td>Maximum amount in year one, cap reached</td><td className={s.num}>{euro(yearMax)}</td></tr></tfoot>
 </table></div>
-<p>La part au succès est calculée chaque mois sur les encaissements lettrés dans la comptabilité de Brévane et facturée le mois suivant, avec la liste des actions concernées. Aucune somme non encaissée, aucune action refusée par Brévane ne donne lieu à rémunération.</p>
-<p className={s.clause}><strong>Procédure de sauvegarde.</strong> L’engagement total de la mise en place, seule dépense d’investissement, est fixé à {euro(b.setup)} HT et le Prestataire s’engage à le maintenir sous {eur(t.threshold)} HT, seuil au-delà duquel l’autorisation de l’administratrice judiciaire serait requise. Aucun frais supplémentaire de mise en place ne peut être facturé. L’abonnement est une charge courante, résiliable au mois. Le présent projet est néanmoins transmis à {t.administrator} pour information.</p>
+<p>The success fee is calculated monthly on payments matched in Brévane’s accounts and invoiced the following month, with the list of actions concerned. No uncollected amount and no action rejected by Brévane is ever charged.</p>
+<p className={s.clause}><strong>Safeguard proceedings.</strong> The total setup commitment, the only capital expense, is set at {euro(b.setup)} excl. VAT and the Provider undertakes to keep it below {eur(t.threshold)} excl. VAT, the threshold above which the court-appointed administrator’s authorisation would be required. No additional setup fee can be charged. The subscription is an operating expense, cancellable monthly. This draft is nevertheless sent to {t.administrator} for information.</p>
 </section>
 
 <section className={s.article}>
-<h2><span>Article 4.</span>Calendrier</h2>
+<h2><span>Article 4.</span>Timeline</h2>
 <div className={s.weeks}>
-<div className={s.week}><b>Semaine 1</b><strong>Lyon en service</strong><p>Import des données EBP, comptes des techniciens, premier bon dicté dès le lundi. Accompagnement dans les camions.</p></div>
-<div className={s.week}><b>Semaine 2</b><strong>Chasseur de cash à Lyon</strong><p>Factures oubliées en brouillon, relances et garanties préparées. Le bureau valide chaque matin.</p></div>
-<div className={s.week}><b>Semaine 3</b><strong>Bilan avec {t.ceo}</strong><p>Actions validées, montants encaissés, heures rendues au bureau. Décision d’étendre à Paris ou d’arrêter.</p></div>
-<div className={s.week}><b>Semaine 4</b><strong>Extension à Paris</strong><p>Import Sellsy et Sage 100, fiche client commune, radar clients sur les deux agences.</p></div>
+<div className={s.week}><b>Week 1</b><strong>Lyon live</strong><p>EBP data import, technician accounts, first dictated work order on Monday. Ride-alongs in the vans.</p></div>
+<div className={s.week}><b>Week 2</b><strong>Cash hunter in Lyon</strong><p>Forgotten invoices drafted, reminders and warranties prepared. The office approves every morning.</p></div>
+<div className={s.week}><b>Week 3</b><strong>Review with {t.ceo}</strong><p>Approved actions, amounts collected, hours given back to the office. Decision to extend to Paris or stop.</p></div>
+<div className={s.week}><b>Week 4</b><strong>Rollout to Paris</strong><p>Sellsy and Sage 100 import, shared client record, client radar across both branches.</p></div>
 </div>
 </section>
 
 <section className={s.article}>
-<h2><span>Article 5.</span>Potentiel identifié et indicateurs suivis</h2>
-<p>Les montants ci-dessous sont calculés sur les données de Brévane au {date(REFERENCE_DATE)}. Ils décrivent un <b>potentiel</b>, pas un résultat garanti : ce qui sera encaissé dépend des actions validées par Brévane et du paiement de ses clients. Le Prestataire s’engage sur les moyens : préparer chaque action listée, avec sa source, dans le délai indiqué.</p>
+<h2><span>Article 5.</span>Identified potential and tracked indicators</h2>
+<p>The amounts below are computed from Brévane data as of {date(REFERENCE_DATE)}. They describe a <b>potential</b>, not a guaranteed result: what gets collected depends on the actions Brévane approves and on its clients paying. The Provider commits to the means: preparing every listed action, with its source, within the stated time.</p>
 <div className={s.scroll}><table className={s.table}>
-<thead><tr><th>Gisement</th><th>Engagement du Prestataire</th><th className={s.num}>Lyon</th><th className={s.num}>Groupe</th></tr></thead>
+<thead><tr><th>Source of value</th><th>Provider commitment</th><th className={s.num}>Lyon</th><th className={s.num}>Group</th></tr></thead>
 <tbody>
-<tr><td>Interventions terminées jamais facturées, 12 derniers mois<small>{n(g.unbilled_count)} interventions en stock sur l’historique</small></td><td>Une facture brouillon par intervention, sous 24 h après la clôture du bon</td><td className={s.num}>{eur(l.annual_unbilled)}</td><td className={s.num}>{eur(g.annual_unbilled)}</td></tr>
-<tr><td>Contrats à renouvellement exprès échus sans proposition, 12 derniers mois<small>{n(g.expired_12m)} contrats</small></td><td>Une proposition de renouvellement prête 60 jours avant chaque échéance</td><td className={s.num}>{eur(l.expired_12m_eur)}</td><td className={s.num}>{eur(g.expired_12m_eur)}</td></tr>
-<tr><td>Contrôles d’étanchéité F-gas dus, clients hors contrat, par an<small>{n(g.machines)} machines chez {n(g.clients)} clients</small></td><td>Une offre de contrôle par client concerné, regroupée par tournée</td><td className={s.num}>{eur(l.annual_eur)}</td><td className={s.num}>{eur(g.annual_eur)}</td></tr>
+<tr><td>Completed jobs never invoiced, last 12 months<small>{n(g.unbilled_count)} jobs in the backlog across history</small></td><td>One draft invoice per job, within 24 h of the work order closing</td><td className={s.num}>{eur(l.annual_unbilled)}</td><td className={s.num}>{eur(g.annual_unbilled)}</td></tr>
+<tr><td>Express-renewal contracts expired without a proposal, last 12 months<small>{n(g.expired_12m)} contracts</small></td><td>A renewal proposal ready 60 days before each expiry</td><td className={s.num}>{eur(l.expired_12m_eur)}</td><td className={s.num}>{eur(g.expired_12m_eur)}</td></tr>
+<tr><td>F-gas leak checks due, clients without a contract, per year<small>{n(g.machines)} machines at {n(g.clients)} clients</small></td><td>One check offer per client concerned, grouped by route</td><td className={s.num}>{eur(l.annual_eur)}</td><td className={s.num}>{eur(g.annual_eur)}</td></tr>
 </tbody>
-<tfoot><tr><td colSpan={2}>Potentiel récurrent identifié, par an</td><td className={s.num}>{eur(recurringLyon)}</td><td className={s.num}>{eur(recurring)}</td></tr></tfoot>
+<tfoot><tr><td colSpan={2}>Identified recurring potential, per year</td><td className={s.num}>{eur(recurringLyon)}</td><td className={s.num}>{eur(recurring)}</td></tr></tfoot>
 </table></div>
-<p>Trésorerie ponctuelle, suivie à part et jamais additionnée au potentiel récurrent : {eur(g.overdue_ttc)} TTC de factures échues non payées ({n(g.overdue_count)} factures), et {eur(g.warranty_eur)} de réclamations de garantie encore dans le délai fabricant ({n(g.still_open)} pièces). Une relance ou une réclamation est préparée pour chacune.</p>
+<p>One-off cash, tracked separately and never added to the recurring potential: {eur(g.overdue_ttc)} incl. VAT of overdue unpaid invoices ({n(g.overdue_count)} invoices), and {eur(g.warranty_eur)} of warranty claims still within the manufacturer deadline ({n(g.still_open)} parts). A reminder or claim is prepared for each.</p>
 </section>
 
 <section className={s.article}>
-<h2><span>Article 6.</span>L’humain décide</h2>
-<p className={s.clause}><strong>Aucune action n’est envoyée sans la validation d’un salarié de Brévane.</strong> Les agents préparent ; une personne nommée de Brévane valide, corrige ou refuse. Chaque validation est enregistrée avec son auteur, sa date et la source des montants.</p>
-<p>Sentinel ne supprime aucun poste et ne remplace aucun salarié. Il rend aux équipes le temps passé à ressaisir des bons papier, à chercher une information dans deux logiciels et à relancer à la main. Ce temps reste affecté aux mêmes personnes, conformément aux engagements de Brévane pendant la procédure de sauvegarde.</p>
+<h2><span>Article 6.</span>Humans decide</h2>
+<p className={s.clause}><strong>No action is sent without approval from a Brévane employee.</strong> The agents prepare; a named Brévane person approves, edits or rejects. Every approval is logged with its author, its date and the source of the amounts.</p>
+<p>Sentinel cuts no jobs and replaces no employee. It gives teams back the time spent re-typing paper work orders, searching two software systems for information and chasing payments by hand. That time stays with the same people, in line with Brévane’s commitments during the safeguard proceedings.</p>
 </section>
 
 <section className={s.article}>
-<h2><span>Article 7.</span>Données, RGPD et transparence de l’IA</h2>
+<h2><span>Article 7.</span>Data, GDPR and AI transparency</h2>
 <ul>
-<li>Les données de Brévane sont hébergées dans l’Union européenne et restent sa propriété. Elles ne servent pas à entraîner de modèle.</li>
-<li>Le Prestataire agit comme sous-traitant au sens de l’article 28 du RGPD ; un accord de traitement des données est annexé au contrat signé.</li>
-<li>Tout texte rédigé par l’IA est signalé comme tel dans l’outil. Le mode de calcul de chaque montant est consultable par un lien « Source ».</li>
-<li>En fin de contrat, Brévane récupère l’ensemble de ses données dans un format standard, puis le Prestataire les supprime.</li>
+<li>Brévane’s data is hosted in the European Union and remains its property. It is not used to train any model.</li>
+<li>The Provider acts as a processor within the meaning of article 28 of the GDPR; a data processing agreement is appended to the signed contract.</li>
+<li>Any text written by AI is flagged as such in the tool. How each amount is calculated can be viewed through a “Source” link.</li>
+<li>At the end of the contract, Brévane gets all its data back in a standard format, then the Provider deletes it.</li>
 </ul>
 </section>
 
 <section className={s.article}>
-<h2><span>Article 8.</span>Durée et résiliation</h2>
-<p>Le contrat prend effet à la signature, sans durée minimale d’engagement. Chaque partie peut le résilier à la fin de chaque mois, par écrit, avec un préavis d’un mois. La part au succès reste due sur les encaissements constatés avant la date de fin. La mise en place n’est pas remboursable.</p>
+<h2><span>Article 8.</span>Term and termination</h2>
+<p>The contract takes effect on signature, with no minimum commitment period. Either party may terminate it at the end of any month, in writing, with one month’s notice. The success fee remains due on payments recorded before the end date. The setup fee is non-refundable.</p>
 </section>
 
 <section className={s.article}>
 <h2><span>Signatures</span></h2>
-<p>Fait en deux exemplaires originaux.</p>
+<p>Made in two original copies.</p>
 <div className={s.signatures}>
-<div className={s.sign}><small>Pour le Prestataire</small><strong>{t.provider}</strong><span className={s.line}>Nom et qualité</span><span className={s.line}>Date</span><div className={s.box}>Signature précédée de « Bon pour accord »</div></div>
-<div className={s.sign}><small>Pour le client</small><strong>{t.client}</strong><span className={s.line}>{t.ceo}, Présidente</span><span className={s.line}>Date</span><div className={s.box}>Signature précédée de « Bon pour accord »</div></div>
-<div className={`${s.sign} ${s.visa}`}><small>Visa d’information, non requis pour une dépense sous le seuil</small><span className={s.line}>{t.administrator}, administratrice judiciaire</span></div>
+<div className={s.sign}><small>For the Provider</small><strong>{t.provider}</strong><span className={s.line}>Name and title</span><span className={s.line}>Date</span><div className={s.box}>Signature preceded by “Read and approved”</div></div>
+<div className={s.sign}><small>For the client</small><strong>{t.client}</strong><span className={s.line}>{t.ceo}, President</span><span className={s.line}>Date</span><div className={s.box}>Signature preceded by “Read and approved”</div></div>
+<div className={`${s.sign} ${s.visa}`}><small>Acknowledgement for information, not required for an expense below the threshold</small><span className={s.line}>{t.administrator}, court-appointed administrator</span></div>
 </div>
 </section>
 
 <section className={s.annex}>
-<h2 className={s.title}>Annexe. Hypothèses et coût réel</h2>
-<p className={s.lede}>Ce que coûte réellement le service au Prestataire, face au prix payé par Brévane. Les coûts unitaires sont des hypothèses du Prestataire ; les volumes viennent des données de Brévane sur les douze derniers mois.</p>
+<h2 className={s.title}>Appendix. Assumptions and real cost</h2>
+<p className={s.lede}>What the service really costs the Provider, against the price Brévane pays. Unit costs are the Provider’s assumptions; volumes come from Brévane data over the last twelve months.</p>
 <div className={s.scroll}><table className={s.table}>
-<thead><tr><th>Poste de coût annuel</th><th className={s.num}>Montant</th></tr></thead>
+<thead><tr><th>Annual cost item</th><th className={s.num}>Amount</th></tr></thead>
 <tbody>
-<tr><td>Hébergement de l’application et de la base<small>{euro(b.hosting)} par mois</small></td><td className={s.num}>{euro(cost.hosting)}</td></tr>
-<tr><td>Modèle d’IA pour les bons d’intervention<small>{n(group.visits)} visites terminées × {euro(b.report)}</small></td><td className={s.num}>{euro(cost.reports)}</td></tr>
-<tr><td>Modèle d’IA pour les relances<small>{n(group.reminders)} relances × {euro(b.reminder)}</small></td><td className={s.num}>{euro(cost.reminders)}</td></tr>
+<tr><td>App and database hosting<small>{euro(b.hosting)} per month</small></td><td className={s.num}>{euro(cost.hosting)}</td></tr>
+<tr><td>AI model for work orders<small>{n(group.visits)} completed visits × {euro(b.report)}</small></td><td className={s.num}>{euro(cost.reports)}</td></tr>
+<tr><td>AI model for reminders<small>{n(group.reminders)} reminders × {euro(b.reminder)}</small></td><td className={s.num}>{euro(cost.reminders)}</td></tr>
 </tbody>
-<tfoot><tr><td>Coût technique total</td><td className={s.num}>{euro(costTotal)}</td></tr>
-<tr><td>Abonnement annuel payé par Brévane, groupe complet</td><td className={s.num}>{euro(monthlyGroup*12)}</td></tr>
-<tr><td>Marge technique hors part au succès, avant salaires du Prestataire</td><td className={s.num}>{euro(monthlyGroup*12-costTotal)}</td></tr></tfoot>
+<tfoot><tr><td>Total technical cost</td><td className={s.num}>{euro(costTotal)}</td></tr>
+<tr><td>Annual subscription paid by Brévane, full group</td><td className={s.num}>{euro(monthlyGroup*12)}</td></tr>
+<tr><td>Technical margin excluding success fee, before Provider salaries</td><td className={s.num}>{euro(monthlyGroup*12-costTotal)}</td></tr></tfoot>
 </table></div>
 
-<h3 className={s.article}>Ce que Brévane paie selon ce qui est encaissé</h3>
+<h3 className={s.article}>What Brévane pays depending on what is collected</h3>
 <div className={s.scroll}><table className={s.table}>
-<thead><tr><th>Part du potentiel récurrent encaissée</th><th className={s.num}>Encaissé par Brévane</th><th className={s.num}>Part au succès</th><th className={s.num}>Prix total année 1</th><th className={s.num}>Encaissé pour 1 € payé</th></tr></thead>
+<thead><tr><th>Share of recurring potential collected</th><th className={s.num}>Collected by Brévane</th><th className={s.num}>Success fee</th><th className={s.num}>Total price, year 1</th><th className={s.num}>Collected per €1 paid</th></tr></thead>
 <tbody>{scenarios.map(x=><tr key={x.p}><td>{n(x.p)} %</td><td className={s.num}>{eur(x.cashed)}</td><td className={s.num}>{eur(x.fee)}</td><td className={s.num}>{eur(x.price)}</td><td className={s.num}>{n(x.ratio,2)} €</td></tr>)}</tbody>
 </table></div>
-<p>Scénarios de chiffre d’affaires avant coût des interventions, sur la base du groupe complet. Ils illustrent la formule de prix ; aucun encaissement n’est garanti.</p>
+<p>Revenue scenarios before job costs, for the full group. They illustrate the pricing formula; no collection is guaranteed.</p>
 
-<h3 className={s.article}>Temps rendu aux équipes, par an</h3>
+<h3 className={s.article}>Time given back to teams, per year</h3>
 <div className={s.scroll}><table className={s.table}>
-<thead><tr><th>Tâche préparée par l’outil</th><th className={s.num}>Hypothèse</th><th className={s.num}>Temps rendu</th></tr></thead>
+<thead><tr><th>Task prepared by the tool</th><th className={s.num}>Assumption</th><th className={s.num}>Time saved</th></tr></thead>
 <tbody>
-<tr><td>Facture tirée du bon ({n(group.visits)} visites)</td><td className={s.num}>{n(b.minutes.facturation)} min</td><td className={s.num}>{hours(saved.reports)}</td></tr>
-<tr><td>Relance préparée ({n(group.reminders)} relances)</td><td className={s.num}>{n(b.minutes.relances)} min</td><td className={s.num}>{hours(saved.reminders)}</td></tr>
-<tr><td>Réclamation de garantie pré-remplie ({n(g.still_open)} en cours)</td><td className={s.num}>{n(b.minutes.garanties)} min</td><td className={s.num}>{hours(saved.claims)}</td></tr>
+<tr><td>Invoice drawn from the work order ({n(group.visits)} visits)</td><td className={s.num}>{n(b.minutes.facturation)} min</td><td className={s.num}>{hours(saved.reports)}</td></tr>
+<tr><td>Reminder prepared ({n(group.reminders)} reminders)</td><td className={s.num}>{n(b.minutes.relances)} min</td><td className={s.num}>{hours(saved.reminders)}</td></tr>
+<tr><td>Pre-filled warranty claim ({n(g.still_open)} open)</td><td className={s.num}>{n(b.minutes.garanties)} min</td><td className={s.num}>{hours(saved.claims)}</td></tr>
 </tbody>
 <tfoot><tr><td colSpan={2}>Total</td><td className={s.num}>{hours(saved.reports+saved.reminders+saved.claims)}</td></tr></tfoot>
 </table></div>
-<p className={s.foot}>Objectif du plan de sauvegarde à présenter avant le {t.planDeadline} : {eur(b.target)} de résultat supplémentaire par an. Sources : requêtes de Sentinel sur la base Brévane (interventions, contrats, parc machines, factures, garanties), consultables depuis le lien « Source » de la version en ligne.</p>
+<p className={s.foot}>Safeguard plan target to present before {t.planDeadline}: {eur(b.target)} of additional profit per year. Sources: Sentinel queries on the Brévane database (jobs, contracts, machine fleet, invoices, warranties), available from the “Source” link in the online version.</p>
 </section>
 </article>
 </>}

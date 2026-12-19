@@ -25,7 +25,7 @@ const BASE=`from brevane.clients c left join (select client_id,max(tier) tier fr
 left join (select client_id,sum(amount_ttc) late from brevane.v_receivables where days_overdue>0 group by client_id) f using(client_id)
 left join c1 using(client_id) left join c2 using(client_id) left join c3 using(client_id) left join c4 using(client_id) left join c5 using(client_id)`
 
-export const SCORES={haut:[60,100,'60 et plus'],moyen:[30,59,'30 à 59'],bas:[0,29,'Moins de 30']} as const
+export const SCORES={haut:[60,100,'60 and above'],moyen:[30,59,'30 to 59'],bas:[0,29,'Below 30']} as const
 export type Filters={q:string,site:string|null,tag:string,tri:string,segment:string|null,contrat:string|null,score:keyof typeof SCORES|null,limit:number,offset:number}
 
 export const LIST_SQL=(tag:string,tri:string)=>{

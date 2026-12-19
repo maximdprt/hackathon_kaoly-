@@ -13,8 +13,8 @@ return <div className={s.page}>
   <section className={s.aside}>
     <div className={s.brand}><Logo size={24}/>Brévane Sentinel</div>
     <img className={s.art} src="/illustrations/camion-frigorifique.webp" alt="" width={900} height={562} fetchPriority="high"/>
-    <h1>Ce que voit Manon dans son camion</h1>
-    <p>Elle raconte sa visite au micro, comme à un collègue. L’assistant remplit le bon, repère la garantie fabricant et prépare la facture, que le bureau valide avant tout envoi.</p>
-    <a className={s.back} href="/"><ArrowLeft size={18}/>Retour au cockpit</a>
+    <h1>What Manon sees in her van</h1>
+    <p>She describes her visit into the mic, as she would to a colleague. The assistant fills in the work order, spots the manufacturer warranty and prepares the invoice, which the office approves before anything is sent.</p>
+    <a className={s.back} href="/"><ArrowLeft size={18}/>Back to the cockpit</a>
   </section>
 </div>}

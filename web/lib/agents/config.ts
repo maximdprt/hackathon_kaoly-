@@ -14,13 +14,13 @@ export const WARRANTY_MONTHS: Record<string, number> = {
   Polarys: 24, Glacéo: 24, Vulcane: 24, Frigonord: 12, Thermaline: 12, Inoxa: 12, Kalda: 12,
 }
 export const WARRANTY_HOW: Record<string, string> = {
-  Polarys: 'Portail en ligne Polarys (5 minutes)',
-  Glacéo: 'Formulaire PDF par mail + photo de la plaque signalétique',
-  Vulcane: 'Formulaire PDF par mail + retour de la pièce défectueuse',
-  Frigonord: 'Mail au distributeur avec le numéro de série',
-  Thermaline: 'Mail au distributeur avec le numéro de série',
-  Inoxa: 'Portail distributeur',
-  Kalda: 'Formulaire PDF par mail',
+  Polarys: 'Polarys online portal (5 minutes)',
+  Glacéo: 'PDF form by email + photo of the rating plate',
+  Vulcane: 'PDF form by email + return of the faulty part',
+  Frigonord: 'Email to the distributor with the serial number',
+  Thermaline: 'Email to the distributor with the serial number',
+  Inoxa: 'Distributor portal',
+  Kalda: 'PDF form by email',
 }
 export const WARRANTY_CLAIM_DAYS = 60
 export const WARRANTY_LABOUR_ALLOWANCE = 65
@@ -32,19 +32,19 @@ export const GWP: Record<string, number> = { R404A: 3922, R134a: 1430, R452A: 21
 export const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5'
 
 export const AGENT_LABELS: Record<string, string> = {
-  facturation: 'Agent Facturation',
-  garanties: 'Agent Garanties',
-  relances: 'Agent Relances',
-  renouvellements: 'Agent Renouvellements',
-  radar: 'Agent Radar',
-  fgas: 'Agent F-gas',
-  bon_vocal: 'Agent Bon vocal',
-  service_client: 'Agent Service client',
-  avoirs: 'Agent Avoirs',
-  pieces: 'Agent Pièces',
-  devis: 'Agent Devis',
-  kit_camion: 'Agent Kit camion',
-  pannes_repetees: 'Agent Pannes répétées',
+  facturation: 'Billing agent',
+  garanties: 'Warranty agent',
+  relances: 'Collections agent',
+  renouvellements: 'Renewals agent',
+  radar: 'Sales radar agent',
+  fgas: 'F-gas agent',
+  bon_vocal: 'Voice report agent',
+  service_client: 'Customer service agent',
+  avoirs: 'Credit notes agent',
+  pieces: 'Parts agent',
+  devis: 'Quotes agent',
+  kit_camion: 'Van kit agent',
+  pannes_repetees: 'Repeat failures agent',
 }
 
 /** Main d'œuvre facturée : par demi-heure entamée, 1 heure minimum. */

@@ -38,7 +38,7 @@ className={'inline-flex h-8 items-center rounded-full border px-3 text-[13px] fo
 <label className="relative w-full max-w-[280px]"><span className="sr-only">{search}</span>
 <Search size={15} aria-hidden className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted"/>
 <input name="q" defaultValue={p.q??''} placeholder={search} className="!min-h-9 w-full !rounded-full !py-1.5 !pl-8 text-[13px]"/></label>
-{active&&<a href={link(base,Object.fromEntries(Object.entries(p).filter(([k])=>['site','tab','vue'].includes(k))),{})} className="text-[13px] font-medium whitespace-nowrap">Effacer</a>}
+{active&&<a href={link(base,Object.fromEntries(Object.entries(p).filter(([k])=>['site','tab','vue'].includes(k))),{})} className="text-[13px] font-medium whitespace-nowrap">Clear</a>}
 </form>}
 </div>}
 
@@ -46,8 +46,8 @@ className={'inline-flex h-8 items-center rounded-full border px-3 text-[13px] fo
 export function More({base,p,total,count}:{base:string,p:Params,total:number,count:number}){
 if(!total)return null
 return <div className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted">
-<span className="tabular-nums">{n(count)} sur {n(total)}</span>
-{count<total&&<a className="btn !min-h-9 !text-[13px]" href={link(base,p,{lignes:String(count+PAGE)})+'#liste'}><ChevronDown size={15} aria-hidden/>Voir plus · {n(Math.min(PAGE,total-count))}</a>}
+<span className="tabular-nums">{n(count)} of {n(total)}</span>
+{count<total&&<a className="btn !min-h-9 !text-[13px]" href={link(base,p,{lignes:String(count+PAGE)})+'#liste'}><ChevronDown size={15} aria-hidden/>Show more · {n(Math.min(PAGE,total-count))}</a>}
 </div>}
 
 /** Bloc replié « Voir le détail ». */

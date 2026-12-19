@@ -61,8 +61,8 @@ export default function ClientMap({points, tag, site, unplaced, query}: {points:
       dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: false,
     })
     map.current = m
-    // Libellés du fond en français (le style CARTO affiche les noms anglais par défaut).
-    m.setStyle(STYLE, {transformStyle: (_, next) => JSON.parse(JSON.stringify(next).replaceAll('"name:en"', '"name:fr"'))})
+    // Libellés du fond en anglais (défaut du style CARTO).
+    m.setStyle(STYLE)
     m.touchZoomRotate.disableRotation()
     m.addControl(new maplibregl.AttributionControl({compact: true}), 'bottom-right')
     m.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right')
@@ -135,38 +135,38 @@ export default function ClientMap({points, tag, site, unplaced, query}: {points:
   }, [])
 
   const choose = (v: View) => { setView(v); fit(v) }
-  const presets: [View, string][] = [['tout', 'Tout'], ['idf', 'Paris'], ['lyon', 'Lyon']]
+  const presets: [View, string][] = [['tout', 'All'], ['idf', 'Paris'], ['lyon', 'Lyon']]
   const href = (id: string) => '/clients/' + id + (site ? '?site=' + site : '')
 
   return <div className={s.wrap}>
-    <div ref={box} className={s.map} role="region" aria-label="Carte des clients"/>
-    <div className={s.views} role="group" aria-label="Cadrer la carte">
+    <div ref={box} className={s.map} role="region" aria-label="Client map"/>
+    <div className={s.views} role="group" aria-label="Map framing">
       {presets.filter(([v]) => v === 'tout' || !site || site === v).filter(([v]) => views[v]).map(([v, l]) =>
         <button key={v} type="button" aria-pressed={view === v} onClick={() => choose(v)} className={s.view}>{l}</button>)}
     </div>
-    <div className={s.legend} role="group" aria-label="Légende">
+    <div className={s.legend} role="group" aria-label="Legend">
       <ul>
         {CATS.filter(c => !tag || c.id === tag || c.id === 'ajour').map(c => counts[c.id] > 0 || c.id !== 'ajour' ?
           <li key={c.id}><span className={s.swatch} style={{background: `var(${c.fill})`, boxShadow: `inset 0 0 0 ${c.id === 'convertir' ? 2 : 1.5}px var(${c.stroke})`}}/>{c.label}<span className={s.count}>{n(counts[c.id])}</span></li> : null)}
       </ul>
-      <p className={s.note+" "+s.sizeNote}><span className={s.sizes} aria-hidden><i/><i/><i/></span>Taille : chiffre d’affaires des 12 derniers mois</p>
-      <p className={s.note}>Position approximative : centre de la commune (de l’arrondissement à Paris et Lyon), points légèrement écartés pour rester lisibles.{unplaced > 0 && <> {n(unplaced)} client{unplaced > 1 ? 's' : ''} sans code postal reconnu.</>}</p>
+      <p className={s.note+" "+s.sizeNote}><span className={s.sizes} aria-hidden><i/><i/><i/></span>Size: revenue over the last 12 months</p>
+      <p className={s.note}>Approximate position: town centre (district centre in Paris and Lyon), points slightly spread out to stay readable.{unplaced > 0 && <> {n(unplaced)} client{unplaced > 1 ? 's' : ''} without a recognised postcode.</>}</p>
     </div>
     {sel && <div className={s.card} role="dialog" aria-label={sel.name}>
-      <button type="button" className={s.close} onClick={() => setSel(null)} aria-label="Fermer l’aperçu"><X size={16}/></button>
+      <button type="button" className={s.close} onClick={() => setSel(null)} aria-label="Close preview"><X size={16}/></button>
       <p className={s.meta}>{sel.city} · {siteName(sel.site)}</p>
       <h3 className={s.name}>{sel.name}</h3>
       {sel.tags.length > 0 ? <p className={s.tags}>{sel.tags.map(t => {const c = CATS.find(x => x.id === t)!
         return <span key={t} className={s.tag}><span className={s.dot} style={{background: `var(${c.fill})`, boxShadow: `inset 0 0 0 1.5px var(${c.stroke})`}}/>{c.label}</span>})}</p>
-        : <p className={s.tags}><span className={s.tag}><span className={s.dot} style={{background: 'var(--faint)'}}/>À jour</span></p>}
+        : <p className={s.tags}><span className={s.tag}><span className={s.dot} style={{background: 'var(--faint)'}}/>Up to date</span></p>}
       <dl className={s.facts}>
-        <div><dt>Impayés TTC</dt><dd className={sel.late > 0 ? s.loss : ''}>{sel.late > 0 ? euro(sel.late) : '—'}</dd></div>
-        <div><dt>F-gas en retard</dt><dd>{sel.fgas > 0 ? n(sel.fgas) : '—'}</dd></div>
-        <div><dt>CA 12 mois HT</dt><dd>{sel.ca12 > 0 ? euro(Math.round(sel.ca12)) : '—'}</dd></div>
-        <div><dt>Contrat</dt><dd>{sel.tier ?? 'Hors contrat'}</dd></div>
+        <div><dt>Unpaid (incl. VAT)</dt><dd className={sel.late > 0 ? s.loss : ''}>{sel.late > 0 ? euro(sel.late) : '—'}</dd></div>
+        <div><dt>Overdue F-gas</dt><dd>{sel.fgas > 0 ? n(sel.fgas) : '—'}</dd></div>
+        <div><dt>12-mo revenue (excl. VAT)</dt><dd>{sel.ca12 > 0 ? euro(Math.round(sel.ca12)) : '—'}</dd></div>
+        <div><dt>Contract</dt><dd>{sel.tier ?? 'No contract'}</dd></div>
       </dl>
-      <a href={href(sel.id)} className={s.open}>Ouvrir la fiche<ChevronRight size={16}/></a>
+      <a href={href(sel.id)} className={s.open}>Open client<ChevronRight size={16}/></a>
     </div>}
-    {!points.length && <div className={s.empty}><p>Aucun client à placer avec ces filtres.</p><a href={query}>Effacer les filtres</a></div>}
+    {!points.length && <div className={s.empty}><p>No clients to show with these filters.</p><a href={query}>Clear filters</a></div>}
   </div>
 }

@@ -1,2 +1,2 @@
 'use client'
-export default function ErrorPage({reset}:{reset:()=>void}){return <section className="card stack"><h2>Les données sont momentanément indisponibles.</h2><button onClick={reset}>Réessayer</button></section>}
+export default function ErrorPage({reset}:{reset:()=>void}){return <section className="card stack"><h2>Data is temporarily unavailable.</h2><button onClick={reset}>Try again</button></section>}

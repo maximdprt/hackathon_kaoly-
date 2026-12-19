@@ -19,10 +19,10 @@ const join=(...parts:(string|null|undefined)[])=>parts.filter(Boolean).join(' ·
 function present(r:Row):SearchResult{
   const id=encodeURIComponent(r.id)
   switch(r.kind){
-    case 'client':return {kind:r.kind,id:r.id,label:r.label,site:r.site,sub:join(r.city??'Ville non renseignée',siteName(r.site)),href:'/clients/'+id}
-    case 'invoice':return {kind:r.kind,id:r.id,label:r.label,site:r.site,sub:join(r.amount==null?'Montant non renseigné':euro(r.amount)+' TTC',r.day??'Date non renseignée',r.client),href:'/source/invoices/'+id}
-    case 'equipment':return {kind:r.kind,id:r.id,label:r.label,site:r.site,sub:join(r.extra??'Marque non renseignée',r.client??'Client non renseigné'),href:'/machines/'+id}
-    default:return {kind:r.kind,id:r.id,label:r.label,site:r.site,sub:join(r.day??'Date non renseignée',r.extra?label(VISIT_TYPE,r.extra):'Type non renseigné',r.client),href:'/source/interventions/'+id}
+    case 'client':return {kind:r.kind,id:r.id,label:r.label,site:r.site,sub:join(r.city??'City not set',siteName(r.site)),href:'/clients/'+id}
+    case 'invoice':return {kind:r.kind,id:r.id,label:r.label,site:r.site,sub:join(r.amount==null?'Amount not set':euro(r.amount)+' incl. VAT',r.day??'Date not set',r.client),href:'/source/invoices/'+id}
+    case 'equipment':return {kind:r.kind,id:r.id,label:r.label,site:r.site,sub:join(r.extra??'Brand not set',r.client??'Client not set'),href:'/machines/'+id}
+    default:return {kind:r.kind,id:r.id,label:r.label,site:r.site,sub:join(r.day??'Date not set',r.extra?label(VISIT_TYPE,r.extra):'Type not set',r.client),href:'/source/interventions/'+id}
   }
 }
 
@@ -66,6 +66,6 @@ export async function GET(request:NextRequest){
       limit 23`
     return Response.json({query:raw,results:rows.map(present)})
   }catch{
-    return Response.json({query:raw,results:[],error:'Recherche indisponible pour le moment'},{status:503})
+    return Response.json({query:raw,results:[],error:'Search is unavailable right now'},{status:503})
   }
 }

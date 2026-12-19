@@ -14,12 +14,12 @@ const on=(e:Event)=>{e.preventDefault();setPrompt(e)}
 addEventListener('beforeinstallprompt',on);return()=>removeEventListener('beforeinstallprompt',on)},[])
 if(hidden)return null
 const close=()=>{localStorage.sentinelInstallHidden='1';hide(true)}
-return <section className={s.install+' '+s.enter} aria-label="Installer l'application">
+return <section className={s.install+' '+s.enter} aria-label="Install the app">
 <img src="/icons/icon-192.png" alt="" width={44} height={44}/>
-<div className={s.grow}><b>Installer Brévane Sentinel</b>
-{ios?<p>Touchez <Share size={15} className="inline align-[-2px]" aria-label="Partager"/> Partager, puis « Sur l’écran d’accueil ». L’application s’ouvre ensuite en plein écran.</p>
-:prompt?<><p>Une icône sur l’écran d’accueil, ouverture en plein écran, mêmes données que le bureau.</p><button className={s.btnPrimary} onClick={async()=>{prompt.prompt();await prompt.userChoice.catch(()=>null);setPrompt(null);close()}}><Download/>Installer</button></>
-:<p>Dans le menu du navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p>}
+<div className={s.grow}><b>Install Brévane Sentinel</b>
+{ios?<p>Tap <Share size={15} className="inline align-[-2px]" aria-label="Share"/> Share, then “Add to Home Screen”. The app then opens full screen.</p>
+:prompt?<><p>An icon on your home screen, opens full screen, same data as the office.</p><button className={s.btnPrimary} onClick={async()=>{prompt.prompt();await prompt.userChoice.catch(()=>null);setPrompt(null);close()}}><Download/>Install</button></>
+:<p>In your browser menu, choose “Install app” or “Add to Home Screen”.</p>}
 </div>
-<button className={s.close} onClick={close} aria-label="Masquer"><X size={18}/></button>
+<button className={s.close} onClick={close} aria-label="Hide"><X size={18}/></button>
 </section>}

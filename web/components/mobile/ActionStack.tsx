@@ -12,12 +12,12 @@ export default function ActionStack({items,total,heading=true,base,agent,counts,
 const agents=counts?Object.entries(counts).filter(([,c])=>c.pending>0).sort((a,b)=>b[1].pending-a[1].pending):[]
 const shown=agent&&counts?.[agent]?counts[agent].pending:total
 return <div className={s.stack}>
-{base&&agents.length>1&&<nav className={s.filters} aria-label="Filtrer par agent">
-<Link href={base} replace className={s.pill} aria-current={!agent?'true':undefined}>Toutes <small>{n(total)}</small></Link>
+{base&&agents.length>1&&<nav className={s.filters} aria-label="Filter by agent">
+<Link href={base} replace className={s.pill} aria-current={!agent?'true':undefined}>All <small>{n(total)}</small></Link>
 {agents.map(([k,c])=><Link key={k} href={base+'&agent='+k} replace className={s.pill} aria-current={agent===k?'true':undefined}>{label(AGENT,k).replace(/^Agent /,'')} <small>{n(c.pending)}</small></Link>)}
 </nav>}
-{heading&&<p className={s.section}>{shown>0?n(shown)+' à valider · les plus importantes d’abord':'Tout est traité'}</p>}
+{heading&&<p className={s.section}>{shown>0?n(shown)+' to approve · most important first':'All done'}</p>}
 {items.length?<div className={s.decisions}>{items.map(a=><Decision key={a.id} a={a} compact/>)}</div>
-:<div className={s.card+' '+s.empty}><Inbox/>Aucune action en attente. Les agents vous préviendront dès qu’une facture ou une relance est prête.</div>}
-{more&&items.length<shown&&<Link href={more} replace className={s.btn+' '+s.full}><ChevronDown/>Voir les {n(Math.min(20,shown)-items.length)} suivantes</Link>}
+:<div className={s.card+' '+s.empty}><Inbox/>No pending actions. The agents will let you know as soon as an invoice or a follow-up is ready.</div>}
+{more&&items.length<shown&&<Link href={more} replace className={s.btn+' '+s.full}><ChevronDown/>Show {n(Math.min(20,shown)-items.length)} more</Link>}
 </div>}

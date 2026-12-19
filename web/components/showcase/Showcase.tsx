@@ -12,19 +12,19 @@ type Step={key:string,title:string,Icon:typeof Sun,tab:string,hash?:string,job:b
 const plural=(v:number,w:string)=>n(v)+' '+w+(v>1?'s':'')
 // Cinq étapes : chacune pilote l'app dans le téléphone (onglet, intervention) et dit ce que le technicien y gagne.
 const STEPS:Step[]=[
-{key:'jour',title:'Ma journée',Icon:Sun,tab:'jour',job:true,
- benefit:t=>'En ouvrant l’app, '+t.first+' voit sa prochaine intervention en grand : adresse, machine, contrat, pièce, et le contact à appeler. Plus besoin d’appeler le bureau pour savoir où aller.',
- proof:t=>t.pannes>=3?'Alerte sur '+t.client+' : '+plural(t.pannes,'dépannage')+' en 6 mois sur cette machine.':null},
-{key:'brief',title:'Le brief audio',Icon:Headphones,tab:'jour',hash:'brief',job:true,
- benefit:t=>'Au volant, '+t.first+' écoute son brief sans toucher l’écran : historique de la machine, garantie, points d’attention. Il arrive en sachant déjà quoi chercher.'},
-{key:'bon',title:'Le bon dicté ou photo',Icon:Mic,tab:'bon',job:true,
- benefit:()=>'Il raconte sa visite comme à un collègue ou photographie la plaque : l’IA remplit le bon, la facture, la garantie et chiffre le devis. Plus aucune ressaisie le soir.'},
-{key:'pieces',title:'Mes pièces',Icon:Package,tab:'pieces',job:false,
- benefit:()=>'Avant de partir, il sait ce qui manque dans son camion et où le trouver : magasin de l’agence ou camion d’un collègue. Moins de deuxième passage.',
- proof:t=>t.parts?plural(t.missing,'pièce')+' à récupérer sur '+plural(t.parts,'pièce')+' attendue'+(t.parts>1?'s':'')+' cette semaine.':null},
-{key:'messages',title:'Les messages automatiques',Icon:Mail,tab:'moi',hash:'messages',job:false,
- benefit:()=>'Le compte rendu part au client par e-mail, la relance du devis est prête à J+2, le client suit l’arrivée en direct. Le bureau valide, le technicien n’écrit rien.',
- proof:t=>t.suivi?plural(t.suivi,'appel')+' « il arrive quand ? » reçus par le bureau '+(t.site==='idf'?'de Paris':'de Lyon')+' en 12 mois.':null},
+{key:'jour',title:'My day',Icon:Sun,tab:'jour',job:true,
+ benefit:t=>'On opening the app, '+t.first+' sees the next job up front: address, machine, contract, part, and who to call. No more calling the office to know where to go.',
+ proof:t=>t.pannes>=3?'Alert on '+t.client+': '+plural(t.pannes,'breakdown call')+' in 6 months on this machine.':null},
+{key:'brief',title:'The audio brief',Icon:Headphones,tab:'jour',hash:'brief',job:true,
+ benefit:t=>'At the wheel, '+t.first+' listens to the brief without touching the screen: machine history, warranty, things to watch. They arrive already knowing what to look for.'},
+{key:'bon',title:'Dictated or photo job sheet',Icon:Mic,tab:'bon',job:true,
+ benefit:()=>'They describe the visit as they would to a colleague, or photograph the rating plate: AI fills in the job sheet, invoice and warranty and prices the quote. No more re-typing in the evening.'},
+{key:'pieces',title:'My parts',Icon:Package,tab:'pieces',job:false,
+ benefit:()=>'Before leaving, they know what is missing from the van and where to find it: the branch store or a colleague’s van. Fewer return visits.',
+ proof:t=>t.parts?plural(t.missing,'part')+' to pick up out of '+plural(t.parts,'part')+' expected this week.':null},
+{key:'messages',title:'Automatic messages',Icon:Mail,tab:'moi',hash:'messages',job:false,
+ benefit:()=>'The report goes to the customer by email, the quote follow-up is ready at D+2, and the customer tracks the arrival live. The office approves; the technician writes nothing.',
+ proof:t=>t.suivi?plural(t.suivi,'“when will they arrive?” call')+' received by the '+(t.site==='idf'?'Paris':'Lyon')+' office in 12 months.':null},
 ]
 const urlOf=(t:ShowTech,st:Step)=>'/m/tech/'+encodeURIComponent(t.id)+'?tab='+st.tab+'&day='+t.day+(st.job?'&job='+encodeURIComponent(t.planned_id):'')+(st.hash?'#'+st.hash:'')
 
@@ -64,10 +64,10 @@ const cur=STEPS[step],proof=cur.proof?.(t)
 return <div className={s.wrap}>
 <section className={s.side}>
 <header className={s.brand}><Logo size={30} site={t.site==='lyon'?'lyon':'idf'}/><span>BRÉVANE <small style={{fontSize:'.55em',color:'var(--ai-ink)'}}>Sentinel</small></span></header>
-<h1 className={s.title}>L’app que vos techniciens ouvrent vraiment</h1>
-<p className={s.lead}>Un technicien n’a pas d’ordinateur. Tout ce dont il a besoin tient dans sa poche, sur les vraies données de Brévane.</p>
+<h1 className={s.title}>The app your technicians actually open</h1>
+<p className={s.lead}>A technician has no computer. Everything they need fits in their pocket, on Brévane’s real data.</p>
 
-{techs.length>1&&<div className={s.who} role="radiogroup" aria-label="Technicien affiché">
+{techs.length>1&&<div className={s.who} role="radiogroup" aria-label="Technician shown">
 {techs.map((x,i)=><button key={x.id} type="button" role="radio" aria-checked={i===who} onClick={()=>go(step,i)}>
 <b>{x.first}</b><small>{siteName(x.site)}</small></button>)}
 </div>}
@@ -82,22 +82,22 @@ return <div className={s.wrap}>
 </button></li>)}
 </ol>
 
-<div className={s.viewSwitch} role="group" aria-label="Version téléphone">
-<button type="button" aria-pressed="true" title="L’app dans un téléphone 2.5D, avec le parcours guidé"><Box aria-hidden/>2.5D</button>
-<button type="button" title="L’app complète dans le navigateur" onClick={()=>{setView('full');const l=frame.current?.contentWindow?.location;location.href=l&&l.pathname.startsWith('/m')?l.pathname+l.search+l.hash:urlOf(t,cur)}}><Maximize2 aria-hidden/>Complète</button>
+<div className={s.viewSwitch} role="group" aria-label="Phone view">
+<button type="button" aria-pressed="true" title="The app in a 2.5D phone, with the guided tour"><Box aria-hidden/>2.5D</button>
+<button type="button" title="The full app in the browser" onClick={()=>{setView('full');const l=frame.current?.contentWindow?.location;location.href=l&&l.pathname.startsWith('/m')?l.pathname+l.search+l.hash:urlOf(t,cur)}}><Maximize2 aria-hidden/>Full</button>
 </div>
-<nav className={s.links} aria-label="Aller plus loin"><Link href={'/terrain/'+encodeURIComponent(t.id)}><Monitor aria-hidden/>Interface ordinateur de {t.first}</Link></nav>
+<nav className={s.links} aria-label="Go further"><Link href={'/terrain/'+encodeURIComponent(t.id)}><Monitor aria-hidden/>{t.first}’s desktop view</Link></nav>
 </section>
 
 <div className={s.stage}>
 <div className={s.device}>
 <div className={s.screen} ref={screen}>
 <div className={s.status} aria-hidden><span className={s.island}/></div>
-<iframe ref={frame} className={s.iframe} src={urlOf(techs[startTech]??t,STEPS[start]??STEPS[0])} title={'Application de '+t.name} onLoad={synced}/>
+<iframe ref={frame} className={s.iframe} src={urlOf(techs[startTech]??t,STEPS[start]??STEPS[0])} title={t.name+'’s app'} onLoad={synced}/>
 <div className={s.home} aria-hidden><span/></div>
-<div className={s.loader} data-on={loading} aria-hidden={!loading}><Logo size={44} mode="busy"/><span>Ouverture de l’app…</span></div>
+<div className={s.loader} data-on={loading} aria-hidden={!loading}><Logo size={44} mode="busy"/><span>Opening the app…</span></div>
 </div>
 </div>
-<p className={s.caption}>{t.name} · {siteName(t.site)} · application réelle, cliquable</p>
+<p className={s.caption}>{t.name} · {siteName(t.site)} · real, clickable app</p>
 </div>
 </div>}

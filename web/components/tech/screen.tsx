@@ -13,8 +13,8 @@ import {scenario} from '@/lib/queries/technician'
 import {n,siteName} from '@/lib/format'
 import s from '@/app/m/m.module.css'
 const noon=(d:string)=>new Date(d+'T12:00:00Z')
-const weekday=(d:string)=>noon(d).toLocaleDateString('fr-FR',{weekday:'short',timeZone:'UTC'}).replace('.','')
-const longDay=(d:string)=>noon(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})
+const weekday=(d:string)=>noon(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}).replace('.','')
+const longDay=(d:string)=>noon(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})
 const TABS=['jour','bon','pieces','clients','moi']
 
 // Écrans du technicien (journée, bon, pièces, clients, moi), partagés par l'app (/m/tech/<id>)
@@ -29,32 +29,32 @@ const [list,example]=await Promise.all([dayJobs(id,day),scenario()])
 const job=p.job?list.find(j=>j.planned_id===p.job):undefined
 const url=(t:string,extra='',d=day)=>base+'?tab='+t+'&day='+d+extra
 const tabs:Tab[]=[
-{key:'jour',label:'Aujourd’hui',Icon:Sun,href:url('jour')},
-{key:'pieces',label:'Pièces',Icon:Package,href:url('pieces')},
-{key:'bon',label:'Bon',Icon:Mic,href:url('bon',job?'&job='+job.planned_id:''),center:true},
-{key:'clients',label:'Clients',Icon:Users,href:url('clients')},
-{key:'moi',label:'Moi',Icon:UserRound,href:url('moi')}]
+{key:'jour',label:'Today',Icon:Sun,href:url('jour')},
+{key:'pieces',label:'Parts',Icon:Package,href:url('pieces')},
+{key:'bon',label:'Job sheet',Icon:Mic,href:url('bon',job?'&job='+job.planned_id:''),center:true},
+{key:'clients',label:'Customers',Icon:Users,href:url('clients')},
+{key:'moi',label:'Me',Icon:UserRound,href:url('moi')}]
 const first=tech.full_name.split(' ')[0]
-const days=<nav className={s.days} aria-label="Jour">{DAYS.map(d=><Link key={d} href={base+'?tab='+tab+'&day='+d} replace className={s.day} aria-current={d===day?'date':undefined}><small>{weekday(d)}</small><b>{noon(d).getUTCDate()}</b><small>{counts[d]?n(counts[d])+' interv.':'libre'}</small></Link>)}</nav>
+const days=<nav className={s.days} aria-label="Day">{DAYS.map(d=><Link key={d} href={base+'?tab='+tab+'&day='+d} replace className={s.day} aria-current={d===day?'date':undefined}><small>{weekday(d)}</small><b>{noon(d).getUTCDate()}</b><small>{counts[d]?n(counts[d])+' jobs':'free'}</small></Link>)}</nav>
 let body:React.ReactNode,title='',subtitle=tech.full_name
 if(tab==='jour'){
 const hero=job||list[0]
 const [rep,needs,who]=await Promise.all([repeats(list.map(j=>j.equipment_id)),hero?.expected_part_ref?partsNeeded(id):Promise.resolve([]),contact(hero?.client_id)])
-title='Bonjour '+first;subtitle=longDay(day)+' · '+siteName(tech.site)
+title='Hello '+first;subtitle=longDay(day)+' · '+siteName(tech.site)
 body=<div className={s.stack}>{days}<Today jobs={list} hero={hero} repeats={rep} need={needs.find(x=>x.planned_id===hero?.planned_id)} contact={who} href={pl=>url('jour','&job='+pl)} partsHref={url('pieces')}/></div>}
 else if(tab==='bon'){
-title='Mon bon'
+title='My job sheet'
 body=job?<div className={s.stack}>
-<Link href={url('bon')} className={s.btnGhost} style={{alignSelf:'flex-start',minHeight:44,padding:'0 6px'}}><ChevronLeft/>Changer d’intervention</Link>
-<p className={s.lead}><b>{job.client_name}</b> · {hhmm(job.slot_start)} – {hhmm(job.slot_end)}. Racontez la visite comme à un collègue : l’IA remplit le bon.</p>
+<Link href={url('bon')} className={s.btnGhost} style={{alignSelf:'flex-start',minHeight:44,padding:'0 6px'}}><ChevronLeft/>Change job</Link>
+<p className={s.lead}><b>{job.client_name}</b> · {hhmm(job.slot_start)} – {hhmm(job.slot_end)}. Describe the visit as you would to a colleague: AI fills in the job sheet.</p>
 <Dictate job={job} tech={id} techName={tech.full_name} demo={job.planned_id===example.planned_id} back={url('jour','&job='+job.planned_id)}/>
 </div>
-:<div className={s.stack}>{days}<p className={s.section}>Pour quelle intervention ?</p>
-{list.length?list.map(j=><JobCard key={j.planned_id} j={j} href={url('bon','&job='+j.planned_id)}/>):<div className={s.card+' '+s.empty}><CalendarX2/>Aucune intervention ce jour-là.</div>}</div>}
+:<div className={s.stack}>{days}<p className={s.section}>Which job?</p>
+{list.length?list.map(j=><JobCard key={j.planned_id} j={j} href={url('bon','&job='+j.planned_id)}/>):<div className={s.card+' '+s.empty}><CalendarX2/>No jobs that day.</div>}</div>}
 else if(tab==='pieces'){
 const [needs,stock]=await Promise.all([partsNeeded(id),vanStock(id)])
-title='Mes pièces';subtitle='Camion de '+first+' · '+siteName(tech.site)
+title='My parts';subtitle=first+'’s van · '+siteName(tech.site)
 body=<Pieces needs={needs} stock={stock} jobHref={(d,pl)=>url('jour','&job='+pl,d)}/>}
-else if(tab==='clients'){title='Clients';body=<Clients base={url('clients')} q={p.q||''} id={p.client} site={tech.site}/>}
-else{title='Moi';body=<MoiTech tech={tech} d={await meStats(id)} bonHref={url('bon')}/>}
+else if(tab==='clients'){title='Customers';body=<Clients base={url('clients')} q={p.q||''} id={p.client} site={tech.site}/>}
+else{title='Me';body=<MoiTech tech={tech} d={await meStats(id)} bonHref={url('bon')}/>}
 return {tech,tab,tabs,title,subtitle,body,initials:(tech.initials||first.slice(0,2)) as string}}

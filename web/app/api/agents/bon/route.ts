@@ -13,9 +13,9 @@ function sniff(buf: Buffer): ImageInput['media_type'] | null {
 
 function toPhoto(buf: Buffer | null): ImageInput | { error: string } | null {
   if (!buf || !buf.length) return null
-  if (buf.length > MAX_PHOTO) return { error: 'Photo trop lourde (1,5 Mo maximum).' }
+  if (buf.length > MAX_PHOTO) return { error: 'Photo too large (1.5 MB max).' }
   const media_type = sniff(buf)
-  if (!media_type) return { error: 'Format de photo non pris en charge (JPEG, PNG ou WebP).' }
+  if (!media_type) return { error: 'Unsupported photo format (JPEG, PNG or WebP).' }
   return { media_type, data: buf.toString('base64') }
 }
 
@@ -43,9 +43,9 @@ export async function POST(req: Request) {
   if (!text.trim() && !(photo && hasLlm())) {
     return Response.json(
       {
-        error: hasAudio ? "La transcription se fait dans le navigateur : envoie le texte reconnu (ou écris ton bon)."
-          : photo ? "La photo seule ne suffit pas sans le modèle IA : ajoute quelques mots sur la panne et le travail."
-          : 'Rien à analyser : dicte, écris ton bon ou ajoute une photo.',
+        error: hasAudio ? "Transcription happens in the browser: send the recognised text (or type your report)."
+          : photo ? "A photo alone isn't enough without the AI model: add a few words about the fault and the work done."
+          : 'Nothing to analyse: dictate, type your report or add a photo.',
       },
       { status: hasAudio ? 422 : 400 },
     )
@@ -53,6 +53,6 @@ export async function POST(req: Request) {
   try {
     return Response.json(await analyseBon({ text, planned_id, technician_id, photo }))
   } catch (e) {
-    return Response.json({ error: "L'analyse du bon a échoué.", detail: e instanceof Error ? e.message : String(e) }, { status: 500 })
+    return Response.json({ error: "Report analysis failed.", detail: e instanceof Error ? e.message : String(e) }, { status: 500 })
   }
 }

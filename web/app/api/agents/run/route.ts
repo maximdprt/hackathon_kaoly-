@@ -10,6 +10,6 @@ export async function POST(req: Request) {
   try {
     return Response.json(await runAgents(agents, site, limit))
   } catch (e) {
-    return Response.json({ error: "L'analyse a échoué.", detail: e instanceof Error ? e.message : String(e) }, { status: 500 })
+    return Response.json({ error: "Analysis failed.", detail: e instanceof Error ? e.message : String(e) }, { status: 500 })
   }
 }

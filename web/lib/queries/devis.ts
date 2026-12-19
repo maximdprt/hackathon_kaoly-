@@ -3,19 +3,19 @@ import {sql} from '../db'
 import {actions} from './actions'
 
 export const devisQueries={
-summary:`-- Devis en jeu au 1er décembre 2026
+summary:`-- Quotes at stake on 1 December 2026
 select status,count(*),sum(amount_ht) montant_ht,
   avg(date '2026-12-01'-coalesce(sent_on,requested_on)) attente_j
 from brevane.quotes
 where status in ('a_envoyer','en_attente')
-   or (status='sans_reponse' and sent_on>date '2026-12-01'-182)   -- sans réponse depuis moins de 6 mois
+   or (status='sans_reponse' and sent_on>date '2026-12-01'-182)   -- no reply for less than 6 months
 group by status`,
-delay:`-- Délai de traitement (demande → envoi), devis envoyés sur 12 mois
+delay:`-- Processing time (request → sent), quotes sent over 12 months
 select avg(sent_on-requested_on) delai_j,
   avg((status='accepte')::int) filter(where sent_on-requested_on<=2) accept_rapide,
   avg((status='accepte')::int) filter(where sent_on-requested_on>7)  accept_lent
 from brevane.quotes where sent_on>date '2026-12-01'-365 and sent_on<=date '2026-12-01' and status in ('accepte','refuse','sans_reponse')`,
-list:`-- Liste triée : à envoyer d'abord, puis par montant
+list:`-- Sorted list: to send first, then by amount
 select q.*,c.name from brevane.quotes q left join brevane.clients c using(client_id) where ... order by statut, amount_ht desc`,
 }
 

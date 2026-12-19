@@ -17,14 +17,14 @@ else setReady(true)},[change,router,only])
 const go=(path:string)=>{setSpace(path.startsWith('/m/tech/')?'tech':'admin');localStorage.sentinelProfile=path;router.push(path)}
 if(!ready)return null
 return <div className={s.welcome+' '+s.enter}>
-<div><h2>Qui êtes-vous ?</h2></div>
-<p>Choisi une fois, retenu sur ce téléphone. Mêmes données que le CRM.</p>
+<div><h2>Who are you?</h2></div>
+<p>Choose once, remembered on this phone. Same data as the CRM.</p>
 <div className="grid gap-3">
 <div>
-<button className={s.role} aria-expanded={open} onClick={()=>setOpen(!open)}><span className={s.roleIcon}><Wrench/></span><span className={s.grow}><b>Technicien</b><small className="text-muted">Ma journée, fiches d’intervention, bon dicté</small></span><ChevronRight size={20} className="text-[var(--faint)]!"/></button>
+<button className={s.role} aria-expanded={open} onClick={()=>setOpen(!open)}><span className={s.roleIcon}><Wrench/></span><span className={s.grow}><b>Technician</b><small className="text-muted">My day, job sheets, dictated reports</small></span><ChevronRight size={20} className="text-[var(--faint)]!"/></button>
 {open&&<div className={s.techs+' '+s.enter} role="list">{team.map(t=><button key={t.technician_id} role="listitem" onClick={()=>go('/m/tech/'+encodeURIComponent(t.technician_id))}>
 <span className={s.avatar} aria-hidden>{t.initials||t.full_name.slice(0,2)}</span>{t.full_name}<small>{sites[t.site]}</small></button>)}</div>}
 </div>
-{only!=='tech'&&<button className={s.role} onClick={()=>{setSpace('admin');const h=adminHome();if(h==='/m/admin')go(h);else router.push(h)}}><span className={s.roleIcon}><LineChart/></span><span className={s.grow}><b>Admin</b><small className="text-muted">Impact, actions à valider, clients</small></span><ChevronRight size={20} className="text-[var(--faint)]!"/></button>}
+{only!=='tech'&&<button className={s.role} onClick={()=>{setSpace('admin');const h=adminHome();if(h==='/m/admin')go(h);else router.push(h)}}><span className={s.roleIcon}><LineChart/></span><span className={s.grow}><b>Admin</b><small className="text-muted">Impact, actions to approve, clients</small></span><ChevronRight size={20} className="text-[var(--faint)]!"/></button>}
 </div>
 </div>}

@@ -5,8 +5,8 @@ provider:'Agence sentinel',
 client:'Brévane Froid & Cuisine SAS',
 ceo:'Marion',
 administrator:'Maître Claire Dorval',
-procedureSince:'14 octobre 2026',
-planDeadline:'30 juin 2027',
+procedureSince:'14 October 2026',
+planDeadline:'30 June 2027',
 // Au-delà de ce montant, tout investissement exige l'accord de l'administratrice judiciaire
 threshold:10000,
 }
