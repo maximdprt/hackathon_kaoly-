@@ -31,7 +31,9 @@ const COSTS:[string,string,number][]=[
 
 export default async function Pitch(){
   const d=await pitchData(),g=d.groupe
-  const costYear=COSTS.reduce((t,c)=>t+c[2],0)
+  // Un seul abonnement : notre coût complet (palier Pilotage, business-plan.md § 8.3) ÷ techniciens ÷ (1 − 70 % de marge visée), arrondi à l'euro supérieur.
+ const perTech=Math.ceil(v('pilotage_cost_month')/d.volumes.team/(1-0.7)),monthly=perTech*d.volumes.team,roi=v('pilotage_value_central')/(monthly*12+v('pilotage_setup'))
+ const costYear=COSTS.reduce((t,c)=>t+c[2],0)
   const roadmap=[
     {when:'6 months',what:'Brévane live',figure:`${en(d.volumes.team)} technicians`,sub:'Lyon, then Paris'},
     {when:'1 year',what:`${v('plan_2027_clients')} clients`,figure:eur(v('plan_2027_arr'))+' ARR',sub:'refrigeration, France'},
@@ -55,17 +57,15 @@ export default async function Pitch(){
       </>},
 
     {title:'Business model',seconds:30,
-      say:`MAXIM: "Our model is a monthly subscription, per company, three tiers. Terrain, ${eur(v('terrain_price_month'))}: the technician app. Pilotage, ${eur(v('pilotage_price_month'))}: plus the agents. That's the one we recommend to Brévane. Croissance: plus ten percent of new money only. One forecast for Brévane, our central case: ${eur(v('value_central'))} of extra profit in year one. That's a third of the one million they need. And zero hires, zero job cuts: Sentinel supports the technicians and the office, it replaces nobody."`,
+      say:`MAXIM: "One subscription, priced per technician: ${eur(perTech)} per technician per month, everything included: the technician app, the six agents, SMS, support. For Brévane's ${en(d.volumes.team)} technicians that's ${eur(monthly)} a month, plus a one-time set-up of ${eur(v('pilotage_setup'))}, under the court's ten-thousand-euro cap. How we priced it: our real cost to run Brévane is ${eur(v('pilotage_cost_month'))} a month, we divide by the technicians and keep a seventy percent software margin. And Brévane gets back ${eur(v('pilotage_value_central'))} of profit in year one, about ${en(roi,1)} times what it pays. Zero hires, zero job cuts."`,
       body:<>
-        <div className={s.head}><h1 className={s.title}>Subscription. Zero hires, zero job cuts.</h1><Mark/></div>
-        <div className={s.tiers}>
-          <div className={s.tierBox}><span>Terrain</span><strong>{eur(v('terrain_price_month'))}<small> /month</small></strong><small>technician app</small></div>
-          <div className={`${s.tierBox} ${s.on}`}><span>Pilotage · for Brévane</span><strong>{eur(v('pilotage_price_month'))}<small> /month</small></strong><small>+ AI agents</small></div>
-          <div className={s.tierBox}><span>Croissance</span><strong>{eur(v('croissance_price_month'))}<small> /month</small></strong><small>+ 10% of new money</small></div>
+        <div className={s.head}><h1 className={s.title}>One subscription. Zero hires, zero job cuts.</h1><Mark/></div>
+        <div className={s.tiers} style={{gridTemplateColumns:'1fr'}}>
+          <div className={`${s.tierBox} ${s.on}`}><span>Sentinel · everything included</span><strong>{eur(perTech)}<small> /technician /month</small></strong><small>technician app · 6 AI agents · SMS · support — for Brévane: {eur(monthly)}/month ({en(d.volumes.team)} technicians) + {eur(v('pilotage_setup'))} set-up</small></div>
         </div>
         <div className={s.keys}>
-          <div className={s.key}><strong className={s.gain}>+{eur(v('value_central'))}</strong><span>Profit for Brévane, year 1</span><small>central case</small></div>
-          <div className={s.key}><strong>{pct(v('target_share_central'))}</strong><span>of the €1M target</span><small>safeguard plan</small></div>
+          <div className={s.key}><strong className={s.gain}>+{eur(v('pilotage_value_central'))}</strong><span>Profit for Brévane, year 1</span><small>central case</small></div>
+          <div className={s.key}><strong>{en(roi,1)}×</strong><span>what Brévane pays</span><small>year 1, set-up included</small></div>
           <div className={s.key}><strong>0</strong><span>Hires · job cuts</span><small>{en(d.volumes.team)} technicians supported</small></div>
         </div>
       </>},
