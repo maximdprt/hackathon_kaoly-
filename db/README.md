@@ -1,4 +1,4 @@
-# Copie de la base Brévane OS (Supabase Postgres, schéma `brevane`)
+# Copie de la base Sentinel (Supabase Postgres, schéma `brevane`)
 
 Demandé par les organisateurs : une copie publique de la base hébergée, pour lire le schéma et les données.
 

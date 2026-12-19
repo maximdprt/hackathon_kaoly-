@@ -62,7 +62,7 @@ Ce qu'ils disent / ce que les données montrent :
 - « On facture tout ce qu'on fait » (PDG) → Lyon oublie 10,5 %.
 - « DSO de 50 jours » → 67 jours.
 
-## 5. Le produit décidé : Brévane OS
+## 5. Le produit décidé : Sentinel
 
 Un seul outil qui remplace les deux CRM, les deux facturations, le papier, WhatsApp et les boîtes partagées. **Il se remplit tout seul** : des agents IA préparent chaque action, un salarié de Brévane la valide d'un clic. **Aucun poste remplacé** : on rend des heures perdues en ressaisie, en recherche et en relances.
 

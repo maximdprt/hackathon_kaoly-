@@ -1,6 +1,6 @@
-# Architecture de Brévane OS
+# Architecture de Sentinel
 
-Ce document explique comment Brévane OS est construit, pourquoi chaque choix technique a été fait, et comment on vérifie ce que produit l'IA. Le schéma visuel est dans [`orchestration.svg`](orchestration.svg) et dans la section 6 du [README](../README.md#6-schéma-dorchestration-ia). Pas de prompts bruts ici : les règles qui comptent sont dans le code (`web/lib/agents/`).
+Ce document explique comment Sentinel est construit, pourquoi chaque choix technique a été fait, et comment on vérifie ce que produit l'IA. Le schéma visuel est dans [`orchestration.svg`](orchestration.svg) et dans la section 6 du [README](../README.md#6-schéma-dorchestration-ia). Pas de prompts bruts ici : les règles qui comptent sont dans le code (`web/lib/agents/`).
 
 ---
 
@@ -22,7 +22,7 @@ Supabase Postgres · schéma brevane · 18 tables · 321 786 lignes
        brevane.agent_actions  (en_attente → validee | ignoree, decided_by, decided_at)
          │
          ▼
-       Brévane OS · Next.js 16 sur Vercel (région cdg1, Paris)
+       Sentinel · Next.js 16 sur Vercel (région cdg1, Paris)
        Marion (cockpit) · Sandrine (cash, validations) · Manon (téléphone de terrain)
 ```
 

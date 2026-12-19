@@ -25,7 +25,7 @@ const [name,title]=roles[role]
 const active=(href:string)=>href==='/'?path==='/':path===href||path.startsWith(href+'/')
 return <>
 <aside className={open?'show':''} aria-label="Navigation principale">
-<div className="brand"><span className="logo"><Snowflake size={19}/></span>Brévane <span>OS</span><button className="mobile" onClick={()=>set(false)} aria-label="Fermer le menu"><X size={18}/></button></div>
+<div className="brand"><span className="logo"><Snowflake size={19}/></span>Sentinel<button className="mobile" onClick={()=>set(false)} aria-label="Fermer le menu"><X size={18}/></button></div>
 <nav>{groups.map(([group,links])=><div className="nav-group" key={group}><small>{group}</small>{links.map(([href,label,Icon])=><Link key={href} href={href+(unscoped.includes(href)?'':suffix)} className={active(href)?'active':''} aria-current={active(href)?'page':undefined}><Icon size={18} strokeWidth={1.75}/>{label}</Link>)}</div>)}</nav>
 <div className="profile"><span className="avatar" aria-hidden>{name[0]}</span><span className="who"><strong>{name}</strong><small>{title}</small></span><ChevronsUpDown size={16}/>
 <select aria-label="Changer de rôle de démonstration" value={role} onChange={e=>{const r=e.target.value as Role;localStorage.role=r;change(r);router.push(roles[r][2]+(r==='Technicien'?'':suffix))}}>{Object.entries(roles).map(([k,[n,t]])=><option key={k} value={k}>{n} · {t}</option>)}</select></div>

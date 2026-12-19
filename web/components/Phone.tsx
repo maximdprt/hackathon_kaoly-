@@ -41,7 +41,7 @@ export default function Phone({team,example,split=false,initial=[],onSent}:{team
   const visible=list.filter(j=>!split||j.planned_id===example.planned_id)
   const canBack=!!job||(!!person&&!split)
 
-  let title=<b>Brévane OS</b>,sub='Ton planning, tes bons',avatar=<span className={s.avatar}><Snowflake/></span>
+  let title=<b>Sentinel</b>,sub='Ton planning, tes bons',avatar=<span className={s.avatar}><Snowflake/></span>
   if(person&&!job){title=<b>{person.full_name}</b>;sub='Technicien · '+siteName(person.site);avatar=<span className={s.avatar+' '+s.avatarSoft}>{initials(person.full_name)}</span>}
   if(job&&!editing){title=<b>{job.client_name}</b>;sub=hhmm(job.slot_start)+' – '+hhmm(job.slot_end)+' · '+label(VISIT_TYPE,job.visit_type)}
   if(job&&editing){title=<b>Assistant Brévane</b>;sub='Bon de '+job.client_name;avatar=<span className={s.avatar}>B</span>}

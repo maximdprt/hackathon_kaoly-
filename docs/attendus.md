@@ -9,7 +9,7 @@
 | Lien de l'app en ligne | à remplir : https://brevane-os.vercel.app |
 | Repo GitHub public | à remplir : https://github.com/maximdprt/hackathon_kaoly- |
 | Vidéo de démo ou présentation | **à produire** (≈ 2 min, lien public sans demande d'accès) |
-| Nom du projet | à remplir : Brévane OS |
+| Nom du projet | à remplir : Sentinel |
 | Description très courte | à remplir (voir README, une phrase) |
 | Schéma d'architecture IA | à téléverser : `docs/orchestration.svg` (+ PNG) |
 Équipe 2/2 et check-in faits (11:37). Ressources sponsors : rien de partagé.

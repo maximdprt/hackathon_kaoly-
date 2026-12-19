@@ -8,7 +8,7 @@ import {queries,type Query} from '@/lib/queries'
 import {pitchData,pitchFacts as f} from '@/lib/queries/pitch'
 
 export const dynamic='force-dynamic'
-export const metadata={title:'Pitch · Brévane OS'}
+export const metadata={title:'Pitch · Sentinel'}
 
 // Montants arrondis lisibles de loin : 1,94 M€, 549 k€.
 const big=(v:unknown)=>{const x=Number(v);return x>=1e6?n(x/1e6,2)+' M€':x>=1e4?n(x/1e3,0)+' k€':euro(x)}
@@ -65,11 +65,11 @@ export default async function Pitch(){
       </>},
 
     {title:'La solution',seconds:25,
-      say:`Brévane OS remplace les deux CRM, les deux facturations, le papier et WhatsApp par un seul outil qui se remplit tout seul. Trois moteurs : le bon vocal, le chasseur de cash, le radar clients. Les agents préparent, un salarié de Brévane valide d'un clic. Chez Brévane, une intervention se termine désormais quand elle est prête à être facturée.`,
+      say:`Sentinel remplace les deux CRM, les deux facturations, le papier et WhatsApp par un seul outil qui se remplit tout seul. Trois moteurs : le bon vocal, le chasseur de cash, le radar clients. Les agents préparent, un salarié de Brévane valide d'un clic. Chez Brévane, une intervention se termine désormais quand elle est prête à être facturée.`,
       sources:sources(['unbilled','gas']),
       body:<>
         <h1 className={s.title}>Chez Brévane, une intervention se termine quand elle est prête à être facturée.</h1>
-        <p className={s.lead}><b>Brévane OS</b> : un seul outil pour Paris et Lyon, rempli par des agents IA à partir de ce que le technicien dicte.</p>
+        <p className={s.lead}><b>Sentinel</b> : un seul outil pour Paris et Lyon, rempli par des agents IA à partir de ce que le technicien dicte.</p>
         <div className={`${s.engines} ${s.push}`}>
           <div className={s.engine}><Mic aria-hidden/><h3>Le bon vocal</h3><p>Le technicien dicte en français dans son camion. Le bon se remplit : machine, pièces, garantie, facture du jour.</p><strong>{n(v.visits)} interventions terminées par an</strong></div>
           <div className={s.engine}><Wallet aria-hidden/><h3>Le chasseur de cash</h3><p>Facture oubliée, garantie à réclamer, impayé à relancer, contrat à renouveler : chaque action arrive prête à valider.</p><strong>{n(g.unbilled_count)} factures à préparer</strong></div>

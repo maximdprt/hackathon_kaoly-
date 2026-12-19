@@ -1,4 +1,4 @@
-# Brévane OS — Brévane 2.0
+# Sentinel — Brévane 2.0
 
 > **En une phrase :** chez Brévane, une intervention se termine désormais quand elle est prête à être facturée. Le technicien dicte son bon, des agents IA préparent la facture, la réclamation de garantie, la relance ou le renouvellement, et un salarié valide d'un clic.
 
@@ -13,7 +13,7 @@
 
 > **Accès jury : aucun identifiant.** L'app s'ouvre directement. En bas de la barre latérale, un sélecteur change de rôle : **Marion · PDG** (cockpit), **Sandrine · Bureau** (cash et validations), **Technicien** (téléphone de terrain). Pour voir toute la boucle sur un seul écran : **[/demo](https://brevane-os.vercel.app/demo)**.
 
-![Schéma d'orchestration IA de Brévane OS](docs/orchestration.svg)
+![Schéma d'orchestration IA de Sentinel](docs/orchestration.svg)
 
 ---
 
@@ -45,7 +45,7 @@
 
 ---
 
-## 2. Ce qu'on a construit : Brévane OS
+## 2. Ce qu'on a construit : Sentinel
 
 Un seul outil pour Paris et Lyon, branché sur une base unifiée, qui **se remplit tout seul**. Les agents préparent, un humain décide. Rien n'est envoyé à l'extérieur sans validation.
 
@@ -73,7 +73,7 @@ Ouvrir **[https://brevane-os.vercel.app/demo](https://brevane-os.vercel.app/demo
 
 ## 4. L'offre commerciale : ce que Marion signe
 
-Nous jouons une agence IA qui vend Brévane OS à Brévane. Le détail et nos hypothèses de coût sont affichés sur **[/offre](https://brevane-os.vercel.app/offre)**.
+Nous jouons une agence IA qui vend Sentinel à Brévane. Le détail et nos hypothèses de coût sont affichés sur **[/offre](https://brevane-os.vercel.app/offre)**.
 
 | | Prix | Pourquoi ce montant |
 |---|---:|---|
@@ -100,7 +100,7 @@ Nous jouons une agence IA qui vend Brévane OS à Brévane. Le détail et nos hy
             ├─ web/lib/queries/*                    lectures serveur (cockpit, cash, clients, technicien, offre)
             └─ web/lib/agents/*                     6 agents d'analyse + agent bon vocal + rédaction
                └─ brevane.agent_actions             actions en attente, décision humaine
-                  └─ Next.js 16 sur Vercel (cdg1)   Brévane OS
+                  └─ Next.js 16 sur Vercel (cdg1)   Sentinel
 ```
 
 - **Front et serveur** : Next.js 16 (App Router, Server Components, server actions), Tailwind 4, Lucide, IBM Plex Sans. Hébergé sur Vercel, région Paris.
@@ -115,11 +115,11 @@ Explication détaillée des choix et de la vérification de l'IA : **[`docs/arch
 
 ## 6. Schéma d'orchestration IA
 
-Deux parties : comment on a construit Brévane OS avec des agents en une journée, et comment le produit fait tourner ses agents en production. Même contenu en image : [`docs/orchestration.svg`](docs/orchestration.svg).
+Deux parties : comment on a construit Sentinel avec des agents en une journée, et comment le produit fait tourner ses agents en production. Même contenu en image : [`docs/orchestration.svg`](docs/orchestration.svg).
 
 ```mermaid
 flowchart TB
-    subgraph BUILD["1 · Comment on a construit Brévane OS"]
+    subgraph BUILD["1 · Comment on a construit Sentinel"]
         direction TB
         H["Maxim et Corentin<br/>choix du produit, arbitrages, pitch"]
         CC["Claude Code · orchestrateur<br/>spec, données, agents, commits"]
@@ -172,7 +172,7 @@ flowchart TB
         TECH["Manon dicte son bon<br/>Web Speech fr-FR ou texte"]
         R6["Table agent_actions<br/>actions en attente, source et montant"]
         R7["Validation humaine<br/>Marion ou Sandrine valide, modifie, ignore"]
-        R8["Brévane OS<br/>cockpit, cash, clients, technicien"]
+        R8["Sentinel<br/>cockpit, cash, clients, technicien"]
 
         R1 --> R2 --> R3
         R3 --> R4

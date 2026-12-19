@@ -6,7 +6,7 @@ import {campaigns} from '@/lib/queries/commercial'
 import Campaign,{Targets,Target,money,type Letter} from '@/components/commercial/Campaign'
 import PageHero from '@/components/PageHero'
 
-export const metadata:Metadata={title:'Commercial · Brévane OS'}
+export const metadata:Metadata={title:'Commercial · Sentinel'}
 
 const plural=(v:number,one:string,many:string)=>v>1?many:one
 const perYear=(v:number)=><>{money(v)} <span className="text-[17px] font-medium tracking-normal">HT / an</span></>

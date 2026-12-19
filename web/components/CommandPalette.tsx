@@ -4,7 +4,7 @@ import Link from 'next/link'
 import {useRouter} from 'next/navigation'
 import {useCallback,useEffect,useId,useMemo,useRef,useState} from 'react'
 
-// Recherche globale Brévane OS. Se monte une seule fois (Shell) ; s'ouvre avec Ctrl+K / Cmd+K
+// Recherche globale Sentinel. Se monte une seule fois (Shell) ; s'ouvre avec Ctrl+K / Cmd+K
 // ou via window.dispatchEvent(new Event('open-command-palette')).
 
 type Kind='client'|'invoice'|'equipment'|'intervention'
@@ -165,7 +165,7 @@ export default function CommandPalette(){
 
         {ordered.length===0&&<div className="px-4 py-8 text-center">
           {q.length<MIN
-            ?<><p className="text-[15px] font-medium">Rechercher dans Brévane OS</p>
+            ?<><p className="text-[15px] font-medium">Rechercher dans Sentinel</p>
               <p className="mx-auto mt-1 max-w-[420px] text-[13px] text-[var(--muted)]">Saisissez au moins deux caractères : nom de client, n° de facture (FA2025…), machine (EQ-…) ou bon d'intervention (INT-…).</p></>
             :status==='error'
               ?<><p className="text-[15px] font-medium">Recherche indisponible</p><p className="mt-1 text-[13px] text-[var(--muted)]">La base ne répond pas pour le moment. Réessayez dans un instant.</p></>

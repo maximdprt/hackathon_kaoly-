@@ -8,7 +8,7 @@ import PrintButton from '@/components/contrat/PrintButton'
 import {terms as t} from '@/components/contrat/terms'
 import s from './contrat.module.css'
 
-export const metadata={title:'Projet de contrat · Brévane OS'}
+export const metadata={title:'Projet de contrat · Sentinel'}
 
 // Montants arrondis à l'euro pour le texte du contrat
 const eur=(v:unknown)=>n(v)+' €'
@@ -31,11 +31,11 @@ return <>
 
 <article className={s.sheet}>
 <header className={s.masthead}>
-<div className={s.mark}><i><Snowflake size={15}/></i>Brévane OS</div>
+<div className={s.mark}><i><Snowflake size={15}/></i>Sentinel</div>
 <div className={s.ref}>{t.provider} pour {t.client}<br/>Projet soumis à la signature, non contractuel avant signature<br/>Données arrêtées au {date(REFERENCE_DATE)}</div>
 </header>
 
-<h1 className={s.title}>Proposition commerciale et projet de contrat — Brévane OS</h1>
+<h1 className={s.title}>Proposition commerciale et projet de contrat — Sentinel</h1>
 <p className={s.lede}>Un outil unique pour Paris et Lyon, dans lequel des agents IA préparent les bons, les factures, les relances et les renouvellements, et où un salarié de Brévane valide chaque action. Pilote à Lyon dès le lundi suivant la signature, extension à Paris ensuite.</p>
 
 <div className={s.parties}>
@@ -45,7 +45,7 @@ return <>
 
 <section className={s.article}>
 <h2><span>Article 1.</span>Objet</h2>
-<p>Le Prestataire met en place et exploite pour Brévane l’outil Brévane OS, qui comprend :</p>
+<p>Le Prestataire met en place et exploite pour Brévane l’outil Sentinel, qui comprend :</p>
 <ul>
 <li><b>Le bon vocal des techniciens</b> : le technicien dicte ou écrit son compte rendu depuis son téléphone ; l’outil en tire la machine, les pièces, la garantie et la facture du jour.</li>
 <li><b>Le chasseur de cash</b> : factures oubliées préparées en brouillon, réclamations de garantie pré-remplies, relances d’impayés, propositions de renouvellement de contrat.</li>
@@ -110,7 +110,7 @@ return <>
 <section className={s.article}>
 <h2><span>Article 6.</span>L’humain décide</h2>
 <p className={s.clause}><strong>Aucune action n’est envoyée sans la validation d’un salarié de Brévane.</strong> Les agents préparent ; une personne nommée de Brévane valide, corrige ou refuse. Chaque validation est enregistrée avec son auteur, sa date et la source des montants.</p>
-<p>Brévane OS ne supprime aucun poste et ne remplace aucun salarié. Il rend aux équipes le temps passé à ressaisir des bons papier, à chercher une information dans deux logiciels et à relancer à la main. Ce temps reste affecté aux mêmes personnes, conformément aux engagements de Brévane pendant la procédure de sauvegarde.</p>
+<p>Sentinel ne supprime aucun poste et ne remplace aucun salarié. Il rend aux équipes le temps passé à ressaisir des bons papier, à chercher une information dans deux logiciels et à relancer à la main. Ce temps reste affecté aux mêmes personnes, conformément aux engagements de Brévane pendant la procédure de sauvegarde.</p>
 </section>
 
 <section className={s.article}>
@@ -170,7 +170,7 @@ return <>
 </tbody>
 <tfoot><tr><td colSpan={2}>Total</td><td className={s.num}>{hours(saved.reports+saved.reminders+saved.claims)}</td></tr></tfoot>
 </table></div>
-<p className={s.foot}>Objectif du plan de sauvegarde à présenter avant le {t.planDeadline} : {eur(b.target)} de résultat supplémentaire par an. Sources : requêtes de Brévane OS sur la base Brévane (interventions, contrats, parc machines, factures, garanties), consultables depuis le lien « Source » de la version en ligne.</p>
+<p className={s.foot}>Objectif du plan de sauvegarde à présenter avant le {t.planDeadline} : {eur(b.target)} de résultat supplémentaire par an. Sources : requêtes de Sentinel sur la base Brévane (interventions, contrats, parc machines, factures, garanties), consultables depuis le lien « Source » de la version en ligne.</p>
 </section>
 </article>
 </>}

@@ -6,7 +6,7 @@ import Pager,{pageNumber} from '@/components/Pager'
 import Sql from '@/components/machines/Sql'
 import PageHero,{Empty} from '@/components/PageHero'
 
-export const metadata:Metadata={title:'Parc machines et F-gas · Brévane OS'}
+export const metadata:Metadata={title:'Parc machines et F-gas · Sentinel'}
 
 const flag=(v:string|undefined,yes:string,no:string)=>v===yes?true:v===no?false:null
 
