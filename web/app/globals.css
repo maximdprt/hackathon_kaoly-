@@ -525,3 +525,28 @@ main{padding-top:18px;gap:20px}
 .kpi-row>*{flex:0 0 64%;scroll-snap-align:start}
 .kpi-row strong{font-size:22px!important}
 }
+
+/* ── Navigation : rubriques et sous-pages, espaces Admin / Technicien ── */
+.side-sec{display:grid;gap:2px}
+.side-sub{display:grid;gap:1px;margin:2px 0 6px 21px;padding-left:12px;border-left:1.5px solid var(--line)}
+.side-sub a{min-height:32px!important;font-size:13.5px!important;font-weight:500!important;padding:0 10px!important;color:var(--muted)!important}
+.side-sub a[aria-current=page]{background:none!important;color:var(--action)!important;font-weight:600!important}
+.side-sub a[aria-current=page]::before{display:none}
+.side-sec.open>a:not([aria-current]){color:var(--ink)}
+.space-switch{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:12px;background:var(--sunken)}
+.space-switch button{min-height:38px;height:38px;padding:0 8px;gap:6px;border:0;border-radius:9px;background:transparent;box-shadow:none;color:var(--ink-3);font-size:13.5px;font-weight:600}
+.space-switch button svg{width:16px;height:16px;color:var(--faint)}
+.space-switch button:hover{background:rgb(255 255 255/.6)}
+.space-switch button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.space-switch button[aria-pressed=true] svg{color:var(--action)}
+.phonebtn{width:100%;justify-content:center;height:42px;min-height:42px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none!important}
+.phonebtn svg{width:17px;height:17px}
+.sidenav .side-foot{padding-bottom:22px}
+.sidenav .side-foot .phonebtn{margin-bottom:6px}
+.more-pop>.space-switch{margin:0 6px 4px}
+.more-pop>div>a{padding-left:14px}
+@media(min-width:1020px){
+:root[data-nav=rail] .side-sub,:root[data-nav=rail] .space-switch span,:root[data-nav=rail] .phonebtn span{display:none}
+:root[data-nav=rail] .space-switch{grid-template-columns:1fr}
+:root[data-nav=rail] .phonebtn{padding:0}
+}
