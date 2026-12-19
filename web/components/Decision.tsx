@@ -39,8 +39,8 @@ edit(false)}}
 catch{notify('Opération impossible. Réessayez.')}finally{wait(false)}}
 const amount=a.amount_eur!=null&&a.amount_eur!==''?euro(a.amount_eur):null
 const unit=(a.agent==='relances'?'TTC':'HT')+(a.recurring?'/an':'')
-return <article aria-busy={busy} className={'@container rounded-xl border bg-white transition-[background-color,border-color] duration-200 ease-out motion-reduce:transition-none '
-+(valid?'border-[#a6e2c4] bg-[#f3fbf6] ':ignored?'border-line bg-[#fafbfc] ':featured?'border-[#A5F3FC] ':'border-line hover:border-[#CBD5E1] ')
+return <article aria-busy={busy} className={'@container rounded-xl border bg-surface transition-[background-color,border-color] duration-200 ease-out motion-reduce:transition-none '
++(valid?'border-[#a6e2c4] bg-[#f3fbf6] ':ignored?'border-line bg-subtle ':featured?'border-[#A5F3FC] ':'border-line hover:border-[#CBD5E1] ')
 +(featured?'p-5 shadow-[0_1px_2px_rgb(16_24_40/.05),0_8px_24px_-12px_rgb(6_182_212/.35)]':'p-4 shadow-[0_1px_2px_rgb(16_24_40/.04)]')}>
 <div className="flex gap-3 @md:gap-4">
 <AgentIcon agent={a.agent} className={featured?'size-11':'size-10 @md:size-11'}/>
@@ -59,7 +59,7 @@ return <article aria-busy={busy} className={'@container rounded-xl border bg-whi
 </div>
 {expanded&&<>
 {a.detail&&<p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[#334155]">{a.detail}{a.due_on&&<span className="text-muted"> Échéance le {date(a.due_on)}.</span>}</p>}
-{Array.isArray(a.draft?.lignes)&&a.draft.lignes.length>0&&<dl className="mt-3 divide-y divide-[#eef0f3] rounded-lg border border-line text-sm">{a.draft.lignes.map((l:Action,i:number)=><div className="flex justify-between gap-4 px-3 py-2" key={i}><dt className="text-[#334155]">{l.label}</dt><dd className="font-semibold tabular-nums">{euro(l.montant)}</dd></div>)}</dl>}
+{Array.isArray(a.draft?.lignes)&&a.draft.lignes.length>0&&<dl className="mt-3 divide-y divide-[var(--line-soft)] rounded-lg border border-line text-sm">{a.draft.lignes.map((l:Action,i:number)=><div className="flex justify-between gap-4 px-3 py-2" key={i}><dt className="text-[#334155]">{l.label}</dt><dd className="font-semibold tabular-nums">{euro(l.montant)}</dd></div>)}</dl>}
 {showDraft&&draft&&!editing&&<div className="mt-3 rounded-lg border border-[#A5F3FC] bg-[#ECFEFF] transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none"><p className="flex items-center gap-2 border-b border-[#A5F3FC] px-3 py-2 text-xs font-semibold text-[#0E7490]"><FileText size={14} className="text-[#0891B2]!"/>✦ Brouillon rédigé par l’agent, rien n’est envoyé sans validation</p>{typed?<Typed text={draft} onDone={()=>setTyped(false)} className="max-h-72 overflow-auto whitespace-pre-line px-3 py-2.5 text-sm leading-relaxed"/>:<p className="max-h-72 overflow-auto whitespace-pre-line px-3 py-2.5 text-sm leading-relaxed">{draft}</p>}</div>}
 </>}
 {editing&&<textarea rows={7} disabled={busy} aria-label="Brouillon" value={text} onChange={e=>write(e.target.value)} className="mt-3 w-full text-sm leading-relaxed"/>}

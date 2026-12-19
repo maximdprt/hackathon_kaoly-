@@ -14,7 +14,7 @@ lines:[n(d.overdue_count)+' factures échues au 1er décembre 2026','dont '+larg
 {icon:ShieldCheck,title:'Garanties encore réclamables',value:money(d.warranty_eur),tax:'HT',tone:'',
 lines:[n(d.still_open)+' pièces dans le délai de 60 jours',n(d.missed)+' ratées sur l’historique ('+money(d.missed_eur)+') · '+share+' % réclamées'],keys:['warranty'],tab:'garanties',cta:'Voir les garanties'},
 ]
-return <section aria-label="Chiffres clés" className="grid overflow-hidden rounded-[10px] border border-line bg-white md:grid-cols-3">
+return <section aria-label="Chiffres clés" className="grid overflow-hidden rounded-[10px] border border-line bg-surface md:grid-cols-3">
 {cells.map((c,i)=><div key={c.tab} className={'flex flex-col gap-2.5 px-5 py-4 '+(i?'border-t border-line md:border-t-0 md:border-l':'')}>
 <div className="flex items-center gap-2 text-sm font-medium text-muted"><span className="grid size-7 place-items-center rounded-md bg-[#F1F5F9]"><c.icon size={15} aria-hidden/></span>{c.title}</div>
 <div className="flex items-baseline gap-2"><span className={'text-[28px] leading-none font-semibold tracking-[-0.03em] tabular-nums '+c.tone}>{c.value}</span><span className="text-sm font-medium text-muted">{c.tax}</span></div>

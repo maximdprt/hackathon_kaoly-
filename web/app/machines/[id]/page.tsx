@@ -59,7 +59,7 @@ return <>
 
 <section aria-label="Prochaine action" className="rounded-xl border border-[#CBD5E1] bg-[#F1F5F9] p-2 pt-3">
   <h2 className="flex items-center gap-2 px-3 pb-2 text-base!"><Lightbulb size={18} strokeWidth={1.75}/>Prochaine action</h2>
-  {next?<Decision a={next} compact/>:<div className="rounded-xl border border-line bg-white p-4 text-sm text-[#334155]">{fallback}</div>}
+  {next?<Decision a={next} compact/>:<div className="rounded-xl border border-line bg-surface p-4 text-sm text-[#334155]">{fallback}</div>}
 </section>
 
 <section id="onglets" className="card scroll-mt-20 !p-0">

@@ -48,14 +48,14 @@ const field='h-10! min-h-0! py-0! text-sm'
 return <>
 <PageHero art="agents" eyebrow="Agents IA" title="Journal des agents IA" sub={<>{s?siteName(s)+' · ':''}Rien ne part sans validation humaine.</>}><Run site={s} agent={agent||undefined}/></PageHero>
 
-<section aria-label="Compteurs" className="grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-white shadow-[var(--shadow-xs)] xl:grid-cols-4">
+<section aria-label="Compteurs" className="grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-xs)] xl:grid-cols-4">
 {tiles.map(([l,v,sub,tone],i)=><div key={l} className={'border-line px-5 py-4 '+(i<2?'max-xl:border-b ':'')+(i%2===0?'border-r ':'xl:border-r ')+(i===3?'xl:border-r-0':'')}>
 <p className="text-[13px] text-muted">{l}</p>
 <p className={'mt-1 text-[26px] font-semibold leading-tight tracking-tight tabular-nums '+tone}>{v}</p>
 <p className="mt-0.5 text-xs text-muted">{sub}</p></div>)}
 </section>
 
-<section className="min-w-0 rounded-xl border border-line bg-white shadow-[var(--shadow-xs)]">
+<section className="min-w-0 rounded-xl border border-line bg-surface shadow-[var(--shadow-xs)]">
 <form action="/agents" className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 sm:px-5">{s&&<input type="hidden" name="site" value={s}/>}
 <label className="relative min-w-[180px] flex-1 basis-[200px]"><span className="sr-only">Rechercher un client</span><Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted!"/>
 <input type="search" name="client" defaultValue={client||''} placeholder="Rechercher un client" className={field+' w-full pl-9!'}/></label>
@@ -70,12 +70,12 @@ return <>
 <div className="space-y-6 p-3 sm:p-5">
 {groups.map((g,i)=><div key={g.day+i} className="space-y-3">{g.day&&<h3 className="flex items-center gap-3 text-[13px]! font-medium! text-muted"><span className="first-letter:uppercase">{g.day}</span><span className="h-px flex-1 bg-line"/><span className="tabular-nums">{n(g.items.length)}</span></h3>}
 {g.items.map(a=><Decision key={a.id} a={a}/>)}</div>)}
-{!rows.length&&<div className="rounded-xl border border-dashed border-line bg-white"><Empty art="agents" title="Aucune action pour cette sélection."><a href={link({agent:null,status:null,periode:null,tri:null,client:null,page:null})} className="text-sm">Voir toutes les actions</a></Empty></div>}
+{!rows.length&&<div className="rounded-xl border border-dashed border-line bg-surface"><Empty art="agents" title="Aucune action pour cette sélection."><a href={link({agent:null,status:null,periode:null,tri:null,client:null,page:null})} className="text-sm">Voir toutes les actions</a></Empty></div>}
 {pages>1&&<nav className="pager" aria-label="Pagination">{page>1?<a className="btn" href={link({page:String(page-1)})}><ChevronLeft size={16}/>Précédent</a>:<span className="btn off" aria-hidden>Précédent</span>}<small>{n((page-1)*PAGE+1)}–{n(Math.min(total,page*PAGE))} sur {n(total)}</small>{page<pages?<a className="btn" href={link({page:String(page+1)})}>Suivant<ChevronRight size={16}/></a>:<span className="btn off" aria-hidden>Suivant</span>}</nav>}
 </div>
 </section>
 
-<details className="group rounded-xl border border-line bg-white shadow-[var(--shadow-xs)]">
+<details className="group rounded-xl border border-line bg-surface shadow-[var(--shadow-xs)]">
 <summary className="flex items-center justify-between gap-3 px-5 py-4 text-[15px] font-medium text-[var(--ink)]! hover:no-underline!"><span>Schéma des agents et sources</span><ChevronDown size={18} className="transition-transform group-open:rotate-180 motion-reduce:transition-none"/></summary>
 <div className="grid gap-8 border-t border-line p-5 md:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
 <div className="flex flex-col">
@@ -88,7 +88,7 @@ return <>
 <div className="relative pr-6">
 <ul className="space-y-1.5">{agents.map(k=>{const c=counts[k],on=agent===k
 return <li key={k}><a href={link({agent:on?null:k,page:null})} aria-current={on?'true':undefined} className={'flex h-10 items-center gap-2.5 rounded-lg border px-2 text-sm font-medium text-[var(--ink)]! hover:no-underline! '+(on?'border-[var(--slate)] bg-[var(--sunken)]':'border-transparent bg-[var(--subtle)] hover:border-[var(--accent-line)]')}>
-<AgentIcon agent={k} size={15} className="size-7 rounded-md! bg-white!"/>{AGENT[k as keyof typeof AGENT].replace('Agent ','')}
+<AgentIcon agent={k} size={15} className="size-7 rounded-md! bg-surface!"/>{AGENT[k as keyof typeof AGENT].replace('Agent ','')}
 <span className={'ml-auto rounded-md px-1.5 text-xs tabular-nums '+(c?.pending?'bg-[var(--pending-soft)] font-semibold text-[var(--pending)]':'text-muted')}>{n(c?.pending)}</span></a></li>})}</ul>
 <svg aria-hidden width="24" height={H+22} viewBox={`0 0 24 ${H+22}`} className="absolute right-0 top-0"><path d={agents.map((_,i)=>`M2 ${i*PITCH+ROW/2}H12`).join('')+`M12 ${ROW/2}V${H+20}M8 ${H+16}l4 4 4-4`} fill="none" stroke="var(--faint)" strokeWidth="1.25"/></svg>
 </div>

@@ -7,9 +7,9 @@ export type Kind='prouve'|'mesure'|'simule'
 const KIND={
 prouve:{label:'Prouvé',Icon:BadgeCheck,cls:'bg-[var(--sunken)] text-[var(--ink)] ring-[var(--line)]',
   why:'Ligne de base vérifiable : chaque unité du chiffre correspond à une ligne de la base (facture, intervention, devis), consultable via « Source ».'},
-mesure:{label:'Mesuré',Icon:Ruler,cls:'bg-white text-[var(--slate)] ring-[var(--slate)]/40',
+mesure:{label:'Mesuré',Icon:Ruler,cls:'bg-surface text-[var(--slate)] ring-[var(--slate)]/40',
   why:'Calculé sur vos données réelles par une requête reproductible (comptage, moyenne, taux). Rien n’est estimé à la main.'},
-simule:{label:'Simulé',Icon:FlaskConical,cls:'bg-white text-[var(--muted)] ring-transparent outline-dashed outline-1 -outline-offset-1 outline-[var(--faint)]',
+simule:{label:'Simulé',Icon:FlaskConical,cls:'bg-surface text-[var(--muted)] ring-transparent outline-dashed outline-1 -outline-offset-1 outline-[var(--faint)]',
   why:'Projection : le résultat dépend d’une hypothèse (taux de récupération, adoption, prix). À valider sur le terrain.'},
 } as const
 

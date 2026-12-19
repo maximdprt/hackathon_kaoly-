@@ -6,8 +6,8 @@
 .replay:hover{color:var(--accent);background:var(--accent-soft)}
 .grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
 .desk{display:grid;gap:16px;align-content:start}
-.window{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.winBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:#fafbfc;font-size:13px;color:var(--muted)}
+.window{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.winBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--subtle);font-size:13px;color:var(--muted)}
 .winBar b{color:var(--ink);font-weight:600}
 .live{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--gain)}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gain)}
@@ -19,7 +19,7 @@
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
 .step{display:flex;align-items:center;gap:10px;padding:12px 18px;font-size:14px;color:var(--muted);transition:color .2s ease-out,background-color .2s ease-out}
 .step+.step{border-left:1px solid var(--line)}
-.dot{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);background:white}
+.dot{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);background:var(--surface)}
 .dot svg{width:14px;height:14px;color:white}
 .on{color:var(--ink);font-weight:500}
 .on .dot{background:var(--gain);border-color:var(--gain)}
@@ -27,7 +27,7 @@
 .now{color:var(--ink)}
 .title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
 .title h2{font-size:18px}
-.wait{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;background:white;border:1px dashed #c5ced8;border-radius:12px;padding:22px}
+.wait{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;background:var(--surface);border:1px dashed #c5ced8;border-radius:12px;padding:22px}
 .wait>svg{grid-row:span 3;width:28px;height:28px;color:#94A3B8;margin-top:2px}
 .wait b{font-size:16px}
 .wait p,.wait small{color:var(--muted)}

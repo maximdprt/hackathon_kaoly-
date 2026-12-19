@@ -1,14 +1,14 @@
 @import "tailwindcss";
-@theme {--color-accent:#3B5470;--color-muted:#64748B;--color-line:#E5E7EB;--color-gain:#15803D;--color-loss:#DC2626;--color-pending:#b54708;--color-ink:#0F172A;--color-ai:#06B6D4;--color-ai-ink:#0E7490;--color-ai-tint:#ECFEFF;--font-sans:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;}
+@theme {--color-accent:#3B5470;--color-muted:#56657A;--color-line:#D8DEE6;--color-surface:#F5F7F9;--color-subtle:#EEF1F4;--color-gain:#15803D;--color-loss:#DC2626;--color-pending:#b54708;--color-ink:#0F172A;--color-ai:#06B6D4;--color-ai-ink:#0E7490;--color-ai-tint:#ECFEFF;--font-sans:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;}
 
 /* ── Jetons (DESIGN.md § 2) ─────────────────────────────────
    Nuit / ardoise = l'existant et l'humain. Cyan = ce que l'IA a fait ou fait, rien d'autre.
    Vert et rouge = montants en euros et alertes uniquement. */
 :root{
---ink:#0F172A;--ink-2:#1E293B;--slate:#3B5470;--muted:#64748B;--faint:#94A3B8;
---accent:var(--slate);--accent-strong:var(--ink);--accent-soft:#F1F5F9;--accent-line:#CBD5E1;
---bg:#FAFAFA;--surface:#fff;--subtle:#F8FAFC;--sunken:#F1F5F9;
---line:#E5E7EB;--line-soft:#EEF0F3;
+--ink:#0F172A;--ink-2:#1E293B;--slate:#3B5470;--muted:#56657A;--faint:#94A3B8;
+--accent:var(--slate);--accent-strong:var(--ink);--accent-soft:#E6EBF1;--accent-line:#C3CCD8;
+--bg:#E8ECF1;--surface:#F5F7F9;--subtle:#EEF1F4;--sunken:#E3E8EE;
+--line:#D8DEE6;--line-soft:#E2E7ED;
 --ai:#06B6D4;--ai-light:#22D3EE;--ai-tint:#ECFEFF;--ai-line:#A5F3FC;--ai-ink:#0E7490;
 --brand-gradient:linear-gradient(90deg,#0F172A 0%,#3B5470 45%,#06B6D4 100%);
 --loss:#DC2626;--loss-soft:#FEF2F2;--gain:#15803D;--gain-soft:#F0FDF4;--pending:#b54708;--pending-soft:#fffaeb;
@@ -80,7 +80,7 @@ aside nav a.active svg{color:var(--ink)}
 
 /* ── Barre du haut ──────────────────────────────────────── */
 .desk{margin-left:var(--side);min-height:100dvh}
-.desk>header{position:sticky;top:0;z-index:20;min-height:64px;padding:10px 32px;gap:16px;background:rgb(255 255 255/.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.desk>header{position:sticky;top:0;z-index:20;min-height:64px;padding:10px 32px;gap:16px;background:rgb(245 247 249/.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
 .search{display:flex;align-items:center;gap:10px;flex:1;max-width:440px;justify-content:flex-start;color:var(--muted);font-weight:400;background:var(--subtle);min-height:40px;padding:0 8px 0 12px;box-shadow:none}
 .search:hover{background:var(--surface);border-color:#c5ccd5;color:var(--ink-2)}
 .search svg{color:var(--faint)}
@@ -251,7 +251,7 @@ main{padding:20px 14px;gap:20px}.two{grid-template-columns:1fr}.card{padding:16p
 button:active,.btn:active{transform:translateY(1px) scale(.99)}
 
 .pagehero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;min-height:156px;padding:22px 12px 22px 28px;border:1px solid var(--line);border-radius:14px;overflow:hidden;isolation:isolate;
-background:radial-gradient(120% 140% at 100% 50%,#EEF2F6 0%,rgb(233 241 249/0) 55%),linear-gradient(180deg,#fff,#fafbfd);box-shadow:var(--inner),var(--shadow-card)}
+background:radial-gradient(120% 140% at 100% 50%,#EEF2F6 0%,rgb(233 241 249/0) 55%),linear-gradient(180deg,var(--surface),var(--subtle));box-shadow:var(--inner),var(--shadow-card)}
 .pagehero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
 background-image:linear-gradient(rgb(59 84 112/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(59 84 112/.06) 1px,transparent 1px);background-size:28px 28px;
 -webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 75%);mask-image:linear-gradient(90deg,transparent 30%,#000 75%)}
@@ -267,7 +267,7 @@ background-image:linear-gradient(rgb(59 84 112/.06) 1px,transparent 1px),linear-
 
 /* Cockpit : accueil spectaculaire mais lisible */
 .welcome{min-height:220px;padding:26px 12px 26px 32px;border-radius:14px;isolation:isolate;
-background:radial-gradient(90% 160% at 100% 40%,#EEF2F6 0%,rgb(230 239 248/0) 60%),linear-gradient(180deg,#fff,#f9fbfd)}
+background:radial-gradient(90% 160% at 100% 40%,#EEF2F6 0%,rgb(230 239 248/0) 60%),linear-gradient(180deg,var(--surface),var(--subtle))}
 .welcome::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.6;
 background-image:linear-gradient(rgb(59 84 112/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(59 84 112/.06) 1px,transparent 1px);background-size:28px 28px;
 -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 80%);mask-image:linear-gradient(90deg,transparent 35%,#000 80%)}
@@ -289,14 +289,14 @@ background-image:linear-gradient(rgb(59 84 112/.06) 1px,transparent 1px),linear-
 
 /* ── Charte nuit → cyan (DESIGN.md) ─────────────────────── */
 /* Logo : boucle en 8 */
-.logo-mark{display:block;flex:none;overflow:visible;--dur:.9s}
+.logo-mark{display:block;flex:none;overflow:visible;--dur:.55s}
 .logo-mark .logo-node{transform-box:fill-box;transform-origin:center}
 .logo-mark .logo-l,.logo-mark .logo-r{transition:opacity 250ms var(--ease)}
 .logo-mark.site-idf .logo-r,.logo-mark.site-lyon .logo-l{opacity:.18}
 /* Chargement : le tracé se dessine, puis les points s'allument, puis un point parcourt la boucle */
 .logo-mark.draw .logo-path{stroke-dasharray:1;stroke-dashoffset:1;animation:logo-draw var(--dur) cubic-bezier(.45,0,.55,1) forwards}
 .logo-mark.draw .logo-over{opacity:0;animation:logo-in .2s calc(var(--dur) * .06) forwards}
-.logo-mark.draw .logo-node{opacity:0;transform:scale(.4);animation:logo-node .4s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--t) * var(--dur))}
+.logo-mark.draw .logo-node{opacity:0;transform:scale(.4);animation:logo-node .3s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--t) * var(--dur))}
 @keyframes logo-draw{to{stroke-dashoffset:0}}
 @keyframes logo-in{to{opacity:1}}
 @keyframes logo-node{to{opacity:1;transform:none}}
@@ -340,6 +340,6 @@ button.ai:hover,.btn.ai:hover{background:var(--ai-light);border-color:var(--ai-l
 .brand .wordmark{color:var(--ink)}
 /* Logos tracés (versions 2 et 3) : le masque suit la boucle comme le trait de la version 1,
    puis les anneaux des points s'allument un à un et s'effacent */
-.logo-mark.traced.draw .logo-flash{opacity:0;transform:scale(.4);animation:logo-flash .7s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--t) * var(--dur))}
+.logo-mark.traced.draw .logo-flash{opacity:0;transform:scale(.4);animation:logo-flash .5s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--t) * var(--dur))}
 @keyframes logo-flash{45%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.25)}}
 @media(prefers-reduced-motion:reduce){.logo-mark.traced.draw .logo-flash{display:none}}

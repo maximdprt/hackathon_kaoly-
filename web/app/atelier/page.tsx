@@ -45,7 +45,7 @@ list=<>
 {!page.length?<Empty art="atelier" title="Aucune intervention en attente de pièce pour ces filtres."/>:
 <div className="card !p-0 overflow-x-auto"><table className="w-full min-w-[720px] text-sm">
 <thead><tr className="border-b border-line bg-[#F1F5F9] text-left text-[13px] text-muted"><th className={th+' pl-4'}>Prévue le</th><th className={th}>Client</th><th className={th}>Pièce attendue</th><th className={th}>Technicien</th><th className={th}>Où la trouver</th></tr></thead>
-<tbody>{page.map(j=><tr key={j.planned_id} className="border-b border-line last:border-0 align-top hover:bg-[#fafbfc]">
+<tbody>{page.map(j=><tr key={j.planned_id} className="border-b border-line last:border-0 align-top hover:bg-subtle">
 <td className="py-2.5 pr-3 pl-4 whitespace-nowrap tabular-nums">{day(j.sched_day)}<div className="text-xs text-muted"><a href={'/source/scheduled_interventions/'+j.planned_id}>{j.planned_id}</a></div></td>
 <td className="py-2.5 pr-3">{j.client_id?<a href={'/clients/'+j.client_id} className="font-medium">{j.client_name}</a>:j.client_name}<div className="text-xs text-muted">{siteName(j.site)}</div></td>
 <td className="py-2.5 pr-3">{j.part_label||j.expected_part_ref}<div className="text-xs text-muted">{j.expected_part_ref}</div></td>
@@ -73,7 +73,7 @@ list=<>
 {!page.length?<Empty art="atelier" title="Aucune référence pour ces filtres."/>:
 <div className="card !p-0 overflow-x-auto"><table className="w-full min-w-[600px] text-sm">
 <thead><tr className="border-b border-line bg-[#F1F5F9] text-left text-[13px] text-muted"><th className={th+' pl-4'}>Pièce</th><th className={th}>Famille</th><th className={th}>Site</th><th className={th+' text-right'}>Retours</th><th className="py-2.5 pr-4 text-right font-medium">Coût</th></tr></thead>
-<tbody>{page.map(r=><tr key={r.site+r.part_ref} className="border-b border-line last:border-0 hover:bg-[#fafbfc]">
+<tbody>{page.map(r=><tr key={r.site+r.part_ref} className="border-b border-line last:border-0 hover:bg-subtle">
 <td className="py-2.5 pr-3 pl-4">{r.label}<div className="text-xs text-muted">{r.part_ref} · {n(r.camions)} camions</div></td>
 <td className="py-2.5 pr-3">{family(r.family)}</td><td className="py-2.5 pr-3">{siteName(r.site)}</td>
 <td className="py-2.5 pr-3 text-right tabular-nums">{n(r.retours)}</td><td className="py-2.5 pr-4 text-right font-medium tabular-nums">{euro(Math.round(r.cout))}</td>
@@ -98,7 +98,7 @@ list=<>
 {!page.length?<Empty art="atelier" title="Aucune machine en panne répétée pour ces filtres."/>:
 <div className="card !p-0 overflow-x-auto"><table className="w-full min-w-[640px] text-sm">
 <thead><tr className="border-b border-line bg-[#F1F5F9] text-left text-[13px] text-muted"><th className={th+' pl-4'}>Machine</th><th className={th}>Client</th><th className={th+' text-right'}>Dépannages</th><th className={th}>Contrat</th><th className="py-2.5 pr-4"/></tr></thead>
-<tbody>{page.map(m=><tr key={m.equipment_id} className="border-b border-line last:border-0 hover:bg-[#fafbfc]">
+<tbody>{page.map(m=><tr key={m.equipment_id} className="border-b border-line last:border-0 hover:bg-subtle">
 <td className="py-2.5 pr-3 pl-4"><span className="flex items-center gap-1.5 font-medium"><Wrench size={14} aria-hidden className="text-muted"/>{m.equipment_type||'Machine'}</span><div className="text-xs text-muted">{[m.brand,m.model].filter(Boolean).join(' ')}</div></td>
 <td className="py-2.5 pr-3">{m.client_name||m.client_id}<div className="text-xs text-muted">{siteName(m.site)} · {n(m.techniciens)} techniciens</div></td>
 <td className="py-2.5 pr-3 text-right font-semibold tabular-nums">{n(m.depannages)}</td>

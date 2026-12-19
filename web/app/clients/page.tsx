@@ -25,7 +25,7 @@ return <>
 <Kpi href={link({contrat:'hors'})} active={contrat==='hors'} label="Sans contrat actif" kind="prouve" value={n(kpi.no_contract)} sub={<>sur {n(kpi.total)} clients</>}/>
 <Kpi href={link({score:'haut',tri:'score'})} active={score==='haut'} label="Prioritaires" kind="mesure" value={n(kpi.priority)} sub="score de 60 ou plus" source={<details className="source"><summary>Source ↗</summary><pre className="soft mt-2 max-h-80 overflow-auto rounded-md p-3 whitespace-pre-wrap break-all text-xs">{KPI_SQL}</pre></details>}/>
 </KpiRow>
-<section className="rounded-xl border border-line bg-white shadow-[0_1px_2px_rgb(16_24_40/.04)]">
+<section className="rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgb(16_24_40/.04)]">
 <form className="flex flex-wrap items-center gap-2 border-b border-line p-3" aria-label="Filtres">{s&&<input name="site" type="hidden" value={s}/>}{tag&&<input name="tag" type="hidden" value={tag}/>}
 <label className="relative min-w-[200px] flex-1"><span className="sr-only">Nom du client</span><Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted!"/><input type="search" defaultValue={p.q} placeholder="Rechercher un client" name="q" className="w-full pl-9!"/></label>
 <Select name="segment" label="Secteur" value={segment||''} options={[['','Tous secteurs'],...segments.map(r=>[r.segment,r.segment+' · '+n(r.n)] as [string,string])]}/>
@@ -38,7 +38,7 @@ return <>
 <div role="table" aria-label="Clients" className="border-t border-line">
 <div role="row" className={'hidden gap-3 bg-[#F8FAFC] px-4 py-2.5 text-xs font-medium text-muted md:grid '+COLS}><span role="columnheader">Client</span><span role="columnheader">Secteur</span><span role="columnheader">Contrat</span><span role="columnheader">Score</span><span role="columnheader" className="text-right">Impayés TTC</span><span/></div>
 {rows.map(r=>{const tags=[Number(r.late)>0&&'relancer',r.fgas_due>0&&'gaz',r.breakdowns>=3&&!r.tier&&'convertir',r.contract_at_risk&&'renouveler'].filter(Boolean) as string[]
-return <a role="row" key={r.client_id} href={'/clients/'+r.client_id+(s?'?site='+s:'')} className={'group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-t border-[#eef0f3] px-4 py-3 text-sm text-[#0F172A]! hover:bg-[#F8FAFC] hover:no-underline! md:py-2.5 '+COLS}>
+return <a role="row" key={r.client_id} href={'/clients/'+r.client_id+(s?'?site='+s:'')} className={'group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-t border-[var(--line-soft)] px-4 py-3 text-sm text-[#0F172A]! hover:bg-[#F8FAFC] hover:no-underline! md:py-2.5 '+COLS}>
 <span role="cell" className="min-w-0"><span className="block truncate font-semibold text-[#3B5470] group-hover:underline">{r.name}</span><span className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted">{r.city} · {siteName(r.site)}{tags.slice(0,2).map(t=><span key={t} className={'rounded px-1.5 text-[11px] font-medium leading-[18px] ring-1 ring-inset '+TONE[t]}>{TAGS.find(([k])=>k===t)![1]}</span>)}</span></span>
 <span role="cell" className="hidden truncate text-[#334155] md:block">{r.segment||'Secteur inconnu'}</span>
 <span role="cell" className="hidden md:block">{r.tier?<span className="text-[#334155]">{r.tier}</span>:<span className="text-muted">Hors contrat</span>}</span>

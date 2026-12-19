@@ -32,4 +32,4 @@ return <div className="grid gap-1.5" title={'Délai fabricant de 60 jours après
 <div className="flex items-baseline justify-between gap-2 text-[13px]"><span className={'font-semibold tabular-nums '+(urgent?'text-loss':'text-[#b54708]')}>{days<=0?'Dernier jour':'J−'+n(days)}</span><span className="text-muted">{n(60-days)} j écoulés sur 60</span></div>
 <div className="h-1.5 overflow-hidden rounded-full bg-[#e8edf2]" role="progressbar" aria-label="Délai écoulé" aria-valuemin={0} aria-valuemax={60} aria-valuenow={60-days}><div className={'h-full rounded-full '+(urgent?'bg-loss':'bg-[#f79009]')} style={{width:pct+'%'}}/></div></div>}
 export function Empty({children}:{children:React.ReactNode}){
-return <p className="rounded-lg border border-dashed border-[#c9d0d8] bg-white/60 px-4 py-6 text-center text-sm text-muted">{children}</p>}
+return <p className="rounded-lg border border-dashed border-[#c9d0d8] bg-surface/60 px-4 py-6 text-center text-sm text-muted">{children}</p>}

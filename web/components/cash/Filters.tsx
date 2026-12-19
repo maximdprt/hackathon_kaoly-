@@ -24,13 +24,13 @@ export function matches(q:string|undefined,...fields:unknown[]){if(!q?.trim())re
 export function Filters({base,p,groups,search,children}:{base:string,p:Params,groups:Group[],search?:string,children?:ReactNode}){
 const keep=Object.entries(p).filter(([k,v])=>v&&k!=='q'&&!RESET.includes(k))
 const active=groups.some(g=>p[g.key]&&pick(p,g)===p[g.key])||!!p.q
-return <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-[10px] border border-line bg-white px-3 py-2.5">
+return <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-[10px] border border-line bg-surface px-3 py-2.5">
 {groups.map(g=>{const cur=pick(p,g)
 return <div key={g.key} role="group" aria-label={g.label} className="flex flex-wrap items-center gap-1.5">
 <span className="pr-0.5 text-[13px] text-muted">{g.label}</span>
 {g.options.map(([v,l])=>{const on=cur===v
 return <a key={l} href={link(base,p,{[g.key]:v})} aria-current={on?'true':undefined}
-className={'inline-flex h-8 items-center rounded-full border px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 hover:no-underline! '+(on?'border-[var(--ink)] bg-[var(--ink)] text-white!':'border-line bg-white text-[var(--ink-2)]! hover:border-[#94A3B8]')}>{l}</a>})}
+className={'inline-flex h-8 items-center rounded-full border px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 hover:no-underline! '+(on?'border-[var(--ink)] bg-[var(--ink)] text-white!':'border-line bg-surface text-[var(--ink-2)]! hover:border-[#94A3B8]')}>{l}</a>})}
 </div>})}
 {children}
 {search!==undefined&&<form action={base} className="flex flex-[1_1_220px] items-center justify-end gap-2" style={{minWidth:220}} role="search">
@@ -52,6 +52,6 @@ return <div className="flex flex-wrap items-center justify-between gap-3 text-[1
 
 /** Bloc replié « Voir le détail ». */
 export function Detail({summary,children}:{summary:ReactNode,children:ReactNode}){
-return <details className="group rounded-[10px] border border-line bg-white">
+return <details className="group rounded-[10px] border border-line bg-surface">
 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 text-sm font-medium [&::-webkit-details-marker]:hidden">{summary}<ChevronDown size={17} aria-hidden className="shrink-0 text-muted transition-transform duration-150 group-open:rotate-180"/></summary>
 <div className="grid gap-4 border-t border-line p-4">{children}</div></details>}

@@ -32,7 +32,7 @@ return <article className="card flex flex-col gap-4 !p-5 shadow-[0_1px_2px_rgba(
 <section className="flex flex-col gap-3 border-t border-[var(--line)] p-4" aria-label={'Aperçu du courrier · '+title}>
 <div className="max-w-prose text-[14px] leading-relaxed text-[#374151]">{why}</div>
 <span className="badge w-fit !text-[12px]">Modèle, non envoyé</span>
-{letter?<div className="flex flex-col gap-2.5 rounded-lg border border-[var(--line)] bg-[#fbfcfd] p-4 text-[14px] leading-relaxed">
+{letter?<div className="flex flex-col gap-2.5 rounded-lg border border-[var(--line)] bg-subtle p-4 text-[14px] leading-relaxed">
 <p className="font-semibold">À : {letter.to??'Client sans nom'} <span className="font-normal text-[var(--muted)]">· {siteName(letter.site)}</span></p>
 <p>Bonjour,</p>{letter.lines.map((l,i)=><p key={i}>{l}</p>)}<p className="text-[var(--muted)]">L’équipe Brévane</p></div>
 :<p className="text-[var(--muted)]">Aucun client ciblé sur ce périmètre.</p>}

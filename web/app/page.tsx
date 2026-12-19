@@ -61,7 +61,7 @@ return <>
 <section id="analyse" aria-label="Analyse" className="stack scroll-mt-20">
 <div className="flex flex-wrap items-center justify-between gap-3">
 <h2><ChartPie/>Voir l’analyse</h2>
-<nav className="segments ml-0!" aria-label="Vues de l’analyse">{(Object.keys(VIEWS) as Tab[]).map(v=><a key={v} href={tab(view===v?null:v)} className={view===v?'chosen bg-white':''} aria-current={view===v?'page':undefined}>{VIEWS[v]}</a>)}
+<nav className="segments ml-0!" aria-label="Vues de l’analyse">{(Object.keys(VIEWS) as Tab[]).map(v=><a key={v} href={tab(view===v?null:v)} className={view===v?'chosen bg-surface':''} aria-current={view===v?'page':undefined}>{VIEWS[v]}</a>)}
 {view&&<a href={tab(null)} aria-label="Replier l’analyse" title="Replier"><ChevronUp size={16}/></a>}</nav>
 </div>
 {!view&&<a href={tab('dossiers')} className="flex items-center gap-2 text-sm text-muted">Dossiers, comparaison des agences, graphiques et déclarations <ChevronDown size={16}/></a>}

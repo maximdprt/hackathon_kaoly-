@@ -123,7 +123,7 @@ export default function CommandPalette(){
     <div aria-hidden="true" onClick={close}
       className="absolute inset-0 bg-[rgb(20_24_31/0.32)] transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0"/>
     <div role="dialog" aria-modal="true" aria-label="Recherche globale"
-      className="relative flex w-full max-w-[640px] max-h-[min(560px,80dvh)] flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-white shadow-[0_24px_64px_-16px_rgb(20_24_31/0.35),0_2px_6px_rgb(20_24_31/0.08)] origin-center transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0 starting:scale-[0.97] motion-reduce:transition-opacity motion-reduce:starting:scale-100">
+      className="relative flex w-full max-w-[640px] max-h-[min(560px,80dvh)] flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-surface shadow-[0_24px_64px_-16px_rgb(20_24_31/0.35),0_2px_6px_rgb(20_24_31/0.08)] origin-center transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0 starting:scale-[0.97] motion-reduce:transition-opacity motion-reduce:starting:scale-100">
       <div className="flex items-center gap-3 border-b border-[var(--line)] px-4">
         {status==='loading'
           ?<LoaderCircle size={19} aria-hidden="true" className="shrink-0 animate-spin text-[var(--muted)]! motion-reduce:animate-none"/>
@@ -150,7 +150,7 @@ export default function CommandPalette(){
                 onMouseMove={()=>{if(!selected)setActive(i)}}
                 onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;e.preventDefault();go(r)}}
                 className={'group flex min-h-[52px] items-center gap-3 rounded-lg px-3 py-2 no-underline! text-[var(--ink)]! '+(selected?'bg-[var(--accent-soft)]':'')}>
-                <span className={'grid size-8 shrink-0 place-items-center rounded-md '+(selected?'bg-white':'bg-[var(--bg)]')}>
+                <span className={'grid size-8 shrink-0 place-items-center rounded-md '+(selected?'bg-surface':'bg-[var(--bg)]')}>
                   <Icon size={16} aria-hidden="true" className={selected?'text-[var(--accent)]!':'text-[var(--muted)]!'}/>
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">

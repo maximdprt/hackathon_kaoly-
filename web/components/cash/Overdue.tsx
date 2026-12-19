@@ -6,11 +6,11 @@ const grid='lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_104px_96px_128px_62px]'
 const tone=(b:string)=>b==='not_due'?'bg-[#94A3B8]':['1-30','31-60','61-90'].includes(b)?'bg-[#f79009]':'bg-loss'
 /** Onglet Impayés : factures échues filtrées (6 colonnes). */
 export default function Overdue({rows}:{rows:Row[]}){
-return rows.length?<div className="overflow-hidden rounded-[10px] border border-line bg-white" role="table" aria-label="Factures échues">
+return rows.length?<div className="overflow-hidden rounded-[10px] border border-line bg-surface" role="table" aria-label="Factures échues">
 <div role="row" className={'hidden gap-3 border-b border-line bg-[#F1F5F9] px-4 py-2.5 text-[13px] font-medium text-muted lg:grid '+grid}>
 {['Client','Nature','Retard','État','Montant TTC',''].map((h,i)=><span role="columnheader" key={i} className={i===4?'text-right':''}>{h}</span>)}</div>
 {rows.map(r=>{const d=Number(r.days_overdue),rc=Number(r.reminder_count)
-return <div role="row" key={r.invoice_id} className={'grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-b border-[#eef0f3] px-4 py-3 text-sm last:border-b-0 hover:bg-[#fafbfc] lg:items-center '+grid}>
+return <div role="row" key={r.invoice_id} className={'grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-b border-[var(--line-soft)] px-4 py-3 text-sm last:border-b-0 hover:bg-subtle lg:items-center '+grid}>
 <span role="cell" className="min-w-0"><span className="block truncate font-medium">{r.client_id?<a className="text-[#0F172A]!" href={'/clients/'+encodeURIComponent(r.client_id)}>{r.client_name||'Client sans nom'}</a>:r.client_name||'Client non relié'}</span><span className="block text-[13px] text-muted">{r.invoice_id} · {siteName(r.site)}<span className="lg:hidden"> · {label(INVOICE_CATEGORY,r.category)}</span></span></span>
 <span role="cell" className="text-right lg:hidden"><Amount value={r.amount_ttc} tax="TTC"/></span>
 <span role="cell" className="hidden lg:block">{label(INVOICE_CATEGORY,r.category)}<span className="block text-[13px] text-muted">échue le {date(r.due_date)}</span></span>

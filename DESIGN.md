@@ -54,12 +54,12 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 | `--ink` | `#0F172A` | Texte principal, titres, boutons principaux, élément actif du menu |
 | `--ink-2` | `#1E293B` | Survol des boutons principaux |
 | `--slate` (= `--accent`) | `#3B5470` | Liens, icônes, textes secondaires forts |
-| `--muted` | `#64748B` | Libellés, métadonnées |
+| `--muted` | `#56657A` | Libellés, métadonnées |
 | `--faint` | `#94A3B8` | Icônes inactives, traits de schéma |
-| `--line` | `#E5E7EB` | Bordures, séparateurs |
-| `--bg` | `#FAFAFA` | Fond de page |
-| `--surface` | `#FFFFFF` | Cartes, panneaux |
-| `--sunken` | `#F1F5F9` | Fond des contrôles segmentés, élément actif |
+| `--line` | `#D8DEE6` | Bordures, séparateurs |
+| `--bg` | `#E8ECF1` | Fond de page (gris bleuté doux : le blanc pur fatiguait les yeux) |
+| `--surface` | `#F5F7F9` | Cartes, panneaux |
+| `--sunken` | `#E3E8EE` | Fond des contrôles segmentés, élément actif |
 | `--ai` | `#06B6D4` | **IA uniquement** : remplissages, traits, points, bouton IA |
 | `--ai-light` | `#22D3EE` | Reflets, halo, survol du bouton IA |
 | `--ai-tint` | `#ECFEFF` | Fond des éléments remplis par l'IA |
@@ -139,7 +139,7 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 
 | Animation | Où | Signification |
 |---|---|---|
-| L'infini se construit le long de la boucle en 0,9 s, chaque point apparaît quand le tracé l'atteint, puis un point cyan parcourt la boucle | `app/loading.tsx` | Le système démarre / charge |
+| L'infini se construit le long de la boucle en 0,55 s, chaque point apparaît quand le tracé l'atteint, puis un point cyan parcourt la boucle | `app/loading.tsx` | Le système démarre / charge |
 | Reflet nuit → cyan sur une barre fine | Chargement | Cohérence de marque |
 | Points cyan du logo qui pulsent + « ✦ Un agent travaille… » | Barre latérale, pendant tout appel `/api/agents/*` | Un agent travaille |
 | Boucle gauche / droite / les deux allumées | Filtre Paris / Lyon / Groupe | Unification des sites |
