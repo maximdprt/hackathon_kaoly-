@@ -1,19 +1,40 @@
 'use client'
-import {Gauge,Menu,Snowflake,Users,Mic,Wallet,Workflow,FileText,PanelsTopLeft,MonitorPlay,Search,X} from 'lucide-react'
+import {Gauge,Menu,Snowflake,Users,Mic,Wallet,Workflow,FileText,MonitorPlay,Search,X,Refrigerator,Megaphone,Presentation,ChevronsUpDown,FileSignature} from 'lucide-react'
 import Link from 'next/link'
 import {usePathname,useRouter,useSearchParams} from 'next/navigation'
 import {useState,useEffect} from 'react'
 import {siteName} from '../lib/format'
-const links=[['/','Cockpit',Gauge],['/clients','Clients',Users],['/technicien','Technicien',Mic],['/cash','Cash',Wallet],['/agents','Agents IA',Workflow],['/demo','Démo',MonitorPlay],['/offre','L’offre',FileText]] as const
+import CommandPalette from './CommandPalette'
+const groups=[
+['Pilotage',[['/','Cockpit',Gauge],['/agents','Agents IA',Workflow]]],
+['Clients',[['/clients','Clients',Users],['/machines','Parc machines',Refrigerator],['/commercial','Commercial',Megaphone]]],
+['Opérations',[['/technicien','Technicien',Mic],['/cash','Cash',Wallet]]],
+['Présenter',[['/demo','Démo',MonitorPlay],['/offre','L’offre',FileText],['/contrat','Contrat',FileSignature],['/pitch','Pitch',Presentation]]],
+] as const
+const roles={Marion:['Marion','PDG','/'],Sandrine:['Sandrine','Bureau','/cash'],Technicien:['Technicien','Terrain','/technicien']} as const
+type Role=keyof typeof roles
+// Sans site : pages de présentation (le filtre n'y a pas de sens)
+const unscoped=['/demo','/contrat','/pitch','/technicien']
 export default function Shell({children}:{children:React.ReactNode}){
-const path=usePathname(), params=useSearchParams(),router=useRouter()
-const [open,set]=useState(false),[role,change]=useState('Marion')
-useEffect(()=>{change(localStorage.role||'Marion');set(false)},[path])
-const site=params.get('site')||'', suffix=site?'?site='+site:''
-if(path==='/technicien')return children
-return <><aside className={open?'show':''}><div className="brand"><Snowflake size={29}/>Brévane <span>OS</span><button className="mobile" onClick={()=>set(false)} aria-label="Fermer"><X/></button></div>
-<nav>{links.map(([href,label,Icon])=><Link key={href} href={href+(href==='/demo'?'':suffix)} className={(path===href||path.startsWith(href+'/'))?'active':''}><Icon size={19}/>{label}</Link>)}</nav>
-<div className="profile flex items-center gap-3"><strong>{role[0]}</strong><select aria-label="Changer de rôle" value={role} onChange={e=>{const r=e.target.value;localStorage.role=r;change(r);router.push((r==='Marion'?'/':r==='Sandrine'?'/cash':'/technicien')+suffix)}}><option value="Marion">Marion · PDG</option><option value="Sandrine">Sandrine · Bureau</option><option>Technicien</option></select></div></aside>
-<div className="desk"><header><button className="mobile" aria-label="Menu" onClick={()=>set(true)}><Menu/></button>
-<form action="/clients" className="lookup">{site&&<input type="hidden" name="site" value={site}/>}<input type="search" name="q" aria-label="Recherche clients" placeholder="Rechercher un client…"/><button aria-label="Rechercher"><Search size={18}/></button></form><small>Données au 1er décembre 2026</small>{path!=='/demo'&&<div className="segments">{['idf','lyon',''].map(s=>{const p=new URLSearchParams(params);if(s)p.set('site',s);else p.delete('site');p.delete('page');return <Link key={s} href={path+'?'+p} className={site===s?'chosen':''}>{siteName(s)}</Link>})}</div>}</header>
-<main>{children}</main></div></>}
+const path=usePathname(),params=useSearchParams(),router=useRouter()
+const [open,set]=useState(false),[role,change]=useState<Role>('Marion')
+useEffect(()=>{const r=localStorage.role;change(r in roles?r:'Marion');set(false)},[path])
+const site=params.get('site')||'',suffix=site?'?site='+site:''
+if(path==='/technicien'||path.startsWith('/pitch'))return <>{children}<CommandPalette/></>
+const [name,title]=roles[role]
+const active=(href:string)=>href==='/'?path==='/':path===href||path.startsWith(href+'/')
+return <>
+<aside className={open?'show':''} aria-label="Navigation principale">
+<div className="brand"><span className="logo"><Snowflake size={19}/></span>Brévane <span>OS</span><button className="mobile" onClick={()=>set(false)} aria-label="Fermer le menu"><X size={18}/></button></div>
+<nav>{groups.map(([group,links])=><div className="nav-group" key={group}><small>{group}</small>{links.map(([href,label,Icon])=><Link key={href} href={href+(unscoped.includes(href)?'':suffix)} className={active(href)?'active':''} aria-current={active(href)?'page':undefined}><Icon size={18} strokeWidth={1.75}/>{label}</Link>)}</div>)}</nav>
+<div className="profile"><span className="avatar" aria-hidden>{name[0]}</span><span className="who"><strong>{name}</strong><small>{title}</small></span><ChevronsUpDown size={16}/>
+<select aria-label="Changer de rôle de démonstration" value={role} onChange={e=>{const r=e.target.value as Role;localStorage.role=r;change(r);router.push(roles[r][2]+(r==='Technicien'?'':suffix))}}>{Object.entries(roles).map(([k,[n,t]])=><option key={k} value={k}>{n} · {t}</option>)}</select></div>
+</aside>
+<button className={'scrim'+(open?' show':'')} aria-label="Fermer le menu" tabIndex={-1} onClick={()=>set(false)}/>
+<div className="desk"><header><button className="mobile" aria-label="Ouvrir le menu" onClick={()=>set(true)}><Menu size={20}/></button>
+<button type="button" className="search" onClick={()=>window.dispatchEvent(new Event('open-command-palette'))} aria-label="Rechercher (Ctrl K)"><Search size={17}/><span>Rechercher un client, une facture…</span><kbd>Ctrl K</kbd></button>
+<small className="asof"><i aria-hidden/>Données au 1er décembre 2026</small>
+{!unscoped.includes(path)&&<div className="segments" role="group" aria-label="Agence">{['idf','lyon',''].map(s=>{const p=new URLSearchParams(params);if(s)p.set('site',s);else p.delete('site');p.delete('page');const q=p.toString();return <Link key={s} href={path+(q?'?'+q:'')} className={site===s?'chosen':''} aria-current={site===s?'true':undefined}>{siteName(s)}</Link>})}</div>}</header>
+<main>{children}</main></div>
+<CommandPalette/>
+</>}

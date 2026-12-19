@@ -1,0 +1,11 @@
+.page{min-height:100dvh;display:grid;grid-template-columns:auto minmax(0,520px);align-items:center;justify-content:center;gap:clamp(40px,7vw,104px);padding:24px 40px;background:var(--bg)}
+.aside{display:grid;gap:18px;align-content:center}
+.brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600}
+.brand svg{width:24px;height:24px}
+.brand span{color:var(--accent)}
+.art{width:100%;height:auto;margin:-8px 0 -4px}
+.aside h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.aside p{color:var(--muted);font-size:17px;line-height:1.55;max-width:46ch}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:500;min-height:44px}
+@media(max-width:1019px){.page{grid-template-columns:auto;padding:24px}.aside{display:none}}
+@media(max-width:767px){.page{display:block;padding:0}}

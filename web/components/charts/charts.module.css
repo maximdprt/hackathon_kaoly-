@@ -1,0 +1,55 @@
+/* Graphiques du cockpit : barres fines, extrémité arrondie 4 px côté valeur, carré côté ligne de base,
+   écart de 2 px couleur surface entre segments, texte toujours en encre (jamais dans la couleur de la série). */
+.chart{--c-accent:#1f5f99;--c-loss:#b42318;--c-gain:#067647;--c-neutral:#7d8794;--c-quiet:#b9cbe0;--c-track:#eef1f4;
+  background:white;border:1px solid var(--line,#dfe3e8);border-radius:9px;padding:20px;display:flex;flex-direction:column;gap:16px;margin:0}
+.head{display:flex;flex-direction:column;gap:2px}
+.head h2,.head h3{font-size:18px;font-weight:600;line-height:1.3;margin:0}
+.sub{font-size:13px;color:var(--muted,#5b6573)}
+.headline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:6px}
+.headline b{font-size:28px;line-height:1.15;letter-spacing:-.02em}
+.headline span{font-size:14px;color:var(--muted,#5b6573)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink,#14181f);list-style:none;margin:0;padding:0}
+.legend li{display:flex;align-items:center;gap:6px}
+.key{width:10px;height:10px;border-radius:2px;flex:none}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted,#5b6573)}
+.foot>details{margin-left:auto}
+.empty{font-size:14px;color:var(--muted,#5b6573);padding:12px 0}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Barres horizontales : libellé | piste | valeur */
+.bars{display:flex;flex-direction:column;gap:2px}
+.bar{display:grid;grid-template-columns:minmax(7rem,10.5rem) minmax(0,1fr) minmax(7.5rem,auto);align-items:center;gap:12px;padding:5px 6px;margin:0 -6px;border-radius:6px;font-size:14px}
+.bar:hover{background:#f4f7fa}
+.label{color:var(--ink,#14181f);overflow-wrap:anywhere}
+.track{display:flex;height:18px;gap:2px;align-items:stretch}
+.track.full{background:var(--c-track);border-radius:0 4px 4px 0}
+.seg{height:100%;min-width:2px}
+.seg:last-child{border-radius:0 4px 4px 0}
+.value{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.value b{font-weight:600}
+.value small{display:block;font-size:12px;color:var(--muted,#5b6573);line-height:1.3}
+
+/* Colonnes en petits multiples (Paris contre Lyon) : une échelle par indicateur, jamais d'axe partagé */
+.multiples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.panel{border:1px solid var(--line,#dfe3e8);border-radius:8px;padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px}
+.panel h3{font-size:14px;font-weight:600;margin:0;line-height:1.35}
+.panel p{font-size:12px;color:var(--muted,#5b6573);margin:0}
+.plot{display:flex;align-items:flex-end;justify-content:space-around;gap:2px;height:160px;border-bottom:1px solid #c3cad3;padding:30px 6% 0}
+.col{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1;max-width:96px}
+.col>b{position:absolute;bottom:calc(var(--h) + 6px);font-size:15px;font-weight:600;white-space:nowrap}
+.col>i{display:block;width:100%;max-width:24px;height:var(--h);border-radius:4px 4px 0 0;min-height:2px}
+.col:hover>i{filter:brightness(1.12)}
+.names{display:flex;justify-content:space-around;gap:2px;padding:0 6%;font-size:13px}
+.names span{flex:1;max-width:96px;text-align:center}
+.names .on{font-weight:600}
+
+@media(max-width:767px){
+  .chart{padding:16px}
+  .bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "t t";row-gap:4px}
+  .bar .label{grid-area:l}.bar .value{grid-area:v}.bar .track{grid-area:t}
+  .value small{display:inline;margin-left:6px}
+  .multiples{grid-template-columns:1fr}
+  .plot{height:140px}
+  .headline b{font-size:24px}
+}
+@media(forced-colors:active){.seg,.col>i{background:CanvasText!important}.track.full{border:1px solid CanvasText}}

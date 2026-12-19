@@ -1,28 +1,75 @@
 'use client'
 import {euro,date,siteName} from '@/lib/format'
-import {AGENT,AGENT_STATUS,label} from '@/lib/labels'
+import {AGENT,label} from '@/lib/labels'
 import {decide} from '@/app/decide'
 import {useState} from 'react'
 import {post,useAgent} from '@/lib/service'
-import {Check,Mail,ReceiptText,ShieldCheck,RefreshCw,Mic,ScanLine,Snowflake} from 'lucide-react'
+import {Check,Pencil,X,CircleCheck,Clock,FileText,ArrowUpRight,MapPin} from 'lucide-react'
+import {AgentIcon,DueChip,SOURCE_KIND} from './AgentIcon'
 export type Action=Record<string,any>
-const icons={facturation:ReceiptText,garanties:ShieldCheck,relances:Mail,renouvellements:RefreshCw,bon_vocal:Mic,radar:ScanLine,fgas:Snowflake}
-function time(v:string){return new Date(v).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'})}
-export default function Decision({a,compact=false}:{a:Action,compact?:boolean}){
-const [editing,edit]=useState(false),[busy,wait]=useState(false),[message,notify]=useState(''),[text,write]=useState(a.draft?.texte||a.detail||a.title),[expanded,expand]=useState(!compact)
-const pending=a.status==='en_attente',valid=a.status==='validee',Icon=icons[a.agent as keyof typeof icons]||ReceiptText
+function time(v:unknown){return v?new Date(String(v instanceof Date?v.toISOString():v)).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}):''}
+const person=(v:string)=>v.replace(/^demo:/,'')
+export default function Decision({a,compact=false,featured=false}:{a:Action,compact?:boolean,featured?:boolean}){
+const draftReady=useAgent('draft')
+const [editing,edit]=useState(false),[busy,wait]=useState(false),[message,notify]=useState(''),[text,write]=useState<string>(a.draft?.texte||a.detail||a.title),[expanded,expand]=useState(!compact)
+const [draft,setDraft]=useState<string>(a.draft?.texte||''),[showDraft,setShowDraft]=useState(false),[drafting,setDrafting]=useState(false)
+const [decided,setDecided]=useState<{status:string,by:string,at:string}|null>(null)
+const status=decided?.status||a.status,by=decided?.by||(a.decided_by?person(a.decided_by):''),at=decided?.at||a.decided_at
+const pending=status==='en_attente',valid=status==='validee',ignored=status==='ignoree'
 const table=a.source_table==='bon_vocal'?'scheduled_interventions':a.source_table
-const src=table&&a.source_id?table+'/'+encodeURIComponent(a.source_id.split(':')[0]):'agent_actions/'+a.id
-async function act(status:string){
+const sourceId=a.source_id?String(a.source_id).split(':')[0]:''
+const src=table&&sourceId?table+'/'+encodeURIComponent(sourceId):'agent_actions/'+a.id
+const sourceLabel=table&&sourceId?(SOURCE_KIND[table]||'Pièce')+' '+sourceId:'Action '+a.id
+async function fetchDraft(){
+const r=await post('draft',{action_id:a.id}),t=r.draft?.texte||''
+if(t)setDraft(t);return t as string}
+async function toggleDraft(){
+if(showDraft){setShowDraft(false);return}
+if(!draft){setDrafting(true);notify('');try{if(!await fetchDraft()){notify('Aucun brouillon disponible pour cette action.');return}}catch{notify('Rédaction impossible. Réessayez.');return}finally{setDrafting(false)}}
+setShowDraft(true)}
+async function act(next:string){
 wait(true);notify('')
-try{if(status==='ouvrir'){edit(true);if(!a.draft?.texte&&process.env.AGENT_ROUTES?.split(',').includes('draft')){const r=await post('draft',{action_id:a.id});write(r.draft.texte||text)}}
-else {const ok=await decide(a.id,status,localStorage.role,text)
-notify(!ok?'Décision déjà traitée ou texte invalide.':status==='modifier'?'Brouillon enregistré.':status==='validee'?'Action validée.':'Action ignorée.');edit(false)}}
+try{if(next==='ouvrir'){edit(true);setShowDraft(false);if(draft)write(draft);else if(draftReady){const t=await fetchDraft();if(t)write(t)}}
+else {const role=localStorage.role==='Sandrine'?'Sandrine':'Marion',ok=await decide(a.id,next,localStorage.role,text)
+if(!ok)notify('Décision déjà traitée ou texte invalide.')
+else if(next==='modifier'){setDraft(text);notify('Brouillon enregistré.')}
+else setDecided({status:next,by:role,at:new Date().toISOString()})
+edit(false)}}
 catch{notify('Opération impossible. Réessayez.')}finally{wait(false)}}
-return <article className={'card decision '+(valid?'approved':'')}>
-<div className="row"><small className="flex items-center gap-2"><Icon size={18}/>{label(AGENT,a.agent)} · {time(a.created_at)}</small><b className="text-lg">{a.amount_eur!=null&&euro(a.amount_eur)+(a.agent==='relances'?' TTC':' HT')+(a.recurring?'/an':'')}</b></div>
-<div className="row"><h3>{a.title}</h3>{a.client_id&&<a href={'/clients/'+a.client_id}>{a.client_name} · {siteName(a.site)}</a>}</div>
-{expanded&&<><p className="text-sm text-muted">{a.detail}</p>{a.due_on&&<small>Échéance le {date(a.due_on)}</small>}{a.draft?.lignes?.map((l:Action,i:number)=><div className="row text-sm" key={i}>{l.label}<b>{euro(l.montant)}</b></div>)}{a.draft?.texte&&!editing&&<details><summary>Voir le brouillon</summary><p className="whitespace-pre-line">{a.draft.texte}</p></details>}</>}
-{editing&&<textarea rows={6} disabled={busy} aria-label="Brouillon" value={text} onChange={e=>write(e.target.value)}/>}
-<div className="row"><span className={'badge '+(pending?'pending':valid?'gain':'')}>{label(AGENT_STATUS,a.status)}{a.decided_by&&' par '+a.decided_by.replace(/^demo:/,'')+' à '+time(a.decided_at)}</span><a className="source" href={'/source/'+src}>Source ↗</a>
-{pending&&<div className="flex flex-wrap gap-2">{editing?<><button disabled={busy||!text.trim()} onClick={()=>act('modifier')}>Enregistrer</button><button disabled={busy} onClick={()=>edit(false)}>Annuler</button></>:<><button className="primary" disabled={busy} onClick={()=>act('validee')}><Check size={16}/>Valider</button>{expanded?<><button disabled={busy} onClick={()=>act('ouvrir')}>Modifier</button><button disabled={busy} onClick={()=>act('ignoree')}>Ignorer</button></>:<button onClick={()=>expand(true)}>Examiner</button>}</>}</div>}</div>{message&&<small role="status">{message}</small>}</article>}
+const amount=a.amount_eur!=null&&a.amount_eur!==''?euro(a.amount_eur):null
+const unit=(a.agent==='relances'?'TTC':'HT')+(a.recurring?'/an':'')
+return <article aria-busy={busy} className={'@container rounded-xl border bg-white transition-[background-color,border-color] duration-200 ease-out motion-reduce:transition-none '
++(valid?'border-[#a6e2c4] bg-[#f3fbf6] ':ignored?'border-line bg-[#fafbfc] ':featured?'border-[#b9d1e6] ':'border-line hover:border-[#b9d1e6] ')
++(featured?'p-5 shadow-[0_1px_2px_rgb(16_24_40/.05),0_8px_24px_-12px_rgb(31_95_153/.25)]':'p-4 shadow-[0_1px_2px_rgb(16_24_40/.04)]')}>
+<div className="flex gap-3 @md:gap-4">
+<AgentIcon agent={a.agent} className={featured?'size-11':'size-10 @md:size-11'}/>
+<div className="min-w-0 flex-1">
+<div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+<div className="min-w-0 flex-1 basis-56">
+<p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-muted"><span className="font-semibold text-[#14181f]">{label(AGENT,a.agent)}</span>{a.created_at&&<time className="tabular-nums">{time(a.created_at)}</time>}
+{pending&&<span className="inline-flex items-center gap-1 rounded-md bg-[#fffaeb] px-1.5 py-px text-xs font-medium text-[#b54708] ring-1 ring-inset ring-[#fde3b0]"><Clock size={12} className="text-[#b54708]!"/>À valider</span>}</p>
+<h3 className={'mt-1 text-pretty leading-snug '+(featured?'text-[17px]!':'text-[15px]! @md:text-base!')}>{a.title}</h3>
+{a.client_id&&<p className="mt-1 flex items-center gap-1 text-[13px]"><MapPin size={13} className="shrink-0 text-muted!"/><a href={'/clients/'+a.client_id} className="font-medium">{a.client_name||'Fiche client'}</a><span className="text-muted">· {siteName(a.site)}</span></p>}
+</div>
+{(amount||a.due_on)&&<div className="flex shrink-0 flex-col items-end gap-1 text-right">
+{amount&&<p className="whitespace-nowrap text-lg font-semibold leading-6 tabular-nums tracking-tight @md:text-xl">{amount}<span className="ml-1 text-[13px] font-medium text-muted">{unit}</span></p>}
+<DueChip due={a.due_on}/>
+</div>}
+</div>
+{expanded&&<>
+{a.detail&&<p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[#3d4652]">{a.detail}{a.due_on&&<span className="text-muted"> Échéance le {date(a.due_on)}.</span>}</p>}
+{Array.isArray(a.draft?.lignes)&&a.draft.lignes.length>0&&<dl className="mt-3 divide-y divide-[#eef0f3] rounded-lg border border-line text-sm">{a.draft.lignes.map((l:Action,i:number)=><div className="flex justify-between gap-4 px-3 py-2" key={i}><dt className="text-[#3d4652]">{l.label}</dt><dd className="font-semibold tabular-nums">{euro(l.montant)}</dd></div>)}</dl>}
+{showDraft&&draft&&!editing&&<div className="mt-3 rounded-lg border border-line bg-[#fafbfc] transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none"><p className="flex items-center gap-2 border-b border-line px-3 py-2 text-xs font-medium text-muted"><FileText size={14}/>Brouillon rédigé par l’agent, rien n’est envoyé sans validation</p><p className="max-h-72 overflow-auto whitespace-pre-line px-3 py-2.5 text-sm leading-relaxed">{draft}</p></div>}
+</>}
+{editing&&<textarea rows={7} disabled={busy} aria-label="Brouillon" value={text} onChange={e=>write(e.target.value)} className="mt-3 w-full text-sm leading-relaxed"/>}
+<div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+{pending?<div className="flex flex-wrap gap-2">{editing?<><button className="primary" disabled={busy||!text.trim()} onClick={()=>act('modifier')}><Check size={16}/>Enregistrer</button><button disabled={busy} onClick={()=>edit(false)}>Annuler</button></>
+:<><button className="primary" disabled={busy} onClick={()=>act('validee')}><Check size={16}/>{busy?'Validation…':'Valider'}</button>{expanded?<><button disabled={busy} onClick={()=>act('ouvrir')}><Pencil size={15}/>Modifier</button><button disabled={busy} onClick={()=>act('ignoree')} className="border-transparent! bg-transparent! text-muted! hover:bg-[#f2f4f7]!"><X size={15} className="text-muted!"/>Ignorer</button></>:<button onClick={()=>expand(true)}>Examiner</button>}</>}</div>
+:<p key={status} role="status" className={'inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none '+(valid?'bg-[#ecfdf3] text-[#067647] ring-1 ring-inset ring-[#bfe8d1]':'bg-[#f2f4f7] text-muted')}>{valid?<CircleCheck size={16} className="text-[#067647]!"/>:<X size={15} className="text-muted!"/>}{valid?'Validé':'Ignoré'}{by&&' par '+by}{at&&' à '+time(at)}</p>}
+<div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
+{expanded&&!editing&&(draft||(pending&&draftReady))&&<button onClick={toggleDraft} disabled={drafting} className="min-h-0! border-0! bg-transparent! p-0! text-[13px]! font-medium hover:underline"><FileText size={14}/>{drafting?'Rédaction en cours…':showDraft?'Masquer le brouillon':'Voir le brouillon'}</button>}
+<a className="inline-flex items-center gap-0.5 font-medium" href={'/source/'+src}>Source · {sourceLabel}<ArrowUpRight size={14}/></a>
+</div>
+</div>
+{message&&<p role="status" className="mt-2 text-[13px] text-muted">{message}</p>}
+</div></div></article>}

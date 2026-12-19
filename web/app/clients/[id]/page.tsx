@@ -1,29 +1,107 @@
 import {gwp} from '@/lib/config/business'
 import {notFound} from 'next/navigation'
-import {Snowflake,ReceiptText,History,MessagesSquare,ClipboardList,Lightbulb} from 'lucide-react'
+import type {ReactNode} from 'react'
+import {Snowflake,ReceiptText,History,MessagesSquare,ClipboardList,ShieldCheck,MapPin,Phone,PhoneMissed,Mail,ArrowUpRight,ChevronRight,Lightbulb,Building2} from 'lucide-react'
 import {sql} from '@/lib/db'
 import {read} from '@/lib/queries'
 import {actions} from '@/lib/queries/actions'
+import {clientScore,SCORE_SQL} from '@/lib/queries/customers'
 import {date,euro,n,siteName} from '@/lib/format'
-import {label,RENEWAL_TYPE,CALL_REASON,VISIT_TYPE,OUTCOME,INTERVENTION_STATUS} from '@/lib/labels'
+import {label,RENEWAL_TYPE,CALL_REASON,VISIT_TYPE,OUTCOME,INTERVENTION_STATUS,CONTRACT_STATUS,INVOICE_CATEGORY,EMAIL_DIRECTION} from '@/lib/labels'
 import Decision from '@/components/Decision'
-function source(table:string,id:string){return <a className="source" href={'/source/'+table+'/'+encodeURIComponent(id)}>Source ↗</a>}
+type Row=Record<string,any>
+const REF=new Date(Date.UTC(2026,11,1))
+const short=(v:unknown)=>v?new Date(String(v instanceof Date?v.toISOString():v)).toLocaleDateString('fr-FR',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}):'Non renseigné'
+function age(v:unknown){if(!v)return '—';const d=new Date(String(v instanceof Date?v.toISOString():v)),m=(REF.getUTCFullYear()-d.getUTCFullYear())*12+REF.getUTCMonth()-d.getUTCMonth();return m<12?Math.max(m,0)+' mois':Math.floor(m/12)+(m<24?' an':' ans')}
+function Source({table,id,children='Source'}:{table:string,id:string,children?:ReactNode}){return <a className="inline-flex items-center gap-0.5 whitespace-nowrap text-[13px] font-medium" href={'/source/'+table+'/'+encodeURIComponent(id)}>{children}<ArrowUpRight size={14}/></a>}
+function Card({icon,title,aside,children,className=''}:{icon:ReactNode,title:ReactNode,aside?:ReactNode,children:ReactNode,className?:string}){
+return <section className={'rounded-xl border border-line bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/.04)] '+className}><div className="mb-4 flex items-start justify-between gap-3"><h2 className="text-[17px]! leading-tight">{icon}{title}</h2>{aside}</div>{children}</section>}
+function More({count,label,children}:{count:number,label:string,children:ReactNode}){return count>0?<details className="group mt-2"><summary className="inline-flex list-none items-center gap-1 text-[13px] font-medium [&::-webkit-details-marker]:hidden"><ChevronRight size={14} className="transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none"/>{label}</summary><div className="mt-1">{children}</div></details>:null}
+const Tag=({tone,children}:{tone:'loss'|'accent'|'pending',children:ReactNode})=><span className={'inline-flex items-center rounded-md px-2 py-0.5 text-[13px] font-medium ring-1 ring-inset '+(tone==='loss'?'bg-[#fef3f2] text-[#b42318] ring-[#fbd3cf]':tone==='pending'?'bg-[#fffaeb] text-[#b54708] ring-[#fde3b0]':'bg-[#eef5fb] text-[#1f5f99] ring-[#c9dbeb]')}>{children}</span>
+function Ring({score}:{score:number}){const r=46,c=2*Math.PI*r,v=Math.max(0,Math.min(100,score))
+return <div className="relative size-[116px] shrink-0"><svg viewBox="0 0 116 116" className="size-full -rotate-90" aria-hidden><circle cx="58" cy="58" r={r} fill="none" stroke="#e8edf2" strokeWidth="9"/><circle cx="58" cy="58" r={r} fill="none" stroke="#1f5f99" strokeWidth="9" strokeLinecap="round" strokeDasharray={`${c*v/100} ${c}`}/></svg>
+<p className="absolute inset-0 grid place-content-center text-center"><span className="text-[32px] font-semibold leading-none tracking-tight tabular-nums">{n(v)}</span><span className="mt-0.5 text-xs text-muted">sur 100</span></p></div>}
 export default async function Client({params}:{params:Promise<{id:string}>}){
 const {id}=await params
-const [[c],machines,contracts,invoices,visits,emails,calls,queue]=await Promise.all([read('client',id),read('machines',id),read('contracts',id),read('invoices',id),read('visits',id),read('emails',id),read('phone',id),actions({client:id,status:'en_attente',priority:true,limit:1})])
+const [[c],machines,contracts,invoices,visits,emails,calls,queue,score]=await Promise.all([read('client',id),read('machines',id),read('contracts',id),read('invoices',id),read('visits',id),read('emails',id),read('phone',id),actions({client:id,status:'en_attente',priority:true,limit:4}),clientScore(id)])
 if(!c)notFound()
 const siblings=c.siret_shared_cross_site?await sql`select name,site,client_id from brevane.clients where siret=${c.siret} and client_id<>${id}`:[]
-const open=invoices.filter(f=>f.is_open),overdue=open.reduce((s,f)=>s+(f.days_overdue?+f.amount_ttc:0),0)
-const events=[...emails.map(e=>({time:e.sent_at,channel:'Courriel',title:e.subject})),...calls.map(e=>({time:e.started_at,channel:e.answered?'Appel':'Appel manqué',title:label(CALL_REASON,e.reason)}))].sort((a,b)=>+new Date(b.time)-+new Date(a.time)).slice(0,5)
-return <><div><div className="row"><small>Fiche client · {siteName(c.site)}</small>{source('clients',id)}</div><h1 className="my-2">{c.name}</h1>{c.address} · {c.postal_code} {c.city} {overdue>0&&<span className="badge loss">À relancer</span>}
-{siblings.length>0&&<details><summary>Voir les doublons Paris / Lyon</summary>{siblings.map(s=><a key={s.client_id} href={'/clients/'+s.client_id}>{s.name} · {siteName(s.site)}</a>)}</details>}</div>
-<div className="three client">
-<div className="stack"><section className="card"><h2><Snowflake/>Parc machines · {n(c.machines)}</h2>{machines.map(m=>{
-const t=Number(m.charge_kg)*gwp[m.refrigerant]/1000
-const late=t>=5&&(!m.last_leak_check_on||new Date(m.last_leak_check_on)<new Date(t>=50?'2026-06-01':'2025-12-01'))
-return <div key={m.equipment_id} className="item"><b>{m.equipment_type} {m.brand}</b><p>{m.model} · depuis le {date(m.commissioned_on)}</p>{m.refrigerant&&<p>{m.refrigerant} · {n(m.charge_kg,2)} kg {t>0&&'· '+n(t,2)+' t éq. CO₂'}</p>}{t>=5&&<p>Contrôle F-gas · {date(m.last_leak_check_on)} {late&&<span className="badge loss">Contrôle en retard</span>}</p>}{source('equipment',m.equipment_id)}</div>})}{!machines.length&&'Aucune machine enregistrée.'}</section>
-<section className="card"><h2><ClipboardList/>Contrat de maintenance</h2>{contracts.map(k=><div key={k.contract_id} className="item"><b>{k.tier} · {k.status}</b><p>{euro(k.annual_price_ht)} HT/an · {label(RENEWAL_TYPE,k.renewal_type)}</p><p>Du {date(k.start_date)} au {date(k.end_date||k.next_anniversary)}</p>{source('contracts',k.contract_id)}</div>)}{!contracts.length&&'Hors contrat'}</section></div>
-<div className="stack"><section className="card"><h2><ReceiptText/>Factures et impayés</h2><div className={'text-2xl font-semibold '+(overdue?'text-loss':'')}>{euro(overdue)} TTC</div><small>En retard · {n(open.length)} factures ouvertes</small>{open.map(f=><div key={f.invoice_id} className="item"><div className="row"><a href={'/source/invoices/'+f.invoice_id}>Facture {f.invoice_id}</a><b>{euro(f.amount_ttc)}</b></div><small>{f.days_overdue?f.days_overdue+' j de retard':'Échéance le '+date(f.due_date)} · {n(f.reminder_count)} relances</small></div>)}</section>
-<section className="card"><h2><History/>Historique des interventions</h2>{visits.map(v=><div key={v.intervention_id} className="item"><small>{date(v.visit_date)} · {v.technician_name||'Équipe technique'}</small><p>{label(VISIT_TYPE,v.visit_type)} · {v.outcome?label(OUTCOME,v.outcome):label(INTERVENTION_STATUS,v.status)}</p><a href={'/source/interventions/'+v.intervention_id}>Voir le bon ↗</a></div>)}{!visits.length&&'Aucune intervention passée.'}</section></div>
-<div className="stack"><h2><Lightbulb/>Prochaine action</h2>{queue[0]?<Decision a={queue[0]}/>:<div className="card soft">{overdue?'Examiner les factures en retard avant de contacter le client.':!contracts.length&&machines.length?'Vérifier les besoins de maintenance du parc hors contrat.':'Aucune décision en attente.'}</div>}
-<section className="card"><h2><MessagesSquare/>Échanges récents</h2>{events.map((e,i)=><div className="item" key={i}><small>{date(e.time)} · {e.channel}</small><p>{e.title||'Sans objet'}</p></div>)}{!events.length&&'Aucun échange associé.'}</section></div></div></>}
+const open=invoices.filter(f=>f.is_open),late=open.filter(f=>Number(f.days_overdue)>0).sort((x,y)=>Number(y.days_overdue)-Number(x.days_overdue))
+const overdue=late.reduce((s,f)=>s+Number(f.amount_ttc),0),worst=late[0]
+const pendingOpen=open.filter(f=>!(Number(f.days_overdue)>0))
+const events=[...emails.map(e=>({time:e.sent_at,kind:'mail',channel:'Courriel '+label(EMAIL_DIRECTION,e.direction).toLowerCase(),title:e.subject||'Sans objet'})),...calls.map(e=>({time:e.started_at,kind:e.answered?'call':'missed',channel:e.answered?'Appel':'Appel manqué',title:e.reason?label(CALL_REASON,e.reason):'Motif non renseigné'}))].sort((a,b)=>+new Date(b.time)-+new Date(a.time)).slice(0,6)
+const fleet=(machines as Row[]).map(m=>{const t=Number(m.charge_kg)*(gwp[m.refrigerant]||0)/1000,last=m.last_leak_check_on?new Date(m.last_leak_check_on):null
+const lateCheck=t>=5&&(!last||last<new Date(t>=50?'2026-06-01':'2025-12-01'))
+const next=last&&t>=5?new Date(Date.UTC(last.getUTCFullYear(),last.getUTCMonth()+(t>=50?6:12),last.getUTCDate())):null
+return {...m,t,lateCheck,next} as Row})
+const fgas=fleet.filter(m=>m.t>=5).sort((a,b)=>Number(b.lateCheck)-Number(a.lateCheck)||b.t-a.t)
+const illustration=machines.some(m=>/chambre|cellule|condensation/i.test(m.equipment_type))?'chambre-froide':'vitrine'
+const active=contracts.filter(k=>k.status==='actif')
+const sc:Row=score||{},pts={b:Math.min(sc.breakdowns_no_contract_12m||0,5)*5,f:Math.min(sc.fgas_due_machines||0,4)*5,k:sc.contract_at_risk?20:0,o:sc.overdue_invoices>0?15:0,r:Number(sc.revenue_12m_ht)>=5000?20:Number(sc.revenue_12m_ht)>=1000?10:0}
+const criteria:[string,string,number,number][]=[['Pannes hors contrat, 12 mois',n(sc.breakdowns_no_contract_12m),pts.b,25],['Machines F-gas en retard',n(sc.fgas_due_machines),pts.f,20],['Contrat à risque',sc.contract_at_risk?'Oui':'Non',pts.k,20],['Impayés en retard',sc.overdue_invoices>0?euro(sc.overdue_ttc):'Aucun',pts.o,15],['Chiffre d’affaires 12 mois',euro(sc.revenue_12m_ht)+' HT',pts.r,20]]
+const convert=(sc.breakdowns_no_contract_12m||0)>=3&&!active.length
+const next=queue[0]
+const fallback=overdue?'Examiner les factures en retard avant de contacter le client.':!active.length&&machines.length?'Vérifier les besoins de maintenance du parc hors contrat.':'Aucune décision en attente pour ce client.'
+const MACHINES=6,VISITS=6,INVOICES=5
+const machineRow=(m:Row)=><tr key={m.equipment_id} className="border-t border-[#eef0f3]"><td className="py-2 pr-2"><a href={'/source/equipment/'+encodeURIComponent(m.equipment_id)} className="font-medium text-[#14181f]! hover:text-[#1f5f99]!">{m.equipment_type}</a></td><td className="py-2 pr-2 text-[#3d4652]">{m.brand}</td><td className="whitespace-nowrap py-2 pr-2 tabular-nums text-[#3d4652]">{age(m.commissioned_on)}</td><td className="py-2 pr-2 text-[#3d4652]">{m.refrigerant||'—'}</td><td className="whitespace-nowrap py-2 text-right tabular-nums">{Number(m.charge_kg)>0?n(m.charge_kg,2)+' kg':'—'}</td></tr>
+const visitRow=(v:Row)=><li key={v.intervention_id} className="relative pb-4 pl-6 last:pb-0"><span aria-hidden className={'absolute left-0 top-1.5 size-[11px] rounded-full border-2 bg-white '+(v.status==='annulee'?'border-[#c4cbd4]':v.outcome&&v.outcome!=='resolu'?'border-[#b54708]':'border-[#1f5f99]')}/>
+<p className="flex flex-wrap items-baseline justify-between gap-x-3"><span className="text-[13px] tabular-nums text-muted">{short(v.visit_date)}</span><a href={'/source/interventions/'+encodeURIComponent(v.intervention_id)} className="text-[13px]">Bon {v.intervention_id}</a></p>
+<p className="text-sm font-medium">{label(VISIT_TYPE,v.visit_type)}<span className="font-normal text-muted"> · {v.outcome?label(OUTCOME,v.outcome):label(INTERVENTION_STATUS,v.status)}</span></p>
+<p className="text-[13px] text-muted">{v.technician_name||'Équipe technique'}{v.reported_symptom?' · '+v.reported_symptom:''}</p></li>
+const invoiceRow=(f:Row)=><li key={f.invoice_id} className="flex items-center justify-between gap-3 border-t border-[#eef0f3] py-2.5"><div className="min-w-0"><a href={'/source/invoices/'+encodeURIComponent(f.invoice_id)} className="text-sm font-medium">{label(INVOICE_CATEGORY,f.category)} · {f.invoice_id}</a><p className="text-[13px] text-muted">{Number(f.days_overdue)>0?<span className="font-medium text-[#b42318]">{n(f.days_overdue)} j de retard</span>:'Échéance le '+date(f.due_date)} · {n(f.reminder_count)} relance{Number(f.reminder_count)>1?'s':''}</p></div><b className="whitespace-nowrap tabular-nums">{euro(f.amount_ttc)}</b></li>
+return <>
+<div>
+<nav aria-label="Fil d’Ariane" className="mb-3 flex items-center gap-1 text-[13px]"><a href="/clients">Clients</a><ChevronRight size={14} className="text-muted!"/><span className="text-muted">Fiche {siteName(c.site)}{c.siret_shared_cross_site?' · présent à Paris et Lyon':''}</span></nav>
+<div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_auto]">
+<div className="min-w-0">
+<h1 className="text-balance text-[34px]! leading-[1.1]! tracking-tight">{c.name}</h1>
+<p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-[#3d4652]"><span className="inline-flex items-center gap-1.5"><MapPin size={16} className="text-muted!"/>{c.address?c.address+', ':''}{c.postal_code} {c.city}</span>{c.segment&&<span className="inline-flex items-center gap-1.5"><Building2 size={16} className="text-muted!"/>{c.segment}{c.chain?' · '+c.chain:''}</span>}</p>
+<div className="mt-3 flex flex-wrap items-center gap-2"><Tag tone="accent">{siteName(c.site)}</Tag>{overdue>0&&<Tag tone="loss">À relancer</Tag>}{(sc.fgas_due_machines||0)>0&&<Tag tone="accent">Obligation F-gas</Tag>}{convert&&<Tag tone="pending">À convertir</Tag>}{sc.contract_at_risk&&<Tag tone="pending">À renouveler</Tag>}</div>
+{(c.contact_name||c.phone||c.email)&&<p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">{c.contact_name&&<span className="text-[#3d4652]">{c.contact_name}</span>}{c.phone&&<a href={'tel:'+String(c.phone).replace(/\s/g,'')} className="inline-flex items-center gap-1.5"><Phone size={14}/>{c.phone}</a>}{c.email&&<a href={'mailto:'+c.email} className="inline-flex items-center gap-1.5"><Mail size={14}/>{c.email}</a>}<Source table="clients" id={id}>Fiche source</Source></p>}
+{siblings.length>0&&<More count={siblings.length} label={'Voir la fiche jumelle ('+siblings.map(s=>siteName(s.site)).join(', ')+')'}>{siblings.map(s=><a key={s.client_id} className="block text-sm" href={'/clients/'+s.client_id}>{s.name} · {siteName(s.site)}</a>)}</More>}
+</div>
+<section aria-label="Score client" className="flex flex-wrap items-center gap-5 rounded-xl border border-line bg-white p-4 shadow-[0_1px_2px_rgb(16_24_40/.04)] sm:flex-nowrap">
+<Ring score={Number(sc.score)||0}/>
+<div className="min-w-0 flex-1 sm:w-[300px]">
+<div className="flex items-baseline justify-between gap-3"><h2 className="text-base!">Score client</h2><details className="relative"><summary className="list-none text-[13px] font-medium [&::-webkit-details-marker]:hidden">Source ↗</summary><pre className="absolute right-0 z-10 mt-2 max-h-80 w-[min(560px,80vw)] overflow-auto whitespace-pre-wrap rounded-lg border border-line bg-white p-3 text-[11px] leading-snug shadow-lg">{SCORE_SQL}</pre></details></div>
+<p className="text-xs text-muted">Plus il est haut, plus le client mérite une action</p>
+<ul className="mt-2 space-y-1">{criteria.map(([l,v,p,max])=><li key={l} className="flex items-center gap-2 text-[13px]"><span className="min-w-0 flex-1 truncate text-[#3d4652]" title={l}>{l}</span><span className="shrink-0 tabular-nums text-muted">{v}</span><span className={'w-12 shrink-0 text-right font-semibold tabular-nums '+(p?'text-[#1f5f99]':'text-[#a3acb8]')}>+{p}<span className="font-normal text-[#a3acb8]">/{max}</span></span></li>)}</ul>
+</div></section>
+</div></div>
+<div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_360px] lg:grid-cols-2">
+<div className="order-2 space-y-4 xl:order-1">
+<Card icon={<Snowflake size={19} strokeWidth={1.75}/>} title={<>Parc machines <span className="font-normal text-muted tabular-nums">· {n(c.machines)}</span></>} aside={machines.length>0&&<img src={'/illustrations/'+illustration+'.webp'} alt="" width={800} height={640} loading="lazy" className="-my-2 h-14 w-auto"/>}>
+{machines.length?<><div className="-mx-1 overflow-x-auto px-1"><table className="w-full text-sm"><thead><tr className="text-left text-xs text-muted"><th className="pb-2 pr-2 font-medium">Machine</th><th className="pb-2 pr-2 font-medium">Marque</th><th className="pb-2 pr-2 font-medium">Âge</th><th className="pb-2 pr-2 font-medium">Gaz</th><th className="pb-2 text-right font-medium">Charge</th></tr></thead><tbody>{machines.slice(0,MACHINES).map(machineRow)}</tbody></table></div>
+<More count={machines.length-MACHINES} label={'Voir les '+n(machines.length)+' machines'}><table className="w-full text-sm"><tbody>{machines.slice(MACHINES).map(machineRow)}</tbody></table></More></>:<p className="text-sm text-muted">Aucune machine enregistrée.</p>}
+</Card>
+<Card icon={<ClipboardList size={19} strokeWidth={1.75}/>} title="Contrat de maintenance">
+{contracts.length?<ul className="space-y-3">{contracts.map(k=><li key={k.contract_id} className="rounded-lg border border-[#eef0f3] p-3"><div className="flex items-start justify-between gap-3"><p className="font-semibold">{k.tier} <span className={'ml-1 rounded-md px-1.5 py-px text-xs font-medium '+(k.status==='actif'?'bg-[#ecfdf3] text-[#067647]':'bg-[#f2f4f7] text-muted')}>{label(CONTRACT_STATUS,k.status)}</span></p><b className="whitespace-nowrap tabular-nums">{euro(k.annual_price_ht)}<span className="text-[13px] font-normal text-muted"> HT/an</span></b></div>
+<p className="mt-1 text-[13px] text-muted">{label(RENEWAL_TYPE,k.renewal_type)} · du {date(k.start_date)} au {date(k.end_date||k.next_anniversary)}</p><div className="mt-1"><Source table="contracts" id={k.contract_id}>Contrat {k.contract_id}</Source></div></li>)}</ul>:<p className="text-sm text-[#3d4652]">Aucun contrat. {machines.length>0&&<span className="text-muted">{n(machines.length)} machine{machines.length>1?'s':''} entretenue{machines.length>1?'s':''} à l’intervention.</span>}</p>}
+</Card>
+<Card icon={<ShieldCheck size={19} strokeWidth={1.75}/>} title="Contrôle F-gas" aside={fgas.length>0&&<span className="text-[13px] text-muted">{n(fgas.filter(m=>m.lateCheck).length)} en retard</span>}>
+{fgas.length?<ul>{fgas.slice(0,4).map(m=><li key={m.equipment_id} className="flex items-start justify-between gap-3 border-t border-[#eef0f3] py-2.5 first:border-0 first:pt-0"><div className="min-w-0"><p className="text-sm font-medium">{m.equipment_type}</p><p className="text-[13px] text-muted">{m.refrigerant} · {n(m.t,1)} t éq. CO₂ · {m.last_leak_check_on?'contrôlé le '+date(m.last_leak_check_on):'aucun contrôle enregistré'}</p></div>{m.lateCheck?<Tag tone="loss">En retard</Tag>:<span className="whitespace-nowrap text-[13px] text-[#067647]">À jour{m.next?' · '+short(m.next):''}</span>}</li>)}</ul>:<p className="text-sm text-muted">Aucune machine soumise (moins de 5 t éq. CO₂).</p>}
+</Card>
+</div>
+<div className="order-3 space-y-4 xl:order-2">
+<Card icon={<ReceiptText size={19} strokeWidth={1.75}/>} title="Factures et impayés" aside={worst&&<Source table="v_receivables" id={worst.invoice_id}/>}>
+<p className={'text-[34px] font-semibold leading-none tracking-tight tabular-nums '+(overdue>0?'text-[#b42318]':'text-[#14181f]')}>{euro(overdue)}<span className="ml-1.5 text-base font-medium text-muted">TTC</span></p>
+<p className="mt-2 text-sm">{overdue>0?<><span className="font-semibold text-[#b42318]">{n(worst.days_overdue)} jours de retard</span><span className="text-muted"> au plus · {n(late.length)} facture{late.length>1?'s':''} en retard · {n(worst.reminder_count)} relance{Number(worst.reminder_count)>1?'s':''}</span></>:<span className="text-muted">Aucun impayé en retard · {n(open.length)} facture{open.length>1?'s':''} ouverte{open.length>1?'s':''}</span>}</p>
+<p className="mt-1 text-[13px] text-muted">Chiffre d’affaires 12 mois : {euro(c.revenue_12m_ht)} HT</p>
+{open.length>0&&<><ul className="mt-3">{[...late,...pendingOpen].slice(0,INVOICES).map(invoiceRow)}</ul><More count={open.length-INVOICES} label={'Voir les '+n(open.length)+' factures ouvertes'}><ul>{[...late,...pendingOpen].slice(INVOICES).map(invoiceRow)}</ul></More></>}
+</Card>
+<Card icon={<History size={19} strokeWidth={1.75}/>} title="Historique des interventions" aside={visits.length>0&&<span className="text-[13px] text-muted">{n(visits.length)} dernières</span>}>
+{visits.length?<><ol className="relative before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-line">{visits.slice(0,VISITS).map(visitRow)}</ol><More count={visits.length-VISITS} label="Tout l’historique"><ol className="relative pt-2 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-line">{visits.slice(VISITS).map(visitRow)}</ol></More></>:<p className="text-sm text-muted">Aucune intervention passée.</p>}
+</Card>
+</div>
+<div className="order-1 space-y-4 lg:col-span-2 xl:order-3 xl:col-span-1">
+<section aria-label="Prochaine meilleure action" className="rounded-xl border border-[#c9dbeb] bg-[#eef5fb] p-2 pt-4">
+<h2 className="px-3 pb-3 text-[19px]! leading-tight"><Lightbulb size={20} strokeWidth={1.75}/>Prochaine meilleure action</h2>
+{next?<Decision a={next} featured/>:<div className="rounded-xl border border-line bg-white p-4 text-sm text-[#3d4652]">{fallback}</div>}
+{queue.length>1&&<p className="px-3 pb-1 pt-3 text-[13px] text-muted">{n(queue.length-1)} autre{queue.length>2?'s':''} action{queue.length>2?'s':''} en attente · <a href={'/agents?status=en_attente'}>Ouvrir le journal</a></p>}
+</section>
+<Card icon={<MessagesSquare size={19} strokeWidth={1.75}/>} title="Échanges récents">
+{events.length?<ul>{events.map((e,i)=>{const Icon=e.kind==='mail'?Mail:e.kind==='missed'?PhoneMissed:Phone
+return <li key={i} className="flex gap-3 border-t border-[#eef0f3] py-2.5 first:border-0 first:pt-0"><span className={'mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg '+(e.kind==='missed'?'bg-[#fef3f2]':'bg-[#f2f4f7]')}><Icon size={15} strokeWidth={1.75} className={e.kind==='missed'?'text-[#b42318]!':'text-muted!'}/></span><div className="min-w-0"><p className="text-[13px] text-muted">{e.channel} · {date(e.time)}</p><p className="line-clamp-2 text-sm">{e.title}</p></div></li>})}</ul>:<p className="text-sm text-muted">Aucun échange associé.</p>}
+</Card>
+</div>
+</div></>}

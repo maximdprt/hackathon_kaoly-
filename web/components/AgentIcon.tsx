@@ -1,0 +1,14 @@
+import {ReceiptText,ShieldCheck,Mail,RefreshCw,Mic,Radar,Snowflake,type LucideIcon} from 'lucide-react'
+// Utilisable côté serveur et côté client (pas de 'use client')
+export const AGENT_ICONS:Record<string,LucideIcon>={facturation:ReceiptText,garanties:ShieldCheck,relances:Mail,renouvellements:RefreshCw,radar:Radar,fgas:Snowflake,bon_vocal:Mic}
+export const SOURCE_KIND:Record<string,string>={interventions:'Bon',scheduled_interventions:'Bon',invoices:'Facture',contracts:'Contrat',equipment:'Machine',clients:'Client',warranty_claims:'Garantie'}
+export function AgentIcon({agent,size=20,className=''}:{agent:string,size?:number,className?:string}){
+const Icon=AGENT_ICONS[agent]||ReceiptText
+return <span aria-hidden className={'grid shrink-0 place-items-center rounded-[10px] bg-[#eef5fb] ring-1 ring-inset ring-[#d3e3f1] '+className}><Icon size={size} strokeWidth={1.75}/></span>}
+// Jours restants avant l'échéance, au 01/12/2026 (date de référence des données)
+const REF=Date.UTC(2026,11,1)
+export function daysLeft(v:unknown){if(!v)return null;const d=new Date(String(v instanceof Date?v.toISOString():v));return Math.round((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-REF)/864e5)}
+export function DueChip({due}:{due:unknown}){
+const d=daysLeft(due);if(d==null)return null
+const tone=d<=7?'bg-[#fef3f2] text-[#b42318] ring-[#fbd3cf]':d<=30?'bg-[#fffaeb] text-[#b54708] ring-[#fde3b0]':'bg-[#f2f4f7] text-[#5b6573] ring-[#e1e5ea]'
+return <span title="Jours restants avant l’échéance, au 1er décembre 2026" className={'inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums ring-1 ring-inset '+tone}>{d<0?'Échue depuis '+(-d)+' j':d===0?'Échéance J-0':'J-'+d}</span>}
