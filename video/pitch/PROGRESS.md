@@ -1,0 +1,28 @@
+﻿- 16:32 Codex en cours — spec et journal lus, dossier de production créé.
+- 16:33 Palette, fontes, logo, captures, NumPy et FFmpeg identifiés.
+- 16:34 Test Edge via Playwright OK. Cadrages validés sur planche, onglet Cash seul exploitable dans cash-1440.
+- Moteur écrit pour capturer les 1 800 images et les encoder en flux vers FFmpeg.
+- Page HTML et fonctions de mouvement, recadrage, tracé et clic écrites.
+- Séquences de contexte et de pertes écrites, 42 temps.
+- 18 aperçus relus, cadrages ajustés. Téléchargements CC0 et Pixabay infructueux dans les quatre minutes, option synthèse retenue.
+- Musique originale de 60 s synthétisée en stéréo, grille de 18 images par temps.
+- 16:38 Capture Playwright — 306/1800 images.
+- Crédits musique, visuels et données rédigés dans docs/video-credits.md.
+- 16:38 Capture Playwright — 756/1800 images.
+- 16:39 Capture Playwright — 1350/1800 images.
+- 16:39 Capture Playwright — 1656/1800 images.
+- 16:39 Capture Playwright — 1800/1800 images.
+- 16:39 MP4 et affiche JPEG exportés dans web/public/video/.
+- ffprobe OK, 60 s, 1080p30, H.264 + AAC, 21078448 octets. Pulsation vérifiée et 12 images extraites.
+- V1 relue sur 12 images. Extrait musical écouté et transitions à affiner.
+- V2 : caméra rapprochée sur le rapport, la garantie et le devis, convergence de 1 859 points et nouveau mouvement du logo.
+- 27 plans contrôlés, ajustement du zoom et du clic sur Valider. Rendu V2 lancé.
+- 16:42 Capture Playwright — 306/1800 images.
+- 16:43 Capture Playwright — 756/1800 images.
+- Instructions de reproduction, source des chiffres et méthode de contrôle documentées.
+- 16:43 Capture Playwright — 1350/1800 images.
+- 16:43 Capture Playwright — 1656/1800 images.
+- 16:44 Capture Playwright — 1800/1800 images.
+- 16:44 MP4 et affiche JPEG exportés dans web/public/video/.
+- ffprobe OK, 60 s, 1080p30, H.264 + AAC, 22970188 octets. Pulsation vérifiée et 12 images extraites.
+- 16:44 V2 à relire — 12 vues à 5 s d’intervalle, raccords et affiche contrôlés. Aucun gel de 0,6 s. Copies publiques identiques aux exports, fichiers de travail régénérables retirés.

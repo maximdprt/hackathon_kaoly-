@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sentinel · Every job, billed.</title>
+<style>
+@font-face{font-family:Display;src:url(../../web/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:Body;src:url(../../web/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2);font-weight:400 700}
+body{margin:0;background:#0b2240}canvas{display:block;width:100vw}
+</style>
+<canvas id="canvas" width="1920" height="1080"></canvas>
+<script src="film.js"></script>
+<script>
+ready.then(()=>{let start=performance.now();function play(t){draw(Math.floor((t-start)*.03)%1800);requestAnimationFrame(play)}
+if(location.search==='?play') requestAnimationFrame(play);else draw(1755)})
+</script>
