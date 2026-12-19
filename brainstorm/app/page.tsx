@@ -1,4 +1,4 @@
-import { agentIdeas, backendStatus, builderbaseFields, demoLoop, supabaseOptions, urgent, claims, company, contractExamples, contractMust, deliverables, jury, kaolyLayers, leaks, quotes, scoring, swot, timeline, traps } from "@/lib/content";
+import { teamIdeas, agentIdeas, backendStatus, builderbaseFields, demoLoop, supabaseOptions, urgent, claims, company, contractExamples, contractMust, deliverables, jury, kaolyLayers, leaks, quotes, scoring, swot, timeline, traps } from "@/lib/content";
 import { AgentPicker, Countdown, IdeaBoard, Notes, OfferCalculator, PitchTimer, RaiseBlock } from "./tools";
 
 const nav = [
@@ -213,6 +213,11 @@ export default function Page() {
 
         <Section id="pistes" title="Les pistes" intro="Chacun note de 0 à 5. Les votes et les notes restent dans ce navigateur.">
           <IdeaBoard />
+          <h3 className="mt-10 text-lg font-semibold">Les idées de l'équipe</h3>
+          <p className="mt-1 text-sm text-muted">Ajoutées par Maxim et Corentin, avec les chiffres des données en regard.</p>
+          <div className="mt-4">
+            <IdeaBoard items={teamIdeas} />
+          </div>
           <div className="mt-6 rounded-lg border border-ice-700 bg-ice-50 p-5 text-[15px] leading-relaxed">
             <div className="font-semibold">Reco de Claude : B comme moteur business, A comme interface</div>
             <p className="mt-2">

@@ -137,6 +137,45 @@ export const ideas: Idea[] = [
   },
 ];
 
+export const teamIdeas: Idea[] = [
+  {
+    id: "equipe-bon-vocal",
+    title: "E. Bon d'intervention vocal → facture le jour même",
+    pitch: "Le technicien dicte en français dans son camion. L'IA remplit le bon (machine, pièces, gaz F, temps passé) et prépare la facture dans un format unique Paris + Lyon. Bonus : rapprocher interventions et factures pour chiffrer ce qui n'a jamais été facturé.",
+    pros: [
+      "Le chiffre bonus existe déjà : 124 k€/an jamais facturés (Lyon 10,5 % des visites), vérifiable",
+      "Supprime la ressaisie du vendredi à Lyon, encaissement plus rapide : vital en sauvegarde",
+      "Colle au persona du technicien dans son camion",
+    ],
+    cons: ["Proche de la piste A : à fusionner", "La démo vocale doit marcher en live"],
+  },
+  {
+    id: "equipe-dispatch",
+    title: "F. Dispatch autopilote",
+    pitch: "Replanifier les 190 interventions du 1er au 5 décembre selon les deux sites, les compétences, l'historique des machines, le contenu des camions et la météo (canicule = pannes de froid).",
+    pros: [
+      "Démo live très parlante : avant / après en km, en heures, en taux de réparation au premier passage",
+      "Les données existent : interventions_planifiees.csv (190 jobs) + planning_techniciens.csv",
+      "Premier passage réel à 69 % : chaque point gagné évite des retours (≈ 5 600/an)",
+    ],
+    cons: [
+      "Optimisation de tournées = risque technique en 7 h",
+      "Pas de canicule début décembre : la météo pèse peu dans la démo",
+    ],
+  },
+  {
+    id: "equipe-revenus",
+    title: "G. Nouveau chiffre d'affaires",
+    pitch: "À partir des 28 580 machines (âge, pannes, gaz réglementés), repérer les clients à risque parmi les 5 259, générer les offres de contrat préventif ou de mise en conformité F-gas, et chiffrer le potentiel.",
+    pros: [
+      "Chiffres déjà calculés : 549 k€/an de contrôles F-gas jamais proposés, 1 932 clients à ≥ 3 pannes/an sans contrat",
+      "« On vous fait gagner de l'argent sans embaucher » : le message le plus fort pour une boîte en perte",
+      "Le plus ambitieux : score créativité",
+    ],
+    cons: ["Moins de « wow » côté technicien", "Du chiffre d'affaires, pas de la marge : à défendre en Q&R"],
+  },
+];
+
 export const pitch = [
   { start: 0, end: 15, title: "Accroche", body: "Un chiffre qui fait mal : « Brévane doit trouver 1 M€. Dans ses propres données, il y a X € qui fuient chaque année. »" },
   { start: 15, end: 75, title: "Démo live", body: "Le technicien parle, les agents agissent : facture, garantie, client prévenu. Sur les vraies données." },
@@ -174,7 +213,7 @@ export const builderbaseFields = [
 export const backendStatus = [
   { label: "Schéma Postgres `brevane` (tables, index, sécurité RLS)", state: "en cours" },
   { label: "Nettoyage des 20 fichiers (Paris + Lyon unifiés)", state: "en cours" },
-  { label: "Mails, Teams, appels avec recherche plein texte en français", state: "en cours" },
+  { label: "Mails, Teams, appels avec recherche plein texte en français (141 405 lignes, 0 perdue)", state: "fait" },
   { label: "Chargement dans Supabase", state: "bloqué" },
 ];
 

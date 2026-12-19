@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { agentIdeas, deadline, ideas, pitch } from "@/lib/content";
+import { agentIdeas, deadline, ideas, pitch, type Idea } from "@/lib/content";
 
 function useStored<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(initial);
@@ -38,7 +38,7 @@ export function Countdown() {
   );
 }
 
-export function IdeaBoard() {
+export function IdeaBoard({ items = ideas }: { items?: Idea[] }) {
   const [votes, setVotes] = useStored<Record<string, Record<string, number>>>("votes", {});
   const [notes, setNotes] = useStored<Record<string, string>>("idea-notes", {});
   const people = ["Maxim", "Coéquipier"];
@@ -46,7 +46,7 @@ export function IdeaBoard() {
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      {ideas.map((idea) => {
+      {items.map((idea) => {
         const total = people.reduce((s, p) => s + (votes[idea.id]?.[p] ?? 0), 0);
         return (
           <article key={idea.id} className="rounded-lg border border-line bg-white p-5">
