@@ -172,7 +172,27 @@ export async function analyseBon(input: { text: string; planned_id?: string | nu
       raw = rulesExtract(text, parts, brand)
     }
   } else raw = rulesExtract(text, parts, brand)
+  return finalize(text, mode, raw, ctx, parts)
+}
 
+/** Recalcule côté serveur garantie et facture à partir d'un bon (éventuellement modifié par le technicien).
+ *  Seuls les champs saisissables sont repris ; les prix viennent toujours de la base. */
+export async function recomputeBon(r: BonResult): Promise<BonResult> {
+  const ctx = await loadContext(r.bon?.planned_id ?? null)
+  const parts = await candidateParts(ctx?.brand ?? null)
+  const b = r.bon
+  const raw = {
+    panne: String(b?.panne ?? '').slice(0, 300), travail: String(b?.travail ?? '').slice(0, 500),
+    pieces: (b?.pieces ?? []).map((p) => ({ part_ref: String(p.part_ref), quantity: Math.min(Math.max(Number(p.quantity) || 1, 1), 20), a_commander: Boolean(p.a_commander) })),
+    temps_min: Math.min(Math.max(Number(b?.temps_min) || 60, 1), 600),
+    resultat: (['resolu', 'piece_a_commander', 'non_resolu', 'devis_a_faire'].includes(String(b?.resultat)) ? b.resultat : 'resolu') as Bon['resultat'],
+    fluide: { manipule: Boolean(b?.fluide?.manipule), gaz: null, kg: b?.fluide?.kg ?? null },
+  }
+  return finalize(String(r.transcript ?? '').slice(0, 4000), r.mode === 'llm' ? 'llm' : 'regles', raw, ctx, parts)
+}
+
+function finalize(text: string, mode: 'llm' | 'regles', raw: ReturnType<typeof rulesExtract>, ctx: Context | null, parts: Awaited<ReturnType<typeof candidateParts>>): BonResult {
+  const brand = ctx?.brand ?? null
   const site: Site = (ctx?.site as Site) ?? 'lyon'
   const visitDate = ctx?.scheduled_date ?? REFERENCE_DATE
   const coverage = ctx?.contract_status === 'actif' ? ctx.tier : null
