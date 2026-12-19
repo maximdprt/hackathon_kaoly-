@@ -10,6 +10,7 @@ Tu construis **Brévane OS** dans ce repo, avec Claude. C'est la démo d'un hack
 4. `docs/spec/02-data-contract.md` — les requêtes SQL exactes et vérifiées de chaque écran, les traductions des valeurs de la base.
 5. `docs/spec/05-agents-contract.md` — ce que Claude fournit (table `agent_actions`, routes `/api/agents/*`) et que tu appelles.
 6. `docs/spec/06-demo-and-submission.md` — le parcours de démo, le déploiement, les vérifications.
+6 bis. **`docs/spec/07-decisions.md` — décisions prises après ta revue : elles priment sur tout le reste (ordre P0/P1/P2, scénario PLAN-2026-0181, routes des agents, calculs).**
 7. Les maquettes `brainstorm/public/visuels/*.png` : c'est la cible visuelle.
 8. `AGENTS.md` et `COLLAB.md` (règles de collaboration).
 
