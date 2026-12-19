@@ -44,11 +44,11 @@ const tiles:[string,string,string,string][]=[
 const groups:{day:string,items:typeof rows}[]=[]
 for(const a of rows){const d=sort==='date'?day(a.created_at):'',g=groups.at(-1);if(g&&g.day===d)g.items.push(a);else groups.push({day:d,items:[a]})}
 const agents=Object.keys(AGENT),H=(agents.length-1)*PITCH+ROW
-const field='h-10! min-h-0! py-0! text-sm max-sm:flex-1 max-sm:basis-[calc(50%-4px)]'
+const field='fx h-10! min-h-0! py-0! text-sm max-sm:flex-1 max-sm:basis-[calc(50%-4px)]'
 return <>
 <PageHero art="agents" eyebrow="À valider" title="Ce que les agents ont préparé" sub={<>{s?siteName(s)+' · ':''}Factures, garanties, relances, renouvellements : chaque action attend votre accord. Rien ne part sans validation humaine.</>}><Run site={s} agent={agent||undefined}/></PageHero>
 
-<section aria-label="Compteurs" className="grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-xs)] xl:grid-cols-4">
+<section aria-label="Compteurs" className="m-hide grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-xs)] xl:grid-cols-4">
 {tiles.map(([l,v,sub,tone],i)=><div key={l} className={'border-line px-5 py-4 '+(i<2?'max-xl:border-b ':'')+(i%2===0?'border-r ':'xl:border-r ')+(i===3?'xl:border-r-0':'')}>
 <p className="text-[13px] text-muted">{l}</p>
 <p className={'mt-1 text-[26px] font-semibold leading-tight tracking-tight tabular-nums '+tone}>{v}</p>
@@ -56,9 +56,9 @@ return <>
 </section>
 
 <section className="min-w-0 rounded-xl border border-line bg-surface shadow-[var(--shadow-xs)]">
-<form action="/agents" className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 sm:px-5">{s&&<input type="hidden" name="site" value={s}/>}
-<label className="relative min-w-[180px] flex-1 basis-[200px]"><span className="sr-only">Rechercher un client</span><Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted!"/>
-<input type="search" name="client" defaultValue={client||''} placeholder="Rechercher un client" className={field+' w-full pl-9!'}/></label>
+<form action="/agents" className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 sm:px-5">{s&&<input type="hidden" name="site" value={s}/>}<input type="checkbox" id="fx-agents" className="fx-toggle" defaultChecked={!!(agent||period||client||sort!=='date'||(status&&status!=='en_attente'))}/>
+<label className="fx-search relative min-w-[180px] flex-1 basis-[200px]"><span className="sr-only">Rechercher un client</span><Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted!"/>
+<input type="search" name="client" defaultValue={client||''} placeholder="Rechercher un client" className="h-10! min-h-0! py-0! text-sm w-full pl-9!"/></label><label htmlFor="fx-agents" className="fx-label btn">Filtres</label>
 <select name="agent" aria-label="Agent" defaultValue={agent||''} className={field}><option value="">Tous les agents</option>{Object.entries(AGENT).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select>
 <select name="status" aria-label="Statut" defaultValue={status||''} className={field}><option value="">Tous les statuts</option>{Object.entries(AGENT_STATUS).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select>
 <select name="periode" aria-label="Période" defaultValue={period||''} className={field}><option value="">Toute période</option>{Object.entries(PERIODS).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select>

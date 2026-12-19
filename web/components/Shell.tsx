@@ -63,14 +63,13 @@ return <>
 <header className="topbar">
 <div className="topbar-in">
 {brand}
-<div className="tools">{search}<Link href="/m" className="btn primary techbtn" aria-label="Ouvrir l’app technicien"><Smartphone aria-hidden/></Link></div>
+<div className="tools">{scoped&&segments(false)}{search}</div>
 </div>
-{scoped&&<div className="subbar">{segments(true)}</div>}
 </header>
 <div className="desk"><main>{children}</main></div>
 <nav className="tabbar" aria-label="Navigation principale">{MAIN.map(([href,label,Icon,also])=><Link key={href} href={to(href)} aria-current={active(href,also)?'page':undefined}><Icon aria-hidden/>{label}{href==='/agents'&&badge}</Link>)}
 <button type="button" aria-expanded={more} onClick={()=>setMore(!more)}>{more?<X aria-hidden/>:<LayoutGrid aria-hidden/>}Plus</button></nav>
 {more&&<><button className="more-scrim" aria-label="Fermer" tabIndex={-1} onClick={()=>setMore(false)}/>
-<div className="more-pop" role="dialog" aria-label="Plus de pages">{MORE.map(([group,links])=><div key={group}><h4>{group}</h4>{links.map(([href,label,hint,Icon])=><Link key={href} href={href} onClick={()=>setMore(false)}><Icon aria-hidden/><span>{label}<small>{hint}</small></span></Link>)}</div>)}</div></>}
+<div className="more-pop" role="dialog" aria-label="Plus de pages"><Link href="/m" className="more-tech" onClick={()=>setMore(false)}><Smartphone aria-hidden/><span>Ouvrir l’app technicien<small>Journée, bon dicté, pièces</small></span></Link>{MORE.map(([group,links])=><div key={group}><h4>{group}</h4>{links.map(([href,label,hint,Icon])=><Link key={href} href={href} onClick={()=>setMore(false)}><Icon aria-hidden/><span>{label}<small>{hint}</small></span></Link>)}</div>)}</div></>}
 <CommandPalette/>
 </>}

@@ -2,7 +2,7 @@
 import {euro,date,n,siteName} from '@/lib/format'
 import {AGENT,label} from '@/lib/labels'
 import {decide} from '@/app/decide'
-import {useState} from 'react'
+import {useState,useEffect} from 'react'
 import {post,useAgent} from '@/lib/service'
 import {Check,Pencil,X,CircleCheck,Clock,FileText,ArrowUpRight,MapPin,Sparkles} from 'lucide-react'
 import {AgentIcon,DueChip,SOURCE_KIND} from './AgentIcon'
@@ -13,6 +13,8 @@ const person=(v:string)=>v.replace(/^demo:/,'')
 export default function Decision({a,compact=false,featured=false}:{a:Action,compact?:boolean,featured?:boolean}){
 const draftReady=useAgent('draft')
 const [editing,edit]=useState(false),[busy,wait]=useState(false),[message,notify]=useState(''),[text,write]=useState<string>(a.draft?.texte||a.detail||a.title),[expanded,expand]=useState(!compact)
+// Sur téléphone, la carte s'ouvre repliée : agent, titre, montant, Valider ou Examiner
+useEffect(()=>{if(!featured&&matchMedia('(max-width:767px)').matches)expand(false)},[featured])
 const [draft,setDraft]=useState<string>(a.draft?.texte||''),[showDraft,setShowDraft]=useState(false),[drafting,setDrafting]=useState(false),[typed,setTyped]=useState(false)
 const [decided,setDecided]=useState<{status:string,by:string,at:string}|null>(null)
 const status=decided?.status||a.status,by=decided?.by||(a.decided_by?person(a.decided_by):''),at=decided?.at||a.decided_at
@@ -44,7 +46,7 @@ return <article aria-busy={busy} className={'@container rounded-xl border bg-sur
 +(valid?'border-[var(--gain-line)] bg-[var(--gain-soft)] ':ignored?'border-line bg-subtle ':featured?'border-[var(--ai-line)] ':'border-line hover:border-[var(--accent-line)] ')
 +(featured?'p-5 shadow-[0_1px_2px_rgb(16_24_40/.05),0_8px_24px_-12px_rgb(6_182_212/.35)]':'p-4 shadow-[0_1px_2px_rgb(16_24_40/.04)]')}>
 <div className="flex gap-3 @md:gap-4">
-<AgentIcon agent={a.agent} className={featured?'size-11':'size-10 @md:size-11'}/>
+<AgentIcon agent={a.agent} className={'max-sm:hidden '+(featured?'size-11':'size-10 @md:size-11')}/>
 <div className="min-w-0 flex-1">
 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
 <div className="min-w-0 flex-1 basis-56">
@@ -70,7 +72,7 @@ return <article aria-busy={busy} className={'@container rounded-xl border bg-sur
 :<p key={status} role="status" className={'inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none '+(valid?'bg-[var(--gain-soft)] text-[var(--gain)] ring-1 ring-inset ring-[var(--gain-line)]':'bg-[var(--sunken)] text-muted')}>{valid?<CircleCheck size={16} className="text-[var(--gain)]!"/>:<X size={15} className="text-muted!"/>}{valid?'Validé':'Ignoré'}{by&&' par '+by}{at&&' à '+time(at)}</p>}
 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
 {expanded&&!editing&&(draft||(pending&&draftReady))&&<button onClick={toggleDraft} disabled={drafting} className="min-h-0! border-0! bg-transparent! p-0! text-[13px]! font-medium hover:underline"><FileText size={14}/>{drafting?'Rédaction en cours…':showDraft?'Masquer le brouillon':'Voir le brouillon'}</button>}
-<a className="inline-flex items-center gap-0.5 font-medium" href={'/source/'+src}>Source · {sourceLabel}<ArrowUpRight size={14}/></a>
+<a className={'inline-flex items-center gap-0.5 font-medium '+(expanded?'':'max-sm:hidden')} href={'/source/'+src}>Source · {sourceLabel}<ArrowUpRight size={14}/></a>
 </div>
 </div>
 {message&&<p role="status" className="mt-2 text-[13px] text-muted">{message}</p>}

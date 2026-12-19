@@ -65,7 +65,7 @@ return <>
 </aside>
 </section>
 
-<a className="tech-banner" href="/m"><Smartphone size={24} aria-hidden/><span><b>Vous êtes technicien ?</b><small>Votre journée et votre bon dicté, dans l’app.</small></span><span className="go"><ArrowRight size={20} aria-hidden/></span></a>
+<a className="tech-banner m-hide" href="/m"><Smartphone size={24} aria-hidden/><span><b>Vous êtes technicien ?</b><small>Votre journée et votre bon dicté, dans l’app.</small></span><span className="go"><ArrowRight size={20} aria-hidden/></span></a>
 
 <section className="stack" aria-labelledby="chain-title">
 <div className="chain-head">
@@ -81,7 +81,7 @@ return <>
 </a>)}</div>
 </section>
 
-<section className="stack" aria-labelledby="fix-title">
+<section className="stack m-hide" aria-labelledby="fix-title">
 <div className="chain-head"><div className="stack gap-1!"><h2 id="fix-title">Comment Sentinel referme la fuite</h2>
 <p>Pas un logiciel de plus que personne n’ouvre : le technicien parle, les agents préparent, le bureau valide.</p></div></div>
 <div className="fix">
@@ -105,7 +105,7 @@ return <>
 <div className="queue">{queue.map(a=><Decision a={a} compact key={a.id}/>)}{!queue.length&&<div className="card flex items-center gap-3"><CircleCheck aria-hidden/>Tout est validé. Les agents préparent les prochaines actions.</div>}</div>
 </section>
 
-<section id="analyse" className="stack scroll-mt-24" aria-labelledby="dig-title">
+<section id="analyse" className="stack scroll-mt-24 m-hide" aria-labelledby="dig-title">
 <h2 id="dig-title" className="text-[17px]!">Pour creuser</h2>
 <nav className="dig" aria-label="Analyses">
 <a href={q('/admin')}><LineChart aria-hidden/>Pertes mois par mois</a>

@@ -17,7 +17,7 @@ return <div className={'card tile relative p-0! '+(active?'border-[var(--slate)]
 </div>}
 
 export function KpiRow({label,children}:{label:string,children:ReactNode}){
-return <section aria-label={label} className="grid grid-cols-2 gap-3 lg:grid-cols-4">{children}</section>}
+return <section aria-label={label} className="kpi-row grid grid-cols-2 gap-3 lg:grid-cols-4">{children}</section>}
 
 // Onglets pilotés par l'URL (?tab=), sans JavaScript.
 export function Tabs({tabs,current,href}:{tabs:{id:string,label:string,count?:number}[],current:string,href:(id:string)=>string}){
