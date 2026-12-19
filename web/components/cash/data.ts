@@ -20,3 +20,11 @@ export async function overdueAll(site:string|null){
 const [rows,aging]=await Promise.all([sql.unsafe(`select l.*,a.status from (${queries.late}) l left join brevane.agent_actions a on a.agent='relances' and a.source_id=l.invoice_id
 order by l.days_overdue*l.amount_ttc desc,l.invoice_id`,[site,100000,0]),sql.unsafe(queries.aging,[site])])
 return {rows:plain(rows),aging:plain(aging)}}
+
+/** Onglet Devis prêts : devis préparés par l'agent devis, en attente de validation, triés par montant. */
+export const READY_SQL=`select a.*,c.name client_name from brevane.agent_actions a left join brevane.clients c on c.client_id=a.client_id
+where a.agent='devis' and a.status='en_attente' and a.kind in ('envoi_devis','relance_devis','devis_remplacement')
+  and ($1::text is null or a.site=$1)
+order by a.amount_eur desc nulls last,a.id`
+export async function readyQuotes(site:string|null){
+return Array.from(await sql.unsafe(READY_SQL,[site]),r=>({...r,id:String(r.id)}) as Row)}
