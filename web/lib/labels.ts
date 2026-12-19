@@ -72,7 +72,6 @@ export const AGENT_KIND = {
   renouvellement: 'Renouvellement', offre_contrat: 'Offre de contrat', controle_fgas: 'Contrôle F-gas', bon_intervention: "Bon d'intervention",
   sms_arrivee: "SMS d'arrivée", facture_a_tort: 'Facturé à tort', transfert_piece: 'Transfert de pièce', envoi_devis: 'Envoi de devis',
   relance_devis: 'Relance de devis', commande_kit: 'Commande kit camion', alerte_panne_repetee: 'Panne répétée',
-  devis_remplacement: 'Devis de remplacement', compte_rendu_client: 'Compte rendu client',
 } as const;
 export const AGENT_STATUS = { en_attente: 'À valider', validee: 'Validée', ignoree: 'Ignorée' } as const;
 

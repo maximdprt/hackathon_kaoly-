@@ -19,16 +19,12 @@ export type BonResult = {
   mode: 'llm' | 'regles'; transcript: string; bon: Bon
   garantie: { eligible: boolean; fabricant: string | null; jours_restants: number | null; montant_eur: number; date_limite: string | null; procedure: string | null; pieces: string[]; fin_garantie: string | null }
   facture: { a_facturer: boolean; motif: string; montant_ht: number; lignes: { label: string; montant: number }[] }
-  devis: { necessaire: boolean; motif: string | null; estimation: QuoteEstimate | null }
-  /** Destinataire des messages préparés pour le client (fiche client). */
-  contact: { nom: string | null; email: string | null }
+  devis: { necessaire: boolean; motif: string | null }
   photo: PhotoInfo | null
   score: Score
   compte_rendu_client: string
   actions_creees: number[]
 }
-/** Devis brouillon chiffré à partir des devis passés réels (médiane des devis du même type de travaux). */
-export type QuoteEstimate = { work_type: string; montant_ht: number; bas_ht: number; haut_ht: number; comparables: number; acceptes: number; perimetre: 'site' | 'groupe' }
 /** Ce que le modèle a lu sur la photo jointe, réconcilié avec la machine de l'intervention. */
 export type PhotoInfo = {
   jointe: boolean; lue: boolean; message: string | null
@@ -42,7 +38,7 @@ type Context = {
   planned_id: string | null; site: Site; scheduled_date: string; client_id: string | null; client_name: string | null
   equipment_id: string | null; visit_type: string; brand: string | null; model: string | null; equipment_type: string | null
   commissioned_on: string | null; refrigerant: string | null; charge_kg: number | null; tier: string | null; contract_status: string | null
-  serial_number: string | null; contact_name: string | null; email: string | null
+  serial_number: string | null
 }
 
 async function loadContext(plannedId: string | null): Promise<Context | null> {
@@ -51,7 +47,7 @@ async function loadContext(plannedId: string | null): Promise<Context | null> {
     select s.planned_id, s.site, s.scheduled_date::text as scheduled_date, s.client_id,
            coalesce(c.name, s.client_name) as client_name, s.equipment_id, s.visit_type,
            e.brand, e.model, e.serial_number, e.equipment_type, e.commissioned_on::text as commissioned_on, e.refrigerant, e.charge_kg,
-           k.tier, k.status as contract_status, c.contact_name, c.email
+           k.tier, k.status as contract_status
     from brevane.scheduled_interventions s
     left join brevane.clients c on c.client_id = s.client_id
     left join brevane.equipment e on e.equipment_id = s.equipment_id
@@ -213,7 +209,7 @@ export async function analyseBon(input: { text: string; planned_id?: string | nu
       if (photo) photoInfo = emptyPhoto("Photo reçue mais la lecture a échoué (modèle IA indisponible). Le bon est rempli à partir du texte.")
     }
   } else raw = rulesExtract(text, parts, brand)
-  return withQuote(finalize(text, mode, raw, ctx, parts, photoInfo), ctx)
+  return finalize(text, mode, raw, ctx, parts, photoInfo)
 }
 
 function emptyPhoto(message: string | null): PhotoInfo {
@@ -267,7 +263,7 @@ export async function recomputeBon(r: BonResult): Promise<BonResult> {
   // La photo n'est pas renvoyée par le navigateur : on reprend ce qui en a été lu, nettoyé, et on re-réconcilie.
   const ph = r.photo
   const photo = ph?.jointe ? (ph.lue ? readPhoto(ph, ctx) : emptyPhoto(clean(ph.message, 300))) : null
-  return withQuote(finalize(String(r.transcript ?? '').slice(0, 4000), r.mode === 'llm' ? 'llm' : 'regles', raw, ctx, parts, photo), ctx)
+  return finalize(String(r.transcript ?? '').slice(0, 4000), r.mode === 'llm' ? 'llm' : 'regles', raw, ctx, parts, photo)
 }
 
 function finalize(text: string, mode: 'llm' | 'regles', raw: ReturnType<typeof rulesExtract>, ctx: Context | null, parts: Awaited<ReturnType<typeof candidateParts>>, photo: PhotoInfo | null = null): BonResult {
@@ -327,43 +323,10 @@ function finalize(text: string, mode: 'llm' | 'regles', raw: ReturnType<typeof r
     montant_ht: montant,
     lignes,
   }
-  // Devis : le technicien conclut « devis à faire » ou conseille de remplacer l'appareil.
-  const replace = REPLACE.test([text, bon.travail, bon.panne].join(' '))
-  const necessaire = bon.resultat === 'devis_a_faire' || replace
-  const devis = { necessaire, motif: necessaire ? (bon.resultat === 'devis_a_faire' ? 'Devis à faire selon le technicien' : 'Remplacement conseillé par le technicien') : null, estimation: null }
+  const devis = { necessaire: bon.resultat === 'devis_a_faire', motif: bon.resultat === 'devis_a_faire' ? 'Appareil à remplacer selon le technicien' : null }
 
   const score = scoreBon(bon, raw.temps_renseigne, photo, Boolean(months))
-  return { mode, transcript: text, bon, garantie, facture, devis, photo, score, compte_rendu_client: clientReport(bon), contact: { nom: ctx?.contact_name ?? null, email: ctx?.email ?? null }, actions_creees: [] }
-}
-
-// ---------- Devis automatique : médiane des devis passés du même type de travaux ----------
-const REPLACE = /remplacer (?:l['’]appareil|la machine|l['’][ée]quipement|le groupe|l['’]armoire|la vitrine|la chambre|la cellule|la saladette|le meuble)|remplacement (?:de l['’]appareil|de la machine|conseill|recommand|[àa] pr[ée]voir|n[ée]cessaire)|(?:appareil|machine) (?:hors d['’]usage|irr[ée]parable|[àa] remplacer|en fin de vie)|irr[ée]parable/i
-const MIN_SITE = 10, MIN_GROUP = 5 // seuils de fiabilité : nombre minimal de devis comparables
-const upperFirst = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
-async function withQuote(r: BonResult, ctx: Context | null): Promise<BonResult> {
-  if (!r.devis.necessaire) return r
-  const types = [ctx?.equipment_type ? 'Remplacement ' + lowerFirst(ctx.equipment_type) : null, 'Remplacement équipement'].filter((t): t is string => Boolean(t))
-  const rows = await sql`
-    select work_type, same, count(*)::int n, count(*) filter (where status = 'accepte')::int acceptes,
-           percentile_cont(.5) within group (order by amount_ht) med,
-           percentile_cont(.25) within group (order by amount_ht) p25,
-           percentile_cont(.75) within group (order by amount_ht) p75
-    from (select *, site = ${r.bon.site} as same from brevane.quotes
-          where work_type = any(${types}) and amount_ht > 0 and status <> 'a_envoyer' and requested_on <= ${REFERENCE_DATE}::date) q
-    group by grouping sets ((work_type, same), (work_type))`
-  for (const t of types) {
-    const site = rows.find((x) => x.work_type === t && x.same === true)
-    const group = rows.find((x) => x.work_type === t && x.same === null)
-    const pick = site && Number(site.n) >= MIN_SITE ? { row: site, perimetre: 'site' as const } : group && Number(group.n) >= MIN_GROUP ? { row: group, perimetre: 'groupe' as const } : null
-    if (!pick) continue
-    const e = pick.row
-    r.devis.estimation = {
-      work_type: upperFirst(t), montant_ht: Math.round(Number(e.med)), bas_ht: Math.round(Number(e.p25)), haut_ht: Math.round(Number(e.p75)),
-      comparables: Number(e.n), acceptes: Number(e.acceptes), perimetre: pick.perimetre,
-    }
-    break
-  }
-  return r
+  return { mode, transcript: text, bon, garantie, facture, devis, photo, score, compte_rendu_client: clientReport(bon), actions_creees: [] }
 }
 
 // ---------- Score du bon (sans IA) : un bon complet se facture et se défend en garantie ----------
@@ -459,39 +422,12 @@ export async function confirmBon(r: BonResult, technicianId: string | null): Pro
       draft: { fabricant: r.garantie.fabricant, pieces: r.garantie.pieces, montant_eur: r.garantie.montant_eur, equipment_id: b.equipment_id, procedure: r.garantie.procedure },
     })
   }
-  const day = b.visit_date.split('-').reverse().join('/')
-  const to = r.contact?.email ?? null
-  const e = r.devis.estimation
-  const scope = (x: QuoteEstimate) => `${x.comparables} devis ${x.perimetre === 'site' ? (b.site === 'idf' ? 'de Paris' : 'de Lyon') : 'du groupe'}`
   if (r.devis.necessaire) {
     await insert({
-      agent: 'devis', kind: 'devis_remplacement', priority: 75, amount: e?.montant_ht ?? null,
-      title: e ? `Devis préparé : ${client} · ${e.work_type.toLowerCase()}` : `Devis de remplacement à chiffrer : ${client}`,
-      detail: `${b.equipment_label ?? 'Appareil'} : ${b.panne}. ${r.devis.motif}.` +
-        (e ? ` Montant proposé : médiane des ${scope(e)} « ${e.work_type} » (moitié des devis entre ${e.bas_ht.toLocaleString('fr-FR')} et ${e.haut_ht.toLocaleString('fr-FR')} € HT). À ajuster avant envoi.` : ' Aucun devis comparable en base : à chiffrer au bureau.'),
-      draft: e ? { lignes: [{ label: `${e.work_type} · ${b.equipment_label ?? 'appareil'} (médiane de ${scope(e)})`, montant: e.montant_ht }], montant_ht: e.montant_ht, estimation: e, bon: b } : { bon: b },
-    })
-  }
-  // Messages au client : préparés ici, envoyés seulement après validation au bureau.
-  await insert({
-    agent: 'service_client', kind: 'compte_rendu_client', priority: 50, amount: null,
-    title: `Compte rendu à envoyer : ${client}`,
-    detail: `Par e-mail${to ? ` à ${to}` : ' (adresse à compléter : aucune sur la fiche client)'}, rédigé à partir du bon du ${day}. Rien ne part sans validation.`,
-    draft: { canal: 'email', to, objet: `Compte rendu de notre intervention du ${day}`, texte: r.compte_rendu_client },
-  })
-  if (r.devis.necessaire) {
-    const due = addDays(b.visit_date, 2)
-    const machine = b.equipment_label ? `votre ${lowerFirst(b.equipment_label)}` : 'votre installation'
-    await insert({
-      agent: 'devis', kind: 'relance_devis', priority: 60, amount: null, due_on: due, // montant déjà porté par le devis : pas de double compte
-      title: `Relance du devis à J+2 : ${client}`,
-      detail: `Prête pour le ${due.split('-').reverse().join('/')}${to ? `, à ${to}` : ''}. Partira seulement si le devis a été envoyé et validé.`,
-      draft: {
-        canal: 'email', to, objet: 'Votre devis de remplacement Brévane',
-        texte: ['Bonjour,', '', `Suite au passage de notre technicien le ${day} sur ${machine}, nous vous avons adressé un devis de remplacement` +
-          (e ? ` de ${e.montant_ht.toLocaleString('fr-FR')} € HT.` : '.'), 'Avez-vous pu en prendre connaissance ? Nous pouvons planifier la pose dès votre accord.', '',
-          'Bien cordialement,', "L'équipe technique Brévane"].join('\n'),
-      },
+      agent: 'bon_vocal', kind: 'devis_remplacement', priority: 70, amount: null,
+      title: `Devis de remplacement à préparer : ${client}`,
+      detail: `${b.equipment_label ?? 'Appareil'} : ${b.panne}. Le technicien recommande le remplacement.`,
+      draft: { bon: b },
     })
   }
   await insert({

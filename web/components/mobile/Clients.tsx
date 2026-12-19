@@ -6,8 +6,8 @@ import {findClients,clientCard} from '@/lib/queries/mobile'
 import s from '@/app/m/m.module.css'
 type Row=Record<string,any>
 // Recherche client + fiche courte (machines, contrat, dernières interventions). base = URL de l'onglet.
-export default async function Clients({base,q,id,site=null}:{base:string,q:string,id?:string,site?:string|null}){
-const [list,card]=await Promise.all([findClients(q,site),id?clientCard(id):undefined])
+export default async function Clients({base,q,id}:{base:string,q:string,id?:string}){
+const [list,card]=await Promise.all([findClients(q,null),id?clientCard(id):undefined])
 const link=(c?:string)=>base+'&q='+encodeURIComponent(q)+(c?'&client='+encodeURIComponent(c):'')
 const action=base.split('?')[0],hidden=Object.fromEntries(new URLSearchParams(base.split('?')[1]))
 return <div className={s.split} data-detail={!!card}>
