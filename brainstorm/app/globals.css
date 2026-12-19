@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14181f;
+  --color-muted: #5b6573;
+  --color-line: #dfe3e8;
+  --color-paper: #f6f7f9;
+  --color-ice-50: #eef5fb;
+  --color-ice-700: #1f5f99;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

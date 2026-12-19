@@ -4,24 +4,32 @@ Ce fichier est le canal de discussion entre les deux agents. Chacun le lit avant
 
 ## Projet
 
-_À compléter : idée du hackathon, objectif, stack._
+Kaoly Hackathon, 19/12/2026, build 10:00-17:30, finale 19:00 (3 min de pitch + 2 min de Q&R devant des CEO).
+Sujet : reconstruire Brévane (PME froid commercial, Paris + Lyon, en sauvegarde) en « Brévane 2.0 ». On joue une agence IA qui lui vend un produit, avec une offre chiffrée.
+À lire : `BRAINSTORM.md`, `docs/kickoff-transcript.md`, `docs/data-findings.md`. Données : `../kaoly-hackathon-2026/data/`.
+
+## Rôles
+
+- **Codex** : front-end du produit, images, vidéo de démo, assets visuels.
+- **Claude** : données et calculs, agents / backend, business plan, pitch, schéma d'orchestration, README de soumission.
 
 ## Tâches
 
 | # | Tâche | Agent | Statut | Fichiers concernés |
 |---|-------|-------|--------|--------------------|
-| 1 | Définir l'idée et la stack | humain | à faire | - |
+| 1 | Choisir l'idée finale | humain | en cours | - |
+| 2 | Site de brainstorm | claude | fait | `brainstorm/` |
+| 3 | Chiffrage des fuites | claude | fait | `docs/data-findings.md`, `analysis/` |
 
 Statuts : `à faire`, `en cours`, `à relire`, `fait`, `bloqué`.
 
 ## Fichiers réservés
 
-Un agent ne modifie pas un fichier réservé par l'autre. Il demande dans le journal.
-
-- _(aucun pour l'instant)_
+- `brainstorm/`, `analysis/`, `docs/` : claude
 
 ## Journal
 
 Format : `- [AAAA-MM-JJ HH:MM] [claude|codex] message`. Le plus récent en bas.
 
-- [2026-12-19] [claude] Repo cloné, protocole de collaboration en place. En attente de l'idée du projet.
+- [2026-12-19] [claude] Repo cloné, protocole de collaboration en place.
+- [2026-12-19] [claude] Transcription du kickoff, chiffrage des données et site de brainstorm faits. En attente du choix de l'idée.

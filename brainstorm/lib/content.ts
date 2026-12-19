@@ -1,0 +1,127 @@
+// Tout le contenu du site de brainstorm. Les chiffres viennent de l'analyse des données
+// (docs/data-findings.md) ; les citations, du kickoff (docs/kickoff-transcript.md).
+
+export const deadline = "2026-12-19T17:30:00+01:00";
+
+export const scoring = [
+  { label: "Démo, clarté et preuve live", points: 35, note: "Produit en ligne en 1 clic, sur les vraies données Brévane. Le plus gros poids." },
+  { label: "Valeur business réelle", points: 30, note: "Quelqu'un l'utiliserait et le paierait lundi matin, sans embaucher." },
+  { label: "Créativité, vision", points: 25, note: "Réinventer l'entreprise, pas un chatbot sur des CSV." },
+  { label: "Workflow IA et architecture", points: 10, note: "Le schéma d'orchestration des agents + revue du code." },
+];
+
+export const deliverables = [
+  "Nom d'équipe",
+  "Repo GitHub public",
+  "URL de l'app en ligne (pas de login, pas de localhost)",
+  "Lien de démo (vidéo, slides, PDF…)",
+  "Schéma d'orchestration des agents IA (dans le README + sur BuilderBase)",
+];
+
+export const traps = [
+  "App seulement en local : disqualifié",
+  "Chiffres écrits en dur présentés comme du live : disqualifié",
+  "Ne pas savoir expliquer son architecture en Q&R : disqualifié",
+  "Un chatbot sur les CSV, un dashboard statique, des maquettes",
+  "Une interface de développeur pour un technicien de 45 ans dans son camion",
+];
+
+export const timeline = [
+  { time: "10:00", label: "Début du build" },
+  { time: "10:45", label: "Idée verrouillée" },
+  { time: "11:00", label: "Premier déploiement en ligne" },
+  { time: "13:00", label: "Déjeuner" },
+  { time: "17:00", label: "Gel : déploiement final, test en navigation privée, capture de la démo" },
+  { time: "17:30", label: "Soumission sur BuilderBase (5 éléments)" },
+  { time: "19:00", label: "Finale : 3 min de pitch + 2 min de questions" },
+];
+
+export const quotes = [
+  { who: "Tom, Kaoly", text: "Let's assume you guys have an AI agency and you need to sell to this company.", meaning: "On est une agence IA qui vend à Brévane." },
+  { who: "Tom, Kaoly", text: "In the jury tonight, there will be only CEOs. Your main goal is to do something that they would want to buy.", meaning: "Le jury, ce sont des acheteurs." },
+  { who: "Abby, jury", text: "We don't want you to make an auditing tool. We want you to see how you can make a new company entirely.", meaning: "Pas d'audit : des agents qui font le travail." },
+  { who: "Abby, jury", text: "You also need to draft a contract with an offer for the CEO. You do your price based on the tool that you made.", meaning: "Le pitch finit par une offre chiffrée." },
+  { who: "Abby, jury", text: "Whether you undersell or oversell, we'll ask you questions why you think so.", meaning: "Chaque prix doit être justifié par les données." },
+  { who: "Abby, jury", text: "We will check your claims.", meaning: "Chaque chiffre doit sortir des données." },
+  { who: "Abby, jury", text: "Imagine yourself as a forward deployed engineer… we want to see you as an architect.", meaning: "Le schéma d'orchestration compte." },
+];
+
+export const company = [
+  { k: "Chiffre d'affaires 2026", v: "14,2 M€" },
+  { k: "Résultat net 2026", v: "−660 k€" },
+  { k: "À trouver", v: "≈ 1 M€ / an" },
+  { k: "Techniciens", v: "62 (44 Paris, 18 Lyon)" },
+  { k: "Contraintes", v: "0 embauche, 0 licenciement, invest. < 10 k€" },
+  { k: "Plan au tribunal", v: "avant le 30/06/2027" },
+];
+
+export type Leak = { name: string; amount: string; kind: "perdu" | "à vendre" | "cash"; detail: string; confidence: string };
+
+export const leaks: Leak[] = [
+  { name: "Contrôles fluides (F-gas) jamais proposés", amount: "549 k€/an", kind: "à vendre", detail: "3 481 machines hors contrat soumises à contrôle obligatoire, aucun contrôle depuis 12 mois. 2 233 clients.", confidence: "moyenne-haute" },
+  { name: "Visites de retour", amount: "428 k€/an", kind: "perdu", detail: "≈ 5 600 retours par an, déplacement jamais refacturé, ≈ 9 500 h de technicien. 94 % des pièces manquantes ne sont pas dans le kit de 2019.", confidence: "moyenne" },
+  { name: "Contrats non renouvelés", amount: "144 k€/an", kind: "perdu", detail: "Renouvellement exprès : 49 % seulement renouvelés. 111 contrats perdus en 12 mois ; 177 de ces clients ont rappelé pour des pannes.", confidence: "haute" },
+  { name: "Interventions jamais facturées", amount: "124 k€/an", kind: "perdu", detail: "Lyon : 10,5 % des interventions facturables, tous les trimestres (102 k€). Paris : passé de 7 % à 0,7 % grâce à l'appli.", confidence: "haute (Paris), moyenne (Lyon)" },
+  { name: "Clients sous contrat facturés à tort (Lyon)", amount: "48 k€/an", kind: "perdu", detail: "630 factures erronées, 624 mails de réclamation à compta@. Litiges = retards de paiement.", confidence: "haute" },
+  { name: "Garanties fabricants non réclamées", amount: "21 k€/an", kind: "perdu", detail: "71 % des garanties ratées (Inoxa : 10 % réclamées). Minimum, car 46 % des bons de Lyon n'ont pas d'ID machine.", confidence: "moyenne" },
+  { name: "Impayés en retard", amount: "1,95 M€", kind: "cash", detail: "DSO réel ≈ 67 jours. 1 952 petites factures < 500 € jamais relancées = 467 k€. 498 k€ impayés depuis plus d'un an.", confidence: "haute" },
+  { name: "Clients hors contrat avec ≥ 3 pannes/an", amount: "1,7 à 3,1 M€", kind: "à vendre", detail: "1 932 clients à convertir en contrat Essentiel ou Confort. C'est du pipeline, pas de l'argent perdu.", confidence: "basse-moyenne" },
+];
+
+export const claims = [
+  { claim: "« On répare 9 pannes sur 10 à la première visite » (planificateur Paris)", truth: "68,9 % à Paris, 68 % à Lyon." },
+  { claim: "« Lyon a deux fois moins de retours que Paris » (directeur Lyon)", truth: "34 % à Lyon contre 33,5 % à Paris : identique." },
+  { claim: "« Je suis sûre qu'on facture tout ce qu'on fait » (PDG)", truth: "Lyon oublie 10,5 % des interventions, ≈ 100 k€ par an." },
+  { claim: "« Notre DSO tourne autour de 50 jours » (DAF)", truth: "≈ 67 jours ; 498 k€ impayés depuis plus d'un an." },
+  { claim: "« J'ai l'impression qu'on en rate la moitié » (acheteuse garanties)", truth: "On en rate 71 %." },
+  { claim: "« On perd un appel sur trois le lundi matin » (resp. SAV)", truth: "Confirmé : 32 % d'appels perdus le lundi 8h-10h." },
+];
+
+export type Idea = { id: string; title: string; pitch: string; pros: string[]; cons: string[] };
+
+export const ideas: Idea[] = [
+  {
+    id: "voix",
+    title: "A. La voix du technicien",
+    pitch: "Le technicien envoie un vocal WhatsApp en français après l'intervention. Les agents en tirent le compte rendu, les pièces, la garantie, la facture du jour, la demande de devis, le registre fluides.",
+    pros: ["Colle exactement au persona imposé", "Aucune appli à installer", "Tue plusieurs fuites d'un coup (Lyon non facturé, garanties, devis, F-gas)"],
+    cons: ["La démo vocale doit marcher en live", "Les juges testent sur une URL, pas sur WhatsApp : prévoir un simulateur web"],
+  },
+  {
+    id: "cash",
+    title: "B. Le chasseur de cash",
+    pitch: "Des agents trouvent chaque euro qui fuit et le transforment en action prête à valider : facture, réclamation de garantie, relance, renouvellement, offre F-gas. Payé au succès.",
+    pros: ["Répond mot pour mot à la PDG : « un chiffre, et quoi faire lundi »", "Modèle au succès : zéro risque pour une PME en sauvegarde", "Chiffres déjà calculés"],
+    cons: ["Le jury a dit « pas d'outil d'audit » : il faut montrer l'action, pas le tableau"],
+  },
+  {
+    id: "standard",
+    title: "C. Le standard SAV par IA",
+    pitch: "Un agent vocal répond aux appels : « quand arrive le technicien », contrat ou pas, création de l'intervention. Remplace les 2 postes refusés par le tribunal.",
+    pros: ["32 % d'appels perdus le lundi matin : douleur prouvée", "La PDG : « si l'IA fait le travail des 2 postes, je signe demain »"],
+    cons: ["Marché très encombré aux USA (Avoca valorisé 1 Md$)", "Voix en live = risque technique"],
+  },
+  {
+    id: "revenus",
+    title: "D. Nouvelles lignes de revenus",
+    pitch: "F-gas « compliance-as-a-service », alertes canicule prédictives, conversion des clients à 3 pannes par an en contrats.",
+    pros: ["549 k€/an de F-gas jamais proposés", "Vision « nouvelle entreprise » forte pour le score créativité"],
+    cons: ["Moins de « wow » côté technicien", "À combiner avec une autre piste"],
+  },
+];
+
+export const pitch = [
+  { start: 0, end: 15, title: "Accroche", body: "Un chiffre qui fait mal : « Brévane doit trouver 1 M€. Dans ses propres données, il y a X € qui fuient chaque année. »" },
+  { start: 15, end: 75, title: "Démo live", body: "Le technicien parle, les agents agissent : facture, garantie, client prévenu. Sur les vraies données." },
+  { start: 75, end: 95, title: "Proposition de valeur", body: "Une phrase : pour qui, quel problème, quel résultat chiffré." },
+  { start: 95, end: 115, title: "SWOT express", body: "Forces et opportunités surtout ; une menace assumée et notre réponse." },
+  { start: 115, end: 150, title: "Business model et coûts", body: "Ce que ça coûte à faire tourner (IA, infra), ce qu'on facture, la marge." },
+  { start: 150, end: 180, title: "L'offre et la demande", body: "Le contrat pour la PDG (prix, ROI) puis le montant qu'on lève et pour quoi faire." },
+];
+
+export const swot = {
+  forces: ["ROI prouvé sur les données de Brévane, pas sur des promesses", "Zéro appli pour le technicien : WhatsApp et la voix", "Respecte la sauvegarde : pas d'embauche, pas de licenciement, setup < 10 k€"],
+  faiblesses: ["Dépend de la qualité des données existantes (46 % des bons de Lyon sans ID machine)", "Une équipe de 2, produit né en 7 heures"],
+  opportunites: ["6,87 Md€ de marché froid / clim / cuisines pro en France (2025)", "Des milliers de PME de services terrain avec le même chaos", "Obligations F-gas qui se durcissent : revenu réglementaire récurrent"],
+  menaces: ["Les éditeurs de logiciels terrain (Praxedo…) ajoutent de l'IA", "Les gros acteurs US (Avoca, Probook) arrivent en Europe", "Erreurs de l'IA sur une facture : garder un humain qui valide"],
+};

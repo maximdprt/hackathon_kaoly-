@@ -1,0 +1,15 @@
+exec(open("C:/Users/dupra/AppData/Local/Temp/claude/s/988325457367/scratchpad/load.py",encoding="utf-8").read())
+s=rd('crm/clients_idf_sellsy.csv'); e=rl('crm/clients_lyon_ebp.csv')
+s['siret_n']=s.siret.str.replace(r'\D','',regex=True); e['siret_n']=e.Siret.str.replace(r'\D','',regex=True)
+print('sellsy',len(s),'siret missing',s.siret_n.isna().sum(),'dup siret within sellsy',s.siret_n.dropna().duplicated(keep=False).sum(), 'groups',s.siret_n.dropna()[s.siret_n.dropna().duplicated()].nunique())
+print('ebp',len(e),'siret missing',e.siret_n.isna().sum(),'dup within ebp',e.siret_n.dropna().duplicated(keep=False).sum())
+x=set(s.siret_n.dropna())&set(e.siret_n.dropna()); print('SIRET in both Sellsy & EBP',len(x))
+xs=s[s.siret_n.isin(x)]; print('Sellsy accounts that duplicate an EBP customer',len(xs), xs.code_postal.str[:2].value_counts().head(5).to_dict())
+# name-based dup within sellsy
+nm=lambda t: t.str.upper().str.normalize('NFKD').str.encode('ascii','ignore').str.decode('ascii').str.replace(r'[^A-Z0-9]','',regex=True)
+s['nk']=nm(s.raison_sociale)+s.code_postal.fillna(''); print('sellsy dup name+cp',s.nk.duplicated(keep=False).sum())
+e['nk']=nm(e.Nom)+e.CP.fillna(''); print('ebp dup name+cp',e.nk.duplicated(keep=False).sum())
+both=set(s.nk)&set(e.nk); print('name+cp in both',len(both))
+print('Sellsy clients with Lyon (69) postcode',(s.code_postal.str[:2]=='69').sum())
+# what share of sellsy dup siret where one account is "key account" style
+d=s[s.siret_n.duplicated(keep=False)&s.siret_n.notna()].sort_values('siret_n'); print(d[['id_client','raison_sociale','enseigne_groupe','code_postal','siret_n','date_creation']].head(8).to_string())

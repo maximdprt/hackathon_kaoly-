@@ -1,0 +1,21 @@
+exec(open("C:/Users/dupra/AppData/Local/Temp/claude/s/988325457367/scratchpad/load.py",encoding="utf-8").read())
+a=rd('telephonie/appels_aircall.csv'); a['t']=pd.to_datetime(a.date_heure)
+print('calls range',a.t.min(),a.t.max(),len(a))
+a['miss']=a.decroche=='non'
+print('missed rate',a.miss.mean().round(3), a.groupby('file').miss.mean().round(3).to_dict())
+m=(a.t.dt.dayofweek==0)&(a.t.dt.hour>=8)&(a.t.dt.hour<10)
+print('Mon 8-10 missed',a[m].miss.mean().round(3),'calls',m.sum(),'other times',a[~m].miss.mean().round(3))
+print('by weekday/hour top missed',a.groupby([a.t.dt.dayofweek,a.t.dt.hour]).miss.mean().sort_values(ascending=False).head(5).round(2).to_dict())
+print('wait s mean',a.attente_s.astype(float).mean().round(0), 'Mon8-10',a[m].attente_s.astype(float).mean().round(0))
+# where is technician
+txt=(a.motif.fillna('')+' '+a.note.fillna('')).str.lower()
+wt=a.motif.eq('suivi_intervention')|txt.str.contains('quand passe|tech en retard|pas de date|où en est|ou en est|attend pi|arriv')
+tagged=a.motif.notna()|a.note.notna()
+print('motif blank share',a.motif.isna().mean().round(3),'motif autre',(a.motif=='autre').mean().round(3))
+print('where-is-tech share among answered with motif/note',wt[tagged&~a.miss].mean().round(3),'suivi_intervention among tagged motifs (excl autre)',(a.motif=='suivi_intervention').sum()/a.motif.isin(['suivi_intervention','nouvelle_panne','question','facture','devis']).sum())
+print('suivi_intervention share of all calls',(a.motif=='suivi_intervention').mean().round(3), 'of answered',(a[~a.miss].motif=='suivi_intervention').mean().round(3))
+# callbacks: same number calling again within 1h after missed
+a=a.sort_values('t'); a['nxt']=a.groupby('numero_appelant').t.shift(-1)
+cb=a.miss&((a.nxt-a.t)<pd.Timedelta(hours=2))
+print('missed followed by recall <2h',cb.sum(),'of missed',a.miss.sum())
+print('missed per year', round(a.miss.sum()/2))
