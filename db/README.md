@@ -2,7 +2,7 @@
 
 Demandé par les organisateurs : une copie publique de la base hébergée, pour lire le schéma et les données.
 
-- **Schéma** : `01_core_schema.sql` (CRM, parc, contrats, interventions, factures, devis, stock, RH), `02_comms_schema.sql` (mails, Teams, appels, recherche plein texte en français), `03_views.sql` (vues utilisées par l'app et les agents), `04_agent_actions.sql` (actions préparées par les agents, validées par un humain). Copies des fichiers de `backend/sql/`, qui font foi.
+- **Schéma** : `01_core_schema.sql` (CRM, parc, contrats, interventions, factures, devis, stock, RH), `02_comms_schema.sql` (mails, Teams, appels, recherche plein texte en français), `03_views.sql` (vues utilisées par l'app et les agents), `05_priced_views.sql` (montant estimé des interventions non facturées), `04_agent_actions.sql` (actions préparées par les agents, validées par un humain). Copies des fichiers de `backend/sql/`, qui font foi.
 - **Données** : `data/<table>.csv.gz`, une table par fichier, en-tête = colonnes de la table. Produites depuis les 20 fichiers bruts du repo officiel par `backend/etl/clean_core.py` et `backend/etl/clean_comms.py` (données 100 % synthétiques).
 - **Recharger** : créer une base Postgres, mettre `DATABASE_URL` dans `backend/.env`, décompresser `data/*.gz` dans `backend/out/`, puis `python backend/etl/load.py`.
 - **Sécurité** : RLS activé sur toutes les tables, sans policy ; aucun accès pour `anon` et `authenticated`. L'application lit côté serveur uniquement.
