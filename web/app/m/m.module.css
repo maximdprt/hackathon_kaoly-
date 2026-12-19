@@ -506,4 +506,4 @@ a.row:active { background: var(--sunken); }
 
 /* Écrans du technicien affichés sur ordinateur (/terrain) : mêmes composants que l'app, sans cadre plein écran */
 .desk { --ease-out: cubic-bezier(.23, 1, .32, 1); --tab-h: 0px; --head-h: 0px; font-size: 16px; line-height: 1.45; color: var(--ink); }
-.desk .tech { max-width: 760px; margin: 0; }
+.desk .tech { max-width: none; margin: 0; }

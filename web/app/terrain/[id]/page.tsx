@@ -9,7 +9,7 @@ export const metadata={title:'Espace technicien · Sentinel'}
 export default async function Terrain({params,searchParams}:{params:Promise<{id:string}>,searchParams:Promise<Record<string,string>>}){
 const {id:raw}=await params,id=decodeURIComponent(raw)
 const x=await techScreen(id,await searchParams,'/terrain/'+encodeURIComponent(id));if(!x)notFound()
-return <>
+return <div className="tech-page">
 <PageHero art="technicien" eyebrow={<>Espace technicien · {x.tech.full_name} · {siteName(x.tech.site)}</>} title={x.title} sub={x.subtitle}/>
 <div className={s.desk}><div className={s.tech}>{x.body}</div></div>
-</>}
+</div>}
