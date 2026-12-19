@@ -78,6 +78,11 @@ def main() -> None:
     a = ap.parse_args()
 
     dsn = os.environ.get("DATABASE_URL")
+    env_file = Path(__file__).resolve().parent.parent / ".env"
+    if not dsn and env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            if line.strip().startswith("DATABASE_URL=") and "[" not in line:
+                dsn = line.split("=", 1)[1].strip().strip('"').strip("'")
     if not dsn:
         sys.exit("DATABASE_URL is not set (export it in your shell or load it from backend/.env yourself)")
 

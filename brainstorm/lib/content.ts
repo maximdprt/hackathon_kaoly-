@@ -215,7 +215,7 @@ export const backendStatus = [
   { label: "Nettoyage Paris + Lyon unifiés (54k visites, 41k factures, 28k machines, 5,4k clients ; seuls 326 doublons exacts retirés)", state: "fait" },
   { label: "Vues prêtes : visites enrichies, interventions non facturées, impayés", state: "fait" },
   { label: "Mails, Teams, appels avec recherche plein texte en français (141 405 lignes, 0 perdue)", state: "fait" },
-  { label: "Chargement dans le projet Supabase « Hackathon_kaoly » (attend la chaîne de connexion dans backend/.env)", state: "bloqué" },
+  { label: "Chargé dans Supabase « Hackathon_kaoly » : 321 786 lignes, 18 tables, 3 vues vérifiées, accès public fermé", state: "fait" },
 ];
 
 export const supabaseOptions = [
@@ -370,14 +370,13 @@ export const recap = [
     title: "Ce qui est prêt",
     items: [
       "Repo GitHub (collaboration Claude + Codex), fork du repo officiel, transcription du kickoff, lecture des 12 slides.",
-      "Backend : 18 tables nettoyées Paris + Lyon, sécurisées, 3 vues pour les agents. Projet Supabase « Hackathon_kaoly » créé.",
+      "Backend : 18 tables nettoyées Paris + Lyon, sécurisées, 3 vues pour les agents. Base Supabase « Hackathon_kaoly » chargée (321 786 lignes).",
       "Ce site de brainstorm.",
     ],
   },
   {
     title: "Ce qui manque",
     items: [
-      "Charger la base : il faut la chaîne de connexion du projet dans backend/.env.",
       "BuilderBase : compléter l'équipe, corriger l'email, check-in avant 12:00.",
       "Choisir le front, puis construire, déployer en ligne, faire la vidéo, le schéma IA et le README.",
     ],
