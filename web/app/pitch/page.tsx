@@ -46,7 +46,7 @@ export default async function Pitch(){
       say:`Film, 60 s. Let it play. It ends on the question: "Great. But what does it really change for Brévane?" → next slide.`,
       body:<PitchVideo src="/video/sentinel-pitch.mp4" poster="/video/sentinel-pitch.jpg"/>},
 
-    {title:'The problem',seconds:25,
+    {title:'The problem',seconds:35,
       say:`CORENTIN: "Brévane's money is leaking. Three numbers, all from their own database. One: ${en(Number(g.unbilled_count))} jobs were done and never invoiced. That's ${eur(g.unbilled_estimated_eur)} of work given away. Two: quotes. Sent within two days, ${pct(v('quotes_fast_accept'))} get signed. Sent later, ${pct(v('quotes_slow_accept'))}. And most of them are sent late. Three: ${en(Number(g.missed))} parts were under manufacturer warranty, and nobody claimed them, so Brévane paid for them. Nobody is lazy here: the information never gets from the van to the office."`,
       body:<>
         <div className={s.head}><h1 className={s.title}>Brévane’s money is leaking.</h1><Mark/></div>
@@ -57,7 +57,7 @@ export default async function Pitch(){
         </div>
       </>},
 
-    {title:'Business model',seconds:30,
+    {title:'Business model',seconds:45,
       say:`MAXIM: "One subscription, priced per technician: ${eur(perTech)} per technician per month, everything included: the technician app, the six agents, SMS, support. Why forty-seven? Our real cost is ${eur2(costTech)} per technician; we add a standard seventy percent software margin. The value for Brévane is ${eur(valueTech)} per technician per month: they keep ${pct(1-perTech/valueTech)} of it. For Brévane's ${en(d.volumes.team)} technicians that's ${eur(monthly)} a month, plus a one-time set-up of ${eur(v('pilotage_setup'))}, under the court's ten-thousand-euro cap. How we priced it: our real cost to run Brévane is ${eur(v('pilotage_cost_month'))} a month, we divide by the technicians and keep a seventy percent software margin. And Brévane gets back ${eur(v('pilotage_value_central'))} of profit in year one, about ${en(roi,1)} times what it pays. Zero hires, zero job cuts."`,
       body:<>
         <div className={s.head}><h1 className={s.title}>One subscription. Zero hires, zero job cuts.</h1><Mark/></div>
@@ -72,7 +72,7 @@ export default async function Pitch(){
         <p style={{marginTop:'1.2rem',fontSize:'1.15rem',opacity:.85}}>Brévane keeps <b>{pct(1-perTech/valueTech)}</b> of the value it gets back, and is paid back in <b>{en(payback,1)} months</b>.</p>
       </>},
 
-    {title:'What it costs to run',seconds:25,
+    {title:'What it costs to run',seconds:30,
       say:`CORENTIN: "What does Sentinel cost to run for Brévane? About ${eur(costYear)} a year, so ${eur(costYear/12)} a month. Hosting and the database: ${eur(COSTS[0][2])} a year. The AI is the cheap part: three cents per job report. The biggest line is people: eight hours of support a month. Brévane pays ${eur(v('pilotage_price_month'))} a month, so our gross margin is about ${pct(v('pilotage_gross_margin'))}. And the set-up, ${eur(v('pilotage_setup'))}, stays under the ten-thousand-euro limit of the court administrator."`,
       body:<>
         <div className={s.head}><h1 className={s.title}>Running cost for Brévane</h1><Mark/></div>
@@ -85,20 +85,6 @@ export default async function Pitch(){
             <div className={s.key}><strong>{eur(costYear/12)}</strong><span>per month</span></div>
             <div className={s.key}><strong>€0.03</strong><span>AI per job report</span></div>
           </div>
-        </div>
-      </>},
-
-    {title:'The ask',seconds:30,
-      say:`MAXIM: "Brévane today: ${eur(d.revenue12.ht)} of revenue invoiced in twelve months, and a plan that needs one million euros more a year. With Sentinel: ${eur(v('pilotage_value_central'))} of extra profit in year one. We're raising ${eur(v('raise_amount'))}, at ${eur(v('pre_money'))} pre-money: that's 18 months of runway. The roadmap: in six months, Brévane live with its ${en(d.volumes.team)} technicians. In one year, ${v('plan_2027_clients')} clients. In two years, ${v('plan_2028_clients')} clients and ${eur(v('plan_2028_arr'))} of recurring revenue; we break even in 2029. And from Kaoly: introductions to the field-service companies in your portfolio."`,
-      body:<>
-        <div className={s.head}><h1 className={s.title}>We’re raising <span className={s.accent}>{eur(v('raise_amount'))}</span></h1><Mark/></div>
-        <div className={s.keys} style={{marginTop:0,marginBottom:0}}>
-          <div className={s.key}><strong>{eur(d.revenue12.ht)}</strong><span>Brévane revenue today</span><small>12 months, invoiced</small></div>
-          <div className={s.key}><strong className={s.gain}>+{eur(v('pilotage_value_central'))}</strong><span>with Sentinel, year 1</span><small>extra profit</small></div>
-          <div className={s.key}><strong>{eur(v('pre_money'))}</strong><span>pre-money</span><small>18 months of runway</small></div>
-        </div>
-        <div className={`${s.road} ${s.push}`}>
-          {roadmap.map(r=><div key={r.when} className={s.step}><b>{r.when}</b><strong>{r.figure}</strong><span>{r.what} · {r.sub}</span></div>)}
         </div>
       </>},
 

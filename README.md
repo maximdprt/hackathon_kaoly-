@@ -136,7 +136,6 @@ Pricing for a client with 62 technicians. Each cost comes from public prices; th
 
 - **Value for Brévane in year 1:** €98k in the prudent case, **€326k central** (a third of the +€1M target), €542k in the high case.
 - **Plan:** 4 clients in 2027, 12 in 2028, 28 in 2029. ARR reaches about €1M in 2029, and the company becomes profitable that year.
-- **Ask:** €250k at €1.4M pre-money, plus a distribution partnership with Kaoly.
 
 ## 5. Run it
 

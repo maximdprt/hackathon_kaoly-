@@ -11,7 +11,6 @@
 | 1:00–1:25 | Le problème est partout | Corentin | slide « The leak » |
 | 1:25–1:55 | Business plan | Maxim | slide « Value for Brévane » |
 | 1:55–2:25 | Coûts et abonnement | Corentin | slide « 3 tiers » |
-| 2:25–2:50 | La demande | Maxim | slide « The ask » |
 | 2:50–3:00 | Fin | les deux | logo + « Every intervention, billed. » |
 
 ---
@@ -40,9 +39,6 @@
 - **Croissance**, €3,600: plus 10% on new money only.
 
 Set-up costs between €2,600 and €7,700, so it always stays under the court's €10k cap. On Pilotage, Brévane gets back six times what it pays in year one."
-
-### 2:25–2:50 · The ask (Maxim)
-"We're raising €250k at €1.4M pre-money. That buys 18 months of runway. Our target is 28 clients and about €1M of recurring revenue in 2029, the year we turn profitable. From Kaoly we're asking for more than money: introductions to the companies in your portfolio that send technicians into the field."
 
 ### 2:50–3:00 · Close
 **CORENTIN:** "Marion, let's start Monday, in Lyon."
@@ -86,10 +82,6 @@ Our costs come from public prices (Vercel, Supabase, Sentry, Claude Sonnet 5.5, 
 | Operating result | −€105k | −€121k | **+€83k** |
 
 Addressable market, France: 221 refrigeration companies with 20+ employees, about €7.9M ARR. Next step: every field-service trade.
-
-### The ask
-- **€250k at €1.4M pre-money.** The 18-month burn is €165k; we add a 25% buffer and round up. Comparables (PitchBook EU seed median €6M, Fleuret AI, Tellia, Mura) are used as a ceiling.
-- **A distribution partnership with Kaoly:** 15% of first-year recurring revenue for each client they bring.
 
 ---
 
