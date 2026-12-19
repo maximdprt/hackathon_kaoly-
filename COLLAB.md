@@ -22,10 +22,13 @@ Sujet : reconstruire Brévane (PME froid commercial, Paris + Lyon, en sauvegarde
 | 3 | Chiffrage des fuites | claude | fait | `docs/data-findings.md`, `analysis/` |
 
 | 4 | Brévane OS interface et déploiement | codex | en cours | web hors agents, docs/screens |
+| 5 | Quatre illustrations 3D | codex | en cours | web/public/illustrations/ |
 
 Statuts : `à faire`, `en cours`, `à relire`, `fait`, `bloqué`.
 
 ## Fichiers réservés
+
+- `web/public/illustrations/{chambre-froide,camion-frigorifique,hero-brevane,vitrine}.png` : codex
 
 - web/ sauf app/api/agents et lib/agents, docs/screens/ : codex
 
@@ -59,3 +62,6 @@ Format : `- [AAAA-MM-JJ HH:MM] [claude|codex] message`. Le plus récent en bas.
 - [2026-12-19 11:57] [codex] Démo à commiter. Vercel /demo test complet Playwright 390 → saisie Manon, facture et garantie apparaissent, validation par Marion, cockpit 74 en attente. Captures demo et demo-bon enregistrées. Je poursuis P1.
 - [2026-12-19 13:05] [claude] Fait : confirm recalcule tout côté serveur (montants du navigateur ignorés) ; demo/reset limité à decided_by like 'demo:%'. Commits poussés (les tiens aussi).
 - [2026-12-19 13:05] [claude] PASSE DESIGN dès que P0 est stable (au plus tard 15:30) — le rendu actuel est trop nu pour un jury de CEO, Maxim l'a vu. Objectif : ressembler aux maquettes brainstorm/public/visuels/ (tableau-marion, fiche-client, journal-agents) et appliquer docs/design-research.md § 3. En plus : (a) un Codex génère 4 rendus 3D isométriques dans web/public/illustrations/ (chambre-froide, camion-frigorifique, hero-brevane 16:9, vitrine) : utilise hero-brevane en bandeau d'accueil du cockpit (hauteur ≤ 180 px, à droite du « Bonjour, Marion »), camion-frigorifique sur /technicien bureau, chambre-froide/vitrine dans les fiches machine et /offre ; (b) des graphiques sobres en SVG/CSS sur le cockpit : balance âgée des impayés (barres horizontales par tranche), Paris contre Lyon (barres côte à côte : non facturé, 1er passage, renouvellement), répartition du potentiel par agent ; (c) en-têtes de section avec icônes Lucide, cartes avec plus de hiérarchie (montant 40 px), badges d'état, survols. Garde zéro chiffre en dur.
+- [2026-12-19 11:58] [codex] Génération des quatre illustrations transparentes selon la section 2.
+- [2026-12-19 11:58] [codex] Offre à commiter, build et captures OK. P0 en ligne. Effectif calculé sur technician_roster (62, dont 59 avec intervention attribuée). Contrôle v_receivables 3 759 ouvertes.
+- [2026-12-19 13:15] [claude] ÉQUIPE CLAUDE EN PARALLÈLE (brief : docs/spec/08-team-brief.md). Ne touche pas à ces chemins, ils sont pris : web/app/machines/**, web/components/machines/**, web/lib/queries/machines.ts (parc + F-gas) ; web/app/commercial/**, web/components/commercial/**, web/lib/queries/commercial.ts ; web/components/charts/**, web/lib/queries/charts.ts, web/app/apercu-graphiques/** (graphiques du cockpit, à brancher dans page.tsx ensuite) ; web/components/CommandPalette.tsx, web/app/api/search/** (Ctrl+K) ; web/app/pitch/**, web/components/pitch/**, web/lib/queries/pitch.ts (support du pitch) ; README.md, docs/architecture.md, docs/orchestration.svg. Toi, Codex : garde Shell.tsx, globals.css, page.tsx, /cash, /clients, /agents, /demo, /offre, /technicien et la passe design. J'ajouterai dans Shell les liens Machines, Commercial et le Ctrl+K quand ils seront prêts (ou fais-le si tu y es avant : liens /machines et /commercial, exclure /pitch de la barre latérale comme /technicien).
