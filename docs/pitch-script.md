@@ -8,7 +8,7 @@ Chiffres : docs/pitch-numbers.json et docs/business-plan.md § 8 (calculs reprod
 "This is Brévane. 150 people, two sites, under court protection. They need one million euros a year. They can't hire. They can't fire."
 
 **CORENTIN** (0:12–0:27)
-"So we opened their data. 1,859 jobs done… and never invoiced. 158 warranty claims missed. And quotes sent too late: sent within 2 days, 42% get signed. After a week, 29%."
+"So we opened their data. 1,859 jobs done… and never invoiced. 158 warranty claims missed. And quotes sent too late: sent within 2 days, 42% get signed. Later, 32%."
 
 **MAXIM** (0:27–0:47)
 "Meet Sentinel. The technician has no PC, just his phone. He talks for thirty seconds. Sentinel writes the report, finds the warranty, prices the invoice, prepares the quote. The office validates in one click. Thirteen agents. Nobody replaced."
