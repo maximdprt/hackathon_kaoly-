@@ -1,5 +1,7 @@
 # 09 · Passe design (Codex n'a plus de crédits : l'équipe de Claude reprend ses écrans)
 
+> **Brief de travail terminé.** Cette passe a eu lieu le 19/12/2026 ; son résultat est décrit dans [`DESIGN.md`](../../DESIGN.md), qui fait foi (palette adoucie sans blanc pur, cyan réservé à l'IA, logo version 2, animations en place). Les ressources citées ci-dessous (`03-design-system.md`, `design-research.md`) ont été mises à jour ou annotées en conséquence.
+
 Lis d'abord `docs/spec/08-team-brief.md` (règles communes). Différences pour la passe design : les écrans de Codex sont maintenant à nous, chacun sur **son** périmètre (voir ta mission), le reste est interdit.
 
 ## Le constat

@@ -1,8 +1,8 @@
 # DESIGN.md — Sentinel (Brévane)
 
-> Charte de design de tout le front (`web/`). Adaptée à ce qui est déjà construit le 19/12/2026.
+> Charte de design de tout le front (`web/`). **Seule référence à jour** (19/12/2026, après la passe animations, la palette adoucie et la revue de tous les composants) : `docs/spec/03-design-system.md`, `docs/spec/09-design-pass.md` et `docs/design-research.md` sont des documents de travail antérieurs.
 > Le produit s'appelle **Sentinel** ; le client est **Brévane Froid & Cuisine** (Paris + Lyon).
-> Jetons dans `web/app/globals.css`, logo dans `web/components/Logo.tsx`.
+> Jetons dans `web/app/globals.css` (`:root` et `@theme`), logo dans `web/components/Logo.tsx`.
 > **Logo retenu : version 2 « infini allongé »** (`web/public/illustrations/logo2.jpeg`), vectorisé dans `web/components/logo-sprite.ts` ; comparaison des trois versions sur `/logos`.
 
 ---
@@ -16,7 +16,8 @@ Public : des CEO qui doivent comprendre la valeur en quelques secondes,
 et des techniciens terrain qui utilisent peu l'ordinateur.
 
 Respecte strictement DESIGN.md :
-- Calme, épuré, beaucoup d'espace blanc, une seule info forte par écran.
+- Calme, épuré, beaucoup d'espace, une seule info forte par écran.
+- Fond gris bleuté doux, cartes blanc cassé : jamais de blanc pur (il fatigue les yeux).
 - Palette du logo : bleu nuit (existant / humain) → cyan (IA).
   RÈGLE ABSOLUE : le cyan est réservé à ce que l'IA a fait ou fait.
 - Chaque animation signifie quelque chose. Aucune animation décorative.
@@ -25,12 +26,16 @@ Respecte strictement DESIGN.md :
 - Chaque chiffre a un lien « Source » vers sa requête ou ses lignes.
 - Stack réelle : Next.js 16 + Tailwind 4 + classes de globals.css + Lucide + @number-flow/react.
   Pas de shadcn ni de Motion : CSS d'abord.
-- Aucune valeur de couleur en dur hors des jetons ci-dessous.
+- Aucune valeur de couleur en dur hors des jetons ci-dessous : var(--x) en CSS,
+  bg-[var(--x)] ou les classes du @theme (bg-surface, text-muted, border-line…) en Tailwind.
+- Tout texte tient un contraste d'au moins 4,5:1 sur son fond.
 
 Écrans existants : Cockpit (/), Agents IA (/agents), Clients (/clients, /clients/[id]),
-Parc machines (/machines), Commercial (/commercial), Technicien (/technicien),
-Cash (/cash), Démo (/demo), Offre (/offre), Contrat (/contrat), Pitch (/pitch),
-Source (/source/[table]/[id]), recherche Ctrl+K.
+Parc machines (/machines, /machines/[id]), Commercial (/commercial), Technicien (/technicien),
+Cash (/cash), Atelier (/atelier), Devis (/devis), Démo (/demo), Offre (/offre),
+Contrat (/contrat), Le récit (/histoire), Pitch (/pitch), Logos (/logos),
+Source (/source/[table]/[id]), app mobile (/m, /m/bureau, /m/direction, /m/tech/[id]),
+recherche Ctrl+K.
 ```
 
 ---
@@ -42,12 +47,14 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 3. **Organiser par workflow.** « Une visite se termine → le bon part au bureau → la facture est validée », pas « Module facturation ».
 4. **L'IA est visible mais discrète.** En cyan, par des badges ✦, le journal des agents et le logo qui pulse. Jamais de chatbot.
 5. **Tout est prouvable.** Chaque montant renvoie à la requête SQL ou à la pièce (n° de facture, d'intervention, de contrat).
-6. **Paris + Lyon = un seul système.** Le filtre Paris / Lyon / Groupe est dans la barre du haut de chaque écran de pilotage (sauf Démo, Contrat, Pitch, Technicien).
+6. **Paris + Lyon = un seul système.** Le filtre Paris / Lyon / Groupe est dans la barre du haut de chaque écran de pilotage (sauf Démo, Contrat, Le récit, Pitch, Technicien, Logos).
 7. **Rien n'est envoyé sans un humain.** Chaque action d'agent finit par Valider / Modifier / Ignorer.
 
 ---
 
 ## 2. Couleurs
+
+**Textes et traits**
 
 | Jeton CSS | Valeur | Usage |
 |---|---|---|
@@ -56,27 +63,48 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 | `--ink-3` | `#334155` | Texte de détail sous un titre (cartes d'agent, fiches) |
 | `--slate` (= `--accent`) | `#3B5470` | Liens, icônes, textes secondaires forts |
 | `--muted` | `#56657A` | Libellés, métadonnées |
-| `--faint` | `#94A3B8` | Icônes inactives, traits de schéma |
+| `--faint` | `#94A3B8` | Icônes inactives, traits de schéma, série neutre des graphiques (jamais pour du texte) |
 | `--line` | `#CDD5DF` | Bordures, séparateurs |
-| `--bg` | `#E0E5EB` | Fond de page (gris bleuté doux : le blanc pur fatiguait les yeux) |
-| `--surface` | `#EDF0F4` | Cartes, panneaux |
-| `--sunken` | `#DCE2E9` | Fond des contrôles segmentés, élément actif |
+| `--line-soft` | `#D9DFE6` | Séparateurs internes (lignes de tableau, listes) |
+| `--accent-line` | `#BBC5D2` | Bordure au survol, contour des éléments en pointillés |
+
+**Fonds** (gris bleuté doux : le blanc pur fatiguait les yeux ; du plus sombre au plus clair)
+
+| Jeton CSS | Valeur | Usage |
+|---|---|---|
+| `--sunken` | `#DCE2E9` | Contrôles segmentés, élément actif, pastilles neutres |
+| `--bg` | `#E0E5EB` | Fond de page |
+| `--accent-soft` | `#DFE5EC` | Survol des boutons secondaires, bandeaux d'information |
+| `--subtle` | `#E7EBF0` | Survol des lignes de tableau, carte ignorée, bas des bandeaux |
+| `--surface` | `#EDF0F4` | Cartes, panneaux, barre latérale et barre du haut (le plus clair de l'écran) |
+
+**IA (cyan)**
+
+| Jeton CSS | Valeur | Usage |
+|---|---|---|
 | `--ai` | `#06B6D4` | **IA uniquement** : remplissages, traits, points, bouton IA |
 | `--ai-light` | `#22D3EE` | Reflets, halo, survol du bouton IA |
 | `--ai-tint` | `#DDF3F7` | Fond des éléments remplis par l'IA |
 | `--ai-line` | `#9EE3EF` | Bordure des éléments remplis par l'IA |
-| `--ai-ink` | `#0E7490` | **Texte** cyan (le `#06B6D4` est illisible en petit sur blanc) |
-| `--gain` | `#137034` | Euros gagnés ou récupérés |
-| `--loss` | `#C81E1E` | Pertes, impayés, alertes critiques |
-| `--pending` | `#B54708` | Statut « À valider » uniquement |
-| `--loss-line`, `--gain-line`, `--pending-line` | `#EBC3C0`, `#B3DBC4`, `#EBD3A3` | Contour des badges rouge, vert et ambre |
+| `--ai-ink` | `#0E7490` | **Texte** cyan (le `#06B6D4` est illisible en petit) |
 
-**Adaptations par rapport à la charte de départ** : `--gain` passe de `#16A34A` à `#15803D` et le texte cyan utilise `--ai-ink`, pour tenir un contraste lisible au projecteur. `--pending` (ambre) est conservé pour le seul statut « À valider », déjà utilisé partout.
+**États** (texte, fond, contour)
+
+| Sens | Texte | Fond (`*-soft`) | Contour (`*-line`) | Usage |
+|---|---|---|---|---|
+| Gain | `--gain` `#137034` | `#E1F1E6` | `#B3DBC4` | Euros gagnés ou récupérés, « Validé » |
+| Perte | `--loss` `#C81E1E` | `#F6E3E3` | `#EBC3C0` | Pertes, impayés, retards, alertes critiques |
+| À valider | `--pending` `#B54708` | `#F5EBD3` | `#EBD3A3` | Statut « À valider » uniquement |
+
+**Contrastes vérifiés** (WCAG, petit texte ≥ 4,5:1) : `--ink` sur `--surface` 15,6 ; `--slate` 6,8 ; `--muted` 5,2 sur `--surface` et 4,7 sur `--bg` ; `--ai-ink` sur `--ai-tint` 4,7 ; `--pending` sur son fond 4,6 ; `--loss` 4,5 à 5,0 et `--gain` 4,9 à 5,4 selon le fond. Le rouge et le vert ont été foncés (depuis `#DC2626` et `#15803D`) quand le fond a été assombri.
+
+**Historique de la palette** : fond `#FAFAFA` et cartes `#FFFFFF` au départ, puis `#E8ECF1` / `#F5F7F9`, puis `#E0E5EB` / `#EDF0F4` (actuel), à la demande de l'équipe : moins de luminance, mêmes écarts entre fond, cartes et bordures. Les fonds teintés (IA, états) ont été assourdis en même temps, sinon ils ressortaient comme des taches claires. L'ancien bleu `#1f5f99` des premières specs n'existe plus nulle part. Pour régler la luminosité, ne toucher qu'aux jetons de `:root` et à leurs doublons du `@theme` (`--color-surface`, `--color-subtle`, `--color-line`, `--color-ai-tint`, `--color-gain`, `--color-loss`), puis à `themeColor` dans `app/layout.tsx` et `app/m/layout.tsx`.
 
 **Dégradé de marque** (`--brand-gradient`) : `linear-gradient(90deg, #0F172A 0%, #3B5470 45%, #06B6D4 100%)`. Seulement sur le logo et la barre de chargement. Jamais en fond.
 
 **Règles**
-- Thème **clair** uniquement (projection devant le jury).
+- Thème **clair** uniquement (projection devant le jury), mais **jamais de blanc pur** en fond : `bg-white`, `background:white` et `#fff` sont réservés au texte posé sur un bouton sombre, aux points du logo et à l'impression.
+- Toute couleur passe par un jeton. Exceptions assumées : le cadre sombre du téléphone (`phone.module.css`), les notes du présentateur du pitch (fond nuit), l'orange `#f79009` de la tranche d'impayés 61-90 j, les couleurs du logo (`Logo.tsx`, `logo-sprite.ts`).
 - Le cyan n'apparaît **que** sur ce que produit l'IA : icône d'agent, nom d'agent précédé de ✦, brouillon rédigé, bon rempli, garantie détectée, bouton « Lancer une analyse », bouton « Préparer mon bon », micro, logo qui pulse, éléments nouveaux arrivés dans la démo, série « en attente » du graphique *Potentiel par agent*.
 - Les actions humaines sont en nuit : Valider, Rechercher, Ouvrir les relances, Valider le bon.
 - Le vert et le rouge ne servent qu'aux montants et aux alertes.
@@ -112,15 +140,18 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 | Composant | Fichier | Rôle |
 |---|---|---|
 | `Logo` | `components/Logo.tsx` | Logo version 2 (`LOGO_VARIANT`). Props `site` (`idf`/`lyon`), `mode` (`static`/`draw`/`busy`). La forme est injectée une fois par page (`LogoSprite` dans `app/layout.tsx`) |
-| `PageHero`, `Empty` | `components/PageHero.tsx` | Bandeau illustré de chaque page, état vide illustré |
-| `Decision` | `components/Decision.tsx` | Action d'agent : Valider / Modifier / Ignorer, brouillon, source |
+| `PageHero`, `Empty` | `components/PageHero.tsx` | Bandeau illustré de chaque page, état vide illustré (aussi utilisé par la page 404) |
+| `Decision` | `components/Decision.tsx` | Action d'agent : Valider / Modifier / Ignorer, brouillon, source. Affiche les lignes du brouillon (facture `label`/`montant` ou kit camion `part_ref`/`famille`/`retours`/`cout_ht`) |
+| `Typed` | `components/Typed.tsx` | Brouillon qui s'écrit une fois, curseur cyan, clic pour tout afficher |
+| `Evidence` | `components/Evidence.tsx` | Étiquette de fiabilité d'un chiffre : Prouvé / Mesuré / Simulé |
+| `Story` | `components/story/Story.tsx` + `lib/useScrollProgress.ts` | Récit à faire défiler de `/histoire` (trois scènes collées, progression `--p`) |
 | `AgentIcon`, `DueChip` | `components/AgentIcon.tsx` | Icône cyan par agent, échéance J-n |
 | `Proof` | `components/Proof.tsx` | Lien « Source ↗ » qui déplie la requête SQL |
 | `Money`, `Count` | `components/Flow.tsx` | Compteurs qui défilent (`@number-flow/react`) |
 | Graphiques | `components/charts/*` | Barres SVG/CSS sobres, `ChartFrame` |
 | `CommandPalette` | `components/CommandPalette.tsx` | Recherche Ctrl+K |
 
-**Classes utilitaires de `globals.css`** : `.card`, `.tile`, `.metric`, `.kpi`, `.badge` (+ `.pending`, `.gain`, `.loss`, `.ai`), `.ai-badge`, `.ai-fill`, `button.ai`, `.primary`, `.segments`, `.section-head`, `.two/.three/.four`.
+**Classes utilitaires de `globals.css`** : `.card`, `.tile`, `.metric`, `.kpi`, `.badge` (+ `.pending`, `.gain`, `.loss`, `.ai`), `.ai-badge`, `.ai-fill`, `button.ai`, `.primary`, `.segments`, `.section-head`, `.two/.three/.four`. En Tailwind, les couleurs du `@theme` donnent `bg-surface`, `bg-subtle`, `text-muted`, `text-ink`, `border-line`, `text-gain`, `text-loss`, `text-pending`, `bg-ai`, `text-ai-ink`, `bg-ai-tint` ; pour les autres jetons, `bg-[var(--sunken)]`, `ring-[var(--loss-line)]`, etc.
 
 **Badges IA** : fond `--ai-tint`, texte `--ai-ink`, ✦ en `--ai` : « ✦ Rempli par l'IA », « ✦ Brouillon rédigé par l'agent », « ✦ Nouveau », « ✦ Agent Relances ».
 
@@ -141,7 +172,7 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 
 | Animation | Où | Signification |
 |---|---|---|
-| L'infini se construit le long de la boucle en 0,55 s, chaque point apparaît quand le tracé l'atteint, puis un point cyan parcourt la boucle | `app/loading.tsx` | Le système démarre / charge |
+| L'infini se construit le long de la boucle en 0,55 s (`--dur` dans `globals.css`), chaque point apparaît quand le tracé l'atteint (0,3 s), puis un point cyan parcourt la boucle dès 0,6 s, un tour par seconde (`Logo.tsx`) | `app/loading.tsx` | Le système démarre / charge |
 | Reflet nuit → cyan sur une barre fine | Chargement | Cohérence de marque |
 | Points cyan du logo qui pulsent + « ✦ Un agent travaille… » | Barre latérale, pendant tout appel `/api/agents/*` | Un agent travaille |
 | Boucle gauche / droite / les deux allumées | Filtre Paris / Lyon / Groupe | Unification des sites |
@@ -153,7 +184,7 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 | Cartes qui arrivent par le bas avec un halo cyan, badge « ✦ Nouveau » | Démo, bureau | Le bon devient facture et garantie, sans ressaisie |
 | Les lignes « Facture prête » et « Garantie détectée » du téléphone volent jusqu'à leur carte au bureau (FLIP, `Demo.tsx`) | Démo, après « Valider le bon » | Le bon *devient* la facture |
 | Brouillon qui s'écrit sous les yeux avec un curseur cyan, une seule fois (`Typed.tsx`) | `Decision`, « Voir le brouillon » | L'agent rédige à votre place |
-| Le logo en 8 se trace au défilement : Lyon, Paris, puis le croisement | `/histoire`, scène 1 | Deux agences, un seul système |
+| Le logo version 2 se trace au défilement (masque le long de sa ligne médiane) : la boucle de Lyon, puis celle de Paris ; le titre passe de « Deux agences. Deux CRM. Deux facturations. » à « Un seul système » | `/histoire`, scène 1 (130 vh) | Deux agences, un seul système |
 | Grille des 1 859 interventions jamais facturées : les points apparaissent, puis passent en cyan quand l'Agent Facturation les prépare (jamais en vert : préparé ≠ encaissé) | `/histoire`, scène 2 | L'ampleur de la perte, puis l'IA qui s'en occupe |
 | La vie d'un bon : dictée, bon rempli, garantie et facture, validation de Sandrine, cockpit (montants recalculés en direct) | `/histoire`, scène 3 | Toute la boucle sans ressaisie |
 
@@ -186,7 +217,8 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 ## 8. Illustrations et 3D
 
 - **Illustrations 2.5D isométriques** (`web/public/illustrations/2.5d/`, une par module) dans les bandeaux `PageHero` et les états vides. Grises et blanches, une touche de bleu : elles ne portent pas de cyan, donc elles ne contredisent pas la règle IA.
-- Rendus 3D (`camion-frigorifique`, `chambre-froide`, `vitrine`, `hero-brevane`) : page Technicien, fiches machine, démo.
+- Rendus 3D (`camion-frigorifique`, `chambre-froide`, `vitrine`, `hero-brevane`) : page Technicien, fiches machine, démo, pitch.
+- **Limite connue** : ces images ont été dessinées pour un fond blanc ; leurs blancs restent plus clairs que le fond adouci (`hero-brevane.png` du pitch, bandeaux). Pour les fondre, les régénérer sur fond transparent avec des blancs à ~`#EDF0F4`, sans toucher au CSS.
 - **Pas de 3D temps réel** (pas de WebGL). Seul cas toléré plus tard : une carte de densité Paris + Lyon (deck.gl `HexagonLayer`), nuit → cyan, chargée à la demande, avec image fixe de secours.
 - Interdit : machines 3D animées, avatars, fonds 3D décoratifs, graphiques 3D.
 
@@ -194,11 +226,14 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 
 ## 9. Checklist avant de rendre (17 h 30)
 
-- [ ] Le cyan n'apparaît que sur ce que fait l'IA (`grep -rn "06B6D4\|--ai" web/` pour vérifier).
+- [ ] Le cyan n'apparaît que sur ce que fait l'IA (`grep -rnE "var\(--ai|-ai\b|-ai-" web/app web/components` pour vérifier).
+- [ ] Aucune couleur en dur hors exceptions du § 2 (`grep -rnoiE "#[0-9a-f]{6}" web/app web/components --include=*.tsx --include=*.css`), aucun `bg-white`.
+- [ ] Contraste ≥ 4,5:1 pour tout nouveau couple texte / fond.
 - [ ] Une seule animation forte par écran, et chacune a un sens.
 - [ ] Chaque chiffre a une source cliquable.
 - [ ] Le filtre Paris / Lyon / Groupe fonctionne partout.
-- [ ] L'écran technicien est utilisable sur téléphone (390 px).
+- [ ] L'écran technicien et l'app `/m` sont utilisables sur téléphone (390 px).
+- [ ] Le pitch tient dans l'écran sans débordement à 1440 × 900 (texte réduit en `cqw` si besoin).
 - [ ] `prefers-reduced-motion` est respecté.
 - [ ] Lisible au projecteur (contraste, tailles).
 - [ ] Aucun écran vide, aucun login, scénario de démo chargé.

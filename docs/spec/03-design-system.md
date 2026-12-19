@@ -1,4 +1,6 @@
-# 03 · Design system Brévane OS
+# 03 · Design system Sentinel (ex-Brévane OS)
+
+> **Spec de départ, adaptée le 19/12/2026.** La référence à jour est [`DESIGN.md`](../../DESIGN.md) : en cas d'écart, c'est elle qui fait foi. Ce document garde les principes, la typographie, la langue et l'accessibilité, toujours valables ; les couleurs, la barre latérale et les composants ci-dessous ont été mis à jour pour correspondre à l'app.
 
 Référence absolue : les maquettes `brainstorm/public/visuels/*.png` (tableau-marion, fiche-client, parc-machines, boite-reception, planning-dispatch, telephone-technicien, pipeline-cash, campagnes-commerciales, journal-agents, accueil-fil-actions). L'app doit leur ressembler. En cas de doute : plus sobre.
 
@@ -12,20 +14,25 @@ Référence absolue : les maquettes `brainstorm/public/visuels/*.png` (tableau-m
 
 ## 2. Couleurs (variables CSS dans `globals.css`, utilitaires Tailwind via `@theme`)
 
+Valeurs actuelles (détail, contrastes et historique dans `DESIGN.md` § 2) :
+
 | Token | Valeur | Usage |
 |---|---|---|
-| `--bg` | `#f6f7f9` | fond de l'application |
-| `--surface` | `#ffffff` | cartes, tableaux, panneaux |
-| `--ink` | `#14181f` | texte principal, bouton noir |
-| `--muted` | `#5b6573` | texte secondaire, libellés |
-| `--line` | `#dfe3e8` | bordures, séparateurs |
-| `--accent` | `#1f5f99` | liens, bouton principal, élément actif de navigation, barres de progression |
-| `--accent-soft` | `#eef5fb` | fond de l'élément actif, bandeaux d'information |
-| `--loss` | `#b42318` (fond `#fef3f2`) | argent perdu, retard, alerte — seulement ça |
-| `--gain` | `#067647` (fond `#ecfdf3`) | argent récupéré, validé — seulement ça |
-| `--pending` | `#b54708` (fond `#fffaeb`) | en attente de validation |
+| `--bg` | `#E0E5EB` | fond de l'application (gris bleuté doux, jamais de blanc pur) |
+| `--surface` | `#EDF0F4` | cartes, tableaux, panneaux, barre latérale |
+| `--ink` | `#0F172A` | texte principal, bouton principal (nuit) |
+| `--muted` | `#56657A` | texte secondaire, libellés |
+| `--line` | `#CDD5DF` | bordures, séparateurs |
+| `--accent` (= `--slate`) | `#3B5470` | liens, icônes, élément actif de navigation |
+| `--accent-soft` | `#DFE5EC` | survol, bandeaux d'information |
+| `--ai` / `--ai-ink` | `#06B6D4` / `#0E7490` | **seulement** ce que fait l'IA (icônes d'agent, ✦, brouillons, micro) |
+| `--loss` | `#C81E1E` (fond `#F6E3E3`) | argent perdu, retard, alerte — seulement ça |
+| `--gain` | `#137034` (fond `#E1F1E6`) | argent récupéré, validé — seulement ça |
+| `--pending` | `#B54708` (fond `#F5EBD3`) | en attente de validation |
 
-Interdits : dégradés, violet, néon, fond sombre, glassmorphism, ombres fortes, emojis, plus de 1 accent.
+L'ancien accent bleu `#1f5f99` et le fond blanc ont été abandonnés : l'action principale est en nuit, le cyan est réservé à l'IA.
+
+Interdits : violet, néon, fond sombre, glassmorphism, ombres fortes, emojis, couleur en dur hors jetons. Seul dégradé autorisé : `--brand-gradient` (nuit → cyan), sur le logo et la barre de chargement.
 
 ## 3. Typographie
 
@@ -36,11 +43,11 @@ Interdits : dégradés, violet, néon, fond sombre, glassmorphism, ombres fortes
 
 ## 4. Mise en page
 
-- **Barre latérale** fixe 240 px, fond blanc, bordure droite. En haut, logo texte « Brévane **OS** » (OS en accent). Navigation : icône Lucide 18 px + libellé 15 px, hauteur 40 px, élément actif fond `--accent-soft` + texte accent. En bas : avatar rond initiale + nom + rôle (« Marion · PDG »), sélecteur de rôle de démo (Marion, Bureau, Technicien).
-- **Barre du haut** 64 px : champ de recherche (« Rechercher… » + badge `Ctrl K`), filtre segmenté **Paris | Lyon | Groupe** (actif = fond accent, texte blanc), date de référence à droite (« Données au 1er décembre 2026 »).
+- **Barre latérale** fixe 248 px, fond `--surface`, bordure droite. En haut, le logo Sentinel (version 2, `components/Logo.tsx`). Navigation : icône Lucide 18 px + libellé 15 px, hauteur 40 px, élément actif fond `--accent-soft` + texte accent. En bas : avatar rond initiale + nom + rôle (« Marion · PDG »), sélecteur de rôle de démo (Marion, Bureau, Technicien).
+- **Barre du haut** 64 px : champ de recherche (« Rechercher… » + badge `Ctrl K`), filtre segmenté **Paris | Lyon | Groupe** (actif = fond nuit, texte clair, logo qui allume la boucle du site), date de référence à droite (« Données au 1er décembre 2026 »).
 - Contenu : largeur max 1280 px, marges 32 px, grille de 8 px, espacement entre sections 32 px, entre cartes 16 px.
-- Cartes : fond blanc, bordure 1 px `--line`, rayon 8 px, padding 20-24 px, pas d'ombre (ou `0 1px 2px rgb(0 0 0 / .04)`).
-- Tableaux : en-tête fond `--accent-soft`, lignes 44 px, séparateurs 1 px, montants alignés à droite, ligne survolée fond `#fafbfc`, clic = ouvre le détail.
+- Cartes : fond `--surface`, bordure 1 px `--line`, rayon 8 px, padding 20-24 px, pas d'ombre (ou `0 1px 2px rgb(0 0 0 / .04)`).
+- Tableaux : en-tête fond `--accent-soft`, lignes 44 px, séparateurs 1 px, montants alignés à droite, ligne survolée fond `--subtle`, clic = ouvre le détail.
 - Responsive : 1440 / 1020 / 768 / 390 px, aucun défilement horizontal. Sous 1020 px la barre latérale devient un menu repliable. `/technicien` est conçu d'abord pour 390 px.
 
 ## 5. Composants (dans `web/components/`)
@@ -49,13 +56,13 @@ Interdits : dégradés, violet, néon, fond sombre, glassmorphism, ombres fortes
 - `MoneyTag` : montant formaté, variante loss/gain/neutral.
 - `StatusBadge` : badge arrondi 6 px, 12-13 px, couleurs selon statut (en attente = pending, validée = gain, ignorée = muted, en retard = loss).
 - `SiteBadge` : « Paris » / « Lyon ».
-- `ActionCard` (le cœur du produit) : en-tête agent (icône + « Agent Facturation »), titre (phrase), client + site, montant à droite, détail (pourquoi, 1-2 lignes), échéance éventuelle (« J-12 »), lien source, boutons **Valider** (accent plein), **Modifier** (contour), **Ignorer** (texte). Après validation : la carte passe en vert « Validé par Marion à 14:32 », l'animation est courte (150-200 ms, ease-out), sans confetti.
+- `ActionCard` (le cœur du produit) : en-tête agent (icône + « Agent Facturation »), titre (phrase), client + site, montant à droite, détail (pourquoi, 1-2 lignes), échéance éventuelle (« J-12 »), lien source, boutons **Valider** (accent plein), **Modifier** (contour), **Ignorer** (texte). Après validation : la carte passe en vert (`--gain-soft`) « Validé par Marion à 14:32 », l'animation est courte (150-200 ms, ease-out), sans confetti.
 - `SourceLink` : « source ↗ » 13 px accent, ouvre `/source/[table]/[id]` ou un panneau latéral avec la requête et les lignes.
 - `ScoreRing` : anneau 0-100 avec la valeur au centre, et la liste des critères qui le composent.
 - `DataTable` : tri, pagination côté serveur (50 lignes), état vide.
 - `CommandPalette` (Ctrl+K / Cmd+K) : recherche globale, résultats groupés (Clients, Factures, Machines, Interventions), navigation clavier.
 - `SiteFilter` : segmenté, met à jour `?site=` dans l'URL.
-- `EmptyState`, `Skeleton`, `ErrorState` : une phrase claire, pas d'illustration.
+- `EmptyState`, `Skeleton`, `ErrorState` : une phrase claire et une action ; l'état vide porte l'illustration 2.5D du module (`Empty` de `PageHero.tsx`).
 - `PhoneFrame` (pour /technicien en bureau) : cadre de téléphone 390 × 844 centré, fond `--bg`.
 
 ## 6. Langue et textes

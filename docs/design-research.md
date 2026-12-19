@@ -1,5 +1,7 @@
 # Brévane OS — Du bon de Manon à la décision de Marion
 
+> **Document de recherche antérieur (19/12/2026, matin).** Les patterns restent utiles, mais la palette proposée ici (bleu `#1f5f99`, papier blanc, fond `#f6f7f9`) a été remplacée : la référence est [`DESIGN.md`](../DESIGN.md) — fond gris bleuté `#E0E5EB`, cartes `#EDF0F4`, action en nuit, cyan réservé à l'IA, logo Sentinel version 2.
+
 **Test pour le jury** — En dix secondes, Marion doit pouvoir montrer la somme en jeu, ouvrir sa preuve et nommer la personne qui peut agir. Sur `/demo`, le jury doit ensuite voir le même bon passer du téléphone au bureau sans changement de page.
 
 Les [maquettes](../brainstorm/public/visuels/) guident la composition. Le [système visuel](spec/03-design-system.md) fixe les composants. Les [décisions 07](spec/07-decisions.md) priment pour les calculs, les états et le périmètre.
