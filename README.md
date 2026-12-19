@@ -223,5 +223,6 @@ Copie publique dans [`db/`](db/README.md) : schéma (`01_core_schema.sql`, `02_c
 - **Données et sujet** : Kaoly, [kaoly-hackathon-2026](https://github.com/abhinxx/kaoly-hackathon-2026) (20 fichiers bruts, mémos et entretiens de Brévane).
 - **IA** : Claude (Claude Code pour construire, Claude Sonnet 5.5 dans le produit), Codex (revue, maquettes, front-end, illustrations).
 - **Infrastructure** : Supabase (Postgres), Vercel (hébergement), Next.js, Tailwind CSS, postgres.js, Lucide, IBM Plex Sans.
+- **Icônes** : [Lucide](https://lucide.dev) (licence ISC), bibliothèque unique pour tous les pictogrammes de l'interface, y compris les en-têtes de page et le badge IA (`sparkles`). Aucune icône dessinée à la main ou générée par IA.
 - **Références de design** (voir [`docs/design-research.md`](docs/design-research.md)) : Twenty, Atomic CRM, Linear, Attio, Tremor, shadcn/ui.
 - Journal de la collaboration entre agents : [`COLLAB.md`](COLLAB.md). Spec de build : [`docs/spec/`](docs/spec/).
