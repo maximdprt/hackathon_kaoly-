@@ -6,9 +6,9 @@ import {euro,n,siteName} from '../lib/format'
 import {label,OUTCOME,VISIT_TYPE} from '../lib/labels'
 import {useRouter} from 'next/navigation'
 import s from './phone.module.css'
+import {DEMO_TEXT as example} from '../lib/demo'
 type Row=Record<string,any>
 
-const example="Celtic Nord, la chambre froide Kalda était à 9 degrés au lieu de 3. Le ventilateur de l’évaporateur était mort, je l’ai remplacé, et j’ai changé le joint de porte qui était déchiré. Une heure vingt sur place. Ça refroidit, c’est réglé. Pas touché au gaz."
 // Étapes purement visuelles, affichées pendant l'attente réelle de la réponse de l'agent.
 const STEPS=['Je retrouve la machine…','Je cherche les pièces…','Je vérifie la garantie…','Je prépare la facture…']
 const BARS=Array.from({length:23},(_,i)=>.35+.6*Math.abs(Math.sin(i*1.7)))
@@ -49,7 +49,7 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
     wait(true);warn('')
     const ids={planned_id:job.planned_id,technician_id:tech}
     try{
-      if(preview){const confirmed=await post('bon/confirm',{result:preview,...ids});send(true);onSent?.(confirmed.actions_creees.map(String));router.refresh()}
+      if(preview){const confirmed=await post('bon/confirm',{result:preview,...ids});onSent?.(confirmed.actions_creees.map(String));send(true);router.refresh()}
       else{ask(text.trim());mark(now());const data=new FormData();Object.entries({...ids,text}).forEach(([k,v])=>data.append(k,v));show(await post('bon',data));answer(now())}
     }catch(e){warn(e instanceof Error&&!(e instanceof TypeError)?e.message:'Connexion interrompue. Réessaie.');if(!preview)ask('')}
     finally{wait(false)}
@@ -104,8 +104,8 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
         <dt>Résultat</dt><dd>{label(OUTCOME,b.resultat)}</dd>
         <dt>Fluide</dt><dd>{b.fluide?.manipule?[b.fluide.gaz,b.fluide.kg!=null&&n(b.fluide.kg,2)+' kg'].filter(Boolean).join(' · ')+' · registre à tenir':'Pas de manipulation'}</dd>
       </dl>
-      {g?.eligible&&<div className={s.flag+' '+s.warranty}><ShieldCheck/><span><b>Garantie {g.fabricant} détectée</b><small>{g.pieces?.join(', ')} · {euro(g.montant_eur)} HT à réclamer{g.jours_restants!=null?' · '+n(g.jours_restants)+' jours pour envoyer':''}</small></span></div>}
-      <div className={s.flag}><FileOutput/><span>
+      {g?.eligible&&<div data-fly="garanties" className={s.flag+' '+s.warranty}><ShieldCheck/><span><b>Garantie {g.fabricant} détectée</b><small>{g.pieces?.join(', ')} · {euro(g.montant_eur)} HT à réclamer{g.jours_restants!=null?' · '+n(g.jours_restants)+' jours pour envoyer':''}</small></span></div>}
+      <div data-fly={f?.a_facturer?'facturation':undefined} className={s.flag}><FileOutput/><span>
         <b>{f?.a_facturer?'Facture prête · '+euro(f.montant_ht)+' HT':'Rien à facturer'}</b>
         <small>{f?.a_facturer?'Part au bureau pour validation dès que tu valides le bon.':f?.motif}</small>
         {f?.a_facturer&&f.lignes?.length>0&&<span className={s.lines}>{f.lignes.map((l:Row,i:number)=><span key={i} className={s.line}><span>{l.label}</span><b>{euro(l.montant)}</b></span>)}</span>}

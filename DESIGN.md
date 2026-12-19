@@ -133,6 +133,7 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 - **Une seule animation forte par écran.**
 - `prefers-reduced-motion` : tout est coupé globalement ; les éléments qui apparaissaient en fondu sont affichés directement.
 - Interdit : rebonds exagérés, parallaxe, défilement automatique, boucles hors chargement et écoute.
+- **Défilement piloté (scroll scrubbing)** : seulement sur la page de récit `/histoire`. Le défilement fait *avancer* l'animation, il ne la déclenche pas (`lib/useScrollProgress.ts` écrit `--p` de 0 à 1, le CSS en dérive tout). Jamais sur les écrans de travail.
 
 **Animations en place**
 
@@ -148,8 +149,13 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 | Champs du bon qui apparaissent un à un avec un éclat cyan | Bon d'intervention | L'IA remplit à la place de l'humain |
 | Coche cyan qui se dessine | « C'est envoyé au bureau » | Action terminée |
 | Cartes qui arrivent par le bas avec un halo cyan, badge « ✦ Nouveau » | Démo, bureau | Le bon devient facture et garantie, sans ressaisie |
+| Les lignes « Facture prête » et « Garantie détectée » du téléphone volent jusqu'à leur carte au bureau (FLIP, `Demo.tsx`) | Démo, après « Valider le bon » | Le bon *devient* la facture |
+| Brouillon qui s'écrit sous les yeux avec un curseur cyan, une seule fois (`Typed.tsx`) | `Decision`, « Voir le brouillon » | L'agent rédige à votre place |
+| Le logo en 8 se trace au défilement : Lyon, Paris, puis le croisement | `/histoire`, scène 1 | Deux agences, un seul système |
+| Grille des 1 859 interventions jamais facturées : les points apparaissent, puis passent en cyan quand l'Agent Facturation les prépare (jamais en vert : préparé ≠ encaissé) | `/histoire`, scène 2 | L'ampleur de la perte, puis l'IA qui s'en occupe |
+| La vie d'un bon : dictée, bon rempli, garantie et facture, validation de Sandrine, cockpit (montants recalculés en direct) | `/histoire`, scène 3 | Toute la boucle sans ressaisie |
 
-**Non retenus** : cascade « −410 k€ → +X € » (le potentiel n'est pas du résultat, cf. commit « Pitch : ne plus présenter le potentiel comme du résultat ») ; scroll scrubbing ; morphing bon → facture en `layoutId` (pas de Motion dans la stack).
+**Non retenus** : cascade « −410 k€ → +X € » (le potentiel n'est pas du résultat, cf. commit « Pitch : ne plus présenter le potentiel comme du résultat »)  ; morphing en View Transition (les cartes arrivent après un aller-retour serveur : la page resterait figée), remplacé par le vol FLIP ci-dessus.
 
 ---
 

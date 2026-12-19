@@ -154,14 +154,15 @@ async function llmExtract(text: string, ctx: Context | null, parts: Awaited<Retu
 }
 
 // ---------- Calculs métier ----------
-export async function analyseBon(input: { text: string; planned_id?: string | null; technician_id?: string | null }): Promise<BonResult> {
+// rules : extraction par règles seulement (rapide, déterministe), utilisée par la page /histoire.
+export async function analyseBon(input: { text: string; planned_id?: string | null; technician_id?: string | null; rules?: boolean }): Promise<BonResult> {
   const text = input.text.trim()
   const ctx = await loadContext(input.planned_id ?? null)
   const brand = ctx?.brand ?? null
   const parts = await candidateParts(brand)
   let mode: 'llm' | 'regles' = 'regles'
   let raw: ReturnType<typeof rulesExtract>
-  if (hasLlm()) {
+  if (hasLlm() && !input.rules) {
     try {
       const r = await llmExtract(text, ctx, parts)
       const rules = rulesExtract(text, parts, brand)

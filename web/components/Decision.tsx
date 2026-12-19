@@ -6,13 +6,14 @@ import {useState} from 'react'
 import {post,useAgent} from '@/lib/service'
 import {Check,Pencil,X,CircleCheck,Clock,FileText,ArrowUpRight,MapPin} from 'lucide-react'
 import {AgentIcon,DueChip,SOURCE_KIND} from './AgentIcon'
+import Typed from './Typed'
 export type Action=Record<string,any>
 function time(v:unknown){return v?new Date(String(v instanceof Date?v.toISOString():v)).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}):''}
 const person=(v:string)=>v.replace(/^demo:/,'')
 export default function Decision({a,compact=false,featured=false}:{a:Action,compact?:boolean,featured?:boolean}){
 const draftReady=useAgent('draft')
 const [editing,edit]=useState(false),[busy,wait]=useState(false),[message,notify]=useState(''),[text,write]=useState<string>(a.draft?.texte||a.detail||a.title),[expanded,expand]=useState(!compact)
-const [draft,setDraft]=useState<string>(a.draft?.texte||''),[showDraft,setShowDraft]=useState(false),[drafting,setDrafting]=useState(false)
+const [draft,setDraft]=useState<string>(a.draft?.texte||''),[showDraft,setShowDraft]=useState(false),[drafting,setDrafting]=useState(false),[typed,setTyped]=useState(false)
 const [decided,setDecided]=useState<{status:string,by:string,at:string}|null>(null)
 const status=decided?.status||a.status,by=decided?.by||(a.decided_by?person(a.decided_by):''),at=decided?.at||a.decided_at
 const pending=status==='en_attente',valid=status==='validee',ignored=status==='ignoree'
@@ -25,11 +26,11 @@ const r=await post('draft',{action_id:a.id}),t=r.draft?.texte||''
 if(t)setDraft(t);return t as string}
 async function toggleDraft(){
 if(showDraft){setShowDraft(false);return}
-if(!draft){setDrafting(true);notify('');try{if(!await fetchDraft()){notify('Aucun brouillon disponible pour cette action.');return}}catch{notify('Rédaction impossible. Réessayez.');return}finally{setDrafting(false)}}
+if(!draft){setDrafting(true);notify('');try{if(!await fetchDraft()){notify('Aucun brouillon disponible pour cette action.');return};setTyped(true)}catch{notify('Rédaction impossible. Réessayez.');return}finally{setDrafting(false)}}
 setShowDraft(true)}
 async function act(next:string){
 wait(true);notify('')
-try{if(next==='ouvrir'){edit(true);setShowDraft(false);if(draft)write(draft);else if(draftReady){const t=await fetchDraft();if(t)write(t)}}
+try{if(next==='ouvrir'){edit(true);setShowDraft(false);setTyped(false);if(draft)write(draft);else if(draftReady){const t=await fetchDraft();if(t)write(t)}}
 else {const role=localStorage.role==='Sandrine'?'Sandrine':'Marion',ok=await decide(a.id,next,localStorage.role,text)
 if(!ok)notify('Décision déjà traitée ou texte invalide.')
 else if(next==='modifier'){setDraft(text);notify('Brouillon enregistré.')}
@@ -59,7 +60,7 @@ return <article aria-busy={busy} className={'@container rounded-xl border bg-whi
 {expanded&&<>
 {a.detail&&<p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[#334155]">{a.detail}{a.due_on&&<span className="text-muted"> Échéance le {date(a.due_on)}.</span>}</p>}
 {Array.isArray(a.draft?.lignes)&&a.draft.lignes.length>0&&<dl className="mt-3 divide-y divide-[#eef0f3] rounded-lg border border-line text-sm">{a.draft.lignes.map((l:Action,i:number)=><div className="flex justify-between gap-4 px-3 py-2" key={i}><dt className="text-[#334155]">{l.label}</dt><dd className="font-semibold tabular-nums">{euro(l.montant)}</dd></div>)}</dl>}
-{showDraft&&draft&&!editing&&<div className="mt-3 rounded-lg border border-[#A5F3FC] bg-[#ECFEFF] transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none"><p className="flex items-center gap-2 border-b border-[#A5F3FC] px-3 py-2 text-xs font-semibold text-[#0E7490]"><FileText size={14} className="text-[#0891B2]!"/>✦ Brouillon rédigé par l’agent, rien n’est envoyé sans validation</p><p className="max-h-72 overflow-auto whitespace-pre-line px-3 py-2.5 text-sm leading-relaxed">{draft}</p></div>}
+{showDraft&&draft&&!editing&&<div className="mt-3 rounded-lg border border-[#A5F3FC] bg-[#ECFEFF] transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none"><p className="flex items-center gap-2 border-b border-[#A5F3FC] px-3 py-2 text-xs font-semibold text-[#0E7490]"><FileText size={14} className="text-[#0891B2]!"/>✦ Brouillon rédigé par l’agent, rien n’est envoyé sans validation</p>{typed?<Typed text={draft} onDone={()=>setTyped(false)} className="max-h-72 overflow-auto whitespace-pre-line px-3 py-2.5 text-sm leading-relaxed"/>:<p className="max-h-72 overflow-auto whitespace-pre-line px-3 py-2.5 text-sm leading-relaxed">{draft}</p>}</div>}
 </>}
 {editing&&<textarea rows={7} disabled={busy} aria-label="Brouillon" value={text} onChange={e=>write(e.target.value)} className="mt-3 w-full text-sm leading-relaxed"/>}
 <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
