@@ -6,9 +6,9 @@
 
 - **Value for Brévane, year 1 (central case): ≈ €326k of extra operating profit**, which is about one third of the €1M/year target in the safeguard plan. The prudent case gives €98k and the high case €542k. Revenue, profit and cash are kept separate. The breakdown is €69k of work done but never invoiced, €6k of manufacturer warranty credits, €76k of margin on F-gas leak checks sold and €14k on renewed contracts. The remaining €162k depends on quotes being sent within 2 days, and that part is a correlation, discounted by 75%.
 - **Cash: about €45k, once**, because Lyon would invoice as fast as Paris (17.0 days → 2.0 days). Payment reminders do **not** create cash: 95.9% of reminded invoices are paid within 6 months of the due date, compared with 98.0% of the others. So our success fee applies only to **new money** (invoices that were never issued, warranty credits, contracts signed).
-- **Price: €4,900 setup + €19 per technician per month + 10% of new money.** For Brévane, year 1 central: €31.5k in total, so the payback is about 1.2 months and the profit is 10× the fee. **Our real cost is about €1.5k/year** (Claude Sonnet 5.5 at $2/$10 per million tokens × 26,292 job reports and 13,860 reminders, plus about $50/month of hosting), which gives a **≈ 94% gross margin** on recurring revenue.
+- **Price: 3 monthly plans, priced from our full real cost (section 8).** Terrain €1,400/month (field app + voice/photo job report), Pilotage €2,900/month (+ cash agents, ready-to-send quotes, warranties, admin, arrival SMS), Croissance €3,600/month + 10% of new money only (+ F-gas, renewals, conversion). One-time setup €2,600 / €5,200 / €7,700, all under the €10k court-administrator threshold. Our full cost for a 62-technician client (hosting, Claude Sonnet 5.5, server speech-to-text, SMS, email, monitoring, support hours, +20% safety) is €418 / €857 / €1,061 per month, so the gross margin is 70% / 70% / 77%. Value for Brévane, central case: €69k / €236k / €326k per year, so 3.5× / 5.9× / 5.1× the year-1 fee.
 - **Market (France):** 2,600 refrigeration, commercial kitchen and air-conditioning contractors, 33,900 employees and €6.87bn of revenue in 2025 (SNEFCCA/Xerfi survey 2026). Firms with 20 or more employees make 51.5% of that revenue.
-- **Ask: €400k pre-seed at a €2.4M pre-money valuation (14% dilution).** That covers 18 months of burn (€292k) plus 25% margin, and it reaches 28 customers and €300k of ARR by the end of 2029. This valuation sits below the European pre-seed/seed median (€6M, PitchBook Q1 2026) because we have no revenue yet.
+- **Ask: €250k pre-seed at €1.42M pre-money (15% dilution) + a distribution partnership with Kaoly** (15% of the first-year recurring revenue of each client Kaoly brings). €250k = 18 months of burn (€165k) × 1.25, rounded up. The plan reaches 28 clients, €995k of ARR and a positive operating result (+€83k) in 2029. Section 8 replaces the earlier per-technician price and the €400k ask.
 
 ---
 
@@ -68,6 +68,8 @@ Taux retenus :
 
 ## 2. Notre offre et notre P&L sur Brévane
 
+> **Remplacé par la section 8** (coûts complets et abonnement en 3 paliers). Conservé pour l'historique du raisonnement.
+
 | Ligne (année 1, central) | Calcul | € |
 |---|---|---:|
 | Mise en place | sous le seuil de 10 k€ de l'administratrice | 4 900 |
@@ -103,6 +105,8 @@ Lecture honnête : le marché français est une niche de quelques millions d'eur
 
 ## 4. Plan sur 3 ans (hypothèses `H_PLAN`)
 
+> **Remplacé par la section 8** (coûts complets et abonnement en 3 paliers). Conservé pour l'historique du raisonnement.
+
 Hypothèses :
 - Brévane est signé au départ. Le nombre de clients passe à 4, puis 12, puis 28 en fin d'année, soit 13 % de la cible de 221 entreprises en 3 ans. Le cycle de vente est long dans une entreprise de terrain, et le canal Kaoly apporte des audits déjà faits.
 - 25 techniciens par client en moyenne, d'où un ARR de 10 741 € par client (abonnement 5 700 € + part au succès au prorata de Brévane).
@@ -121,6 +125,8 @@ Hypothèses :
 Le modèle n'est pas rentable à 3 ans avec 25 techniciens par client et ces prix. C'est voulu : on ne gonfle rien. Pour atteindre l'équilibre, il faut des clients plus gros (Brévane en a 62) ou une part au succès plus élevée par client.
 
 ## 5. La levée
+
+> **Remplacé par la section 8** (coûts complets et abonnement en 3 paliers). Conservé pour l'historique du raisonnement.
 
 - **Montant : 400 k€.** Le burn sur 18 mois vaut 153 049 + 278 677 / 2 = 292 387 €. Avec 25 % de marge, on obtient 365 484 €, arrondis à 400 k€.
 - **Usage des fonds :** environ 80 % pour l'équipe (ingénieurs déployés, commercial), environ 20 % pour les frais, la conformité (RGPD, consultation du CSE chez les clients) et les intégrations Sage, EBP et Sellsy.
@@ -147,6 +153,8 @@ Le modèle n'est pas rentable à 3 ans avec 25 techniciens par client et ces pri
 
 ## 7. Chiffres du pitch
 
+> Les lignes prix, coût, marge et levée ci-dessous sont remplacées par la section 8 et par [`pitch-numbers.json`](pitch-numbers.json).
+
 | Chiffre | Valeur | Calcul | Source |
 |---|---:|---|---|
 | Non facturé sur 12 mois | 137 338 € HT (659 visites) | grille 2026 appliquée aux visites sans facture | base, `unbilled12` |
@@ -163,3 +171,123 @@ Le modèle n'est pas rentable à 3 ans avec 25 techniciens par client et ces pri
 | Marge brute | 94 % | 1 − 1 490 / 26 638 | script |
 | Marché France | 2 600 entreprises, 6,87 Md€ | publié | SNEFCCA/Xerfi via Refindustry |
 | Levée | 400 k€ à 2,4 M€ pre-money | burn 18 mois × 1,25 | script, PitchBook |
+
+## 8. Coûts complets et abonnement en 3 paliers
+
+> Calcul : fonctions `tiers()`, `plan2()` et `pitch_json()` de [`business-plan.py`](business-plan.py). La sortie pour les slides est [`pitch-numbers.json`](pitch-numbers.json), relue par la page `/pitch`. Les prix publics ont été vérifiés le 19/12/2026. Le dollar est compté 1 € : c'est une majoration.
+
+### 8.1 Volumes d'un client type Brévane (base, 12 mois au 01/12/2026)
+
+| Volume | Valeur | Requête |
+|---|---:|---|
+| Techniciens au planning | 62 | `team` |
+| Bons d'intervention (interventions terminées) | 26 292 | `visits` |
+| Interventions planifiées, soit le nombre de SMS d'arrivée possibles | 27 533 | `all_visits_planned` |
+| Factures / relances | 21 602 / 13 860 | `invoices` |
+| Devis demandés | 2 455 | `quotes12` |
+| Garanties à préparer par an | 131 | (84 réclamées + 158 ratées) × 365 / 676 j |
+| Propositions F-gas, renouvellement, conversion | 3 553 + 218 + 1 955 | 218 = 111 perdus / (1 − 49 %) |
+| Appels reçus (dont « où est le technicien ? ») | 47 363 (8 951) | `calls12` |
+| Taille de la base Brévane (2 ans) | 210 Mo | `db_mb`, bien sous les 8 Go de Supabase Pro |
+
+### 8.2 Prix unitaires (sources officielles)
+
+| Poste | Prix public | Source |
+|---|---|---|
+| Vercel Pro | 20 $/siège/mois | [vercel.com/pricing](https://vercel.com/pricing) |
+| Supabase Pro + compute Small | 25 $ + 15 $/mois (8 Go de base, 100 Go de fichiers inclus) | [supabase.com/pricing](https://supabase.com/pricing) |
+| Sentry Team (monitoring) | 26 $/mois en annuel | [sentry.io/pricing](https://sentry.io/pricing/) |
+| Claude Sonnet 5.5 | 2 $/M tokens en entrée, 10 $/M en sortie | [tarifs Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) |
+| Transcription serveur (option) | 0,003 $/min (gpt-4o-mini-transcribe) ; Web Speech dans le navigateur : 0 € | [tarifs OpenAI](https://developers.openai.com/api/docs/pricing) |
+| SMS France | 0,0798 $/SMS (Twilio, borne haute : aucun tarif français vérifiable en ligne pendant le hackathon) | [twilio.com/…/fr](https://www.twilio.com/en-us/sms/pricing/fr) |
+| E-mails transactionnels | 20 $/mois pour 50 000, puis 0,90 $/1 000 (Resend Pro) | [resend.com/pricing](https://resend.com/pricing) |
+| Téléphonie | non utilisée par Sentinel : 0 €. Si besoin, Twilio Voice France à 0,0187 $/min vers un fixe | [twilio.com/…/voice/fr](https://www.twilio.com/en-us/voice/pricing/fr) |
+| Ingénieur (mise en place, support) | 55 k€ brut (hyp. `H_ENG_GROSS` : moyenne IDF de 63 k€, moins l'écart régional de 5 à 20 %) × 1,428 de charges = **78 540 €/an**, soit **48,87 €/h** (1 607 h) et **342 €/jour** | [Michael Page 2027](https://www.michaelpage.fr/grilles-de-salaires/technology/data-ia-ing%C3%A9nieur-ia-d%C3%A9veloppeur-ia), [CCI Paris IDF 2026](https://www.entreprises.cci-paris-idf.fr/fiches-pratiques/les-charges-sociales-au-1er-janvier-2026) (somme des taux patronaux cadre : 42,8 %) |
+
+Hypothèses de tokens (`H_TOK`), toutes majorantes : un bon fait 6 000 tokens en entrée, plus 1 600 pour une photo (1092 × 1092 px / 750), et 1 500 en sortie, soit 0,030 €. Une relance fait 2 000 / 900 tokens (0,013 €), un devis 5 000 / 1 500 (0,025 €), une garantie 4 000 / 1 000 (0,018 €) et une proposition commerciale 3 000 / 800 (0,014 €). La transcription serveur compte 2 minutes de dictée par bon (`H_AUDIO_MIN`) : on la compte même si Web Speech est gratuit aujourd'hui, par prudence.
+
+### 8.3 Coût annuel par palier pour Brévane (62 techniciens)
+
+| € par an | Terrain | Pilotage | Croissance |
+|---|---:|---:|---:|
+| Hébergement + monitoring (Vercel, Supabase Pro + Small, Sentry), × 12 | 1 032 | 1 032 | 1 032 |
+| IA des bons (26 292 × 0,030 €) | 794 | 794 | 794 |
+| Transcription serveur (26 292 × 2 min × 0,003 $) | 158 | 158 | 158 |
+| E-mails (Resend Pro) | 240 | 240 | 240 |
+| IA relances / devis / garanties | — | 180 + 61 + 2 | 180 + 61 + 2 |
+| SMS d'arrivée (27 533 × 0,0798 $) | — | 2 197 | 2 197 |
+| IA propositions F-gas, renouvellement, conversion (5 726 × 0,014 €) | — | — | 80 |
+| **Coûts variables** | 2 224 | 4 665 | 4 745 |
+| Marge de sécurité de 20 % (`H_SAFETY`) | 445 | 933 | 949 |
+| Support et maintenance (4, 8 ou 12 h/mois × 48,87 €, `H_SUPPORT_H`) | 2 346 | 4 692 | 7 038 |
+| **Coût complet annuel** | **5 014** | **10 290** | **12 732** |
+| **Coût complet mensuel** | **418** | **857** | **1 061** |
+| Mise en place (5, 10 ou 15 jours × 342 €, `H_SETUP_DAYS`) | 1 711 | 3 421 | 5 132 |
+
+Le premier poste de coût est le temps humain (support), puis les SMS. L'IA coûte moins de 1 100 € par an, même dans le palier Croissance.
+
+### 8.4 Prix proposé par palier
+
+Règle : prix mensuel = coût complet / 12 / (1 − 70 %), arrondi à la centaine supérieure (`H_TARGET_GM` = 70 %, une marge brute visée de type logiciel). Mise en place = coût des jours × 1,5, arrondi à la centaine supérieure (`H_SETUP_MARKUP`, pour couvrir le temps commercial et les déplacements).
+
+| | **Terrain** | **Pilotage** | **Croissance** |
+|---|---|---|---|
+| Contenu | app technicien, bon vocal/photo, rapport envoyé au client | + agents cash, devis prêts à envoyer, garanties, admin, SMS d'arrivée | + F-gas, renouvellements, conversion, part au succès |
+| **Abonnement** | **1 400 €/mois** | **2 900 €/mois** | **3 600 €/mois + 10 % de l'argent nouveau** |
+| **Mise en place** | **2 600 €** | **5 200 €** | **7 700 €** |
+| Part au succès, année 1 centrale | — | — | 12 502 € (10 % × (non facturé récupéré + avoirs + contrats renouvelés)) |
+| Revenu récurrent annuel | 16 800 € | 34 800 € | 55 702 € |
+| Marge brute | 70,2 % | 70,4 % | 77,1 % (70,5 % hors part au succès) |
+| Payé par Brévane en année 1 | 19 400 € | 40 000 € | 63 402 € |
+| Valeur pour Brévane, centrale (prudente) | 68 669 € (41 202 €) | 236 059 € (44 694 €) | 325 734 € (97 571 €) |
+| Leviers couverts | non facturé récupéré | + garanties, + devis envoyés en 2 jours | + F-gas, + contrats sauvés |
+| Valeur / prix année 1, centrale (prudente) | 3,5× (2,1×) | 5,9× (1,1×) | 5,1× (1,5×) |
+| Délai de retour (central) | 3,4 mois | 2,0 mois | 2,3 mois |
+
+Comparaison avec les exemples des organisateurs (paliers de 600 à 1 500 €/mois + part au succès) :
+- Le palier Terrain (1 400 €) est dans leur fourchette.
+- Pilotage et Croissance sont au-dessus. C'est le prix de nos coûts réels : 8 à 12 heures de support par mois et 27 533 SMS pour 62 techniciens.
+- On ne baisse pas le prix sans retirer quelque chose. Les leviers possibles :
+  - refacturer les SMS au coût, soit −2 197 €/an pour nous et environ −700 €/mois sur le prix ;
+  - réduire les heures de support après les 6 premiers mois.
+- Tous les paliers restent sous 15 % de la valeur centrale apportée.
+- Les mises en place restent toutes sous le seuil de 10 k€ de l'administratrice judiciaire.
+
+Recommandation pour Brévane : **Pilotage**. C'est le meilleur rapport valeur/prix en central (5,9×). Le cas prudent y est faible (1,1×), parce que le levier devis repose sur une corrélation. On passe en Croissance quand le levier F-gas est prouvé.
+
+### 8.5 Plan sur 3 ans recalculé (`plan2()`)
+
+Hypothèses :
+- **Clients de la taille de Brévane.** Le CA moyen d'une entreprise cible (20 salariés ou plus) vaut 6,87 Md€ × 51,5 % / 221 = 16,0 M€, à comparer aux 14,15 M€ de Brévane.
+- **Mix des paliers** (`H_MIX`) : 25 % Terrain, 50 % Pilotage, 25 % Croissance. Cela donne un ARR moyen de **35 526 € par client**, une mise en place moyenne de 5 175 € et une marge brute de 73,0 %.
+- **Clients** : 4, puis 12, puis 28 en fin d'année. Brévane est signé au départ.
+- **Équipe** : fondateurs payés 90 k€ chargés à deux ; ingénieurs déployés à 78 540 € (1, 2, puis 3) ; commerciaux (0, 1, puis 2) ; support (0, 0,5, puis 1).
+- **Autres frais** : 20 % de la masse salariale.
+
+| | 2027 | 2028 | 2029 |
+|---|---:|---:|---:|
+| Clients en fin d'année | 4 | 12 | 28 |
+| ARR en fin d'année | 142 102 | 426 307 | 994 716 |
+| Revenus (mises en place + récurrent) | 109 514 | 325 605 | 793 311 |
+| Masse salariale | 168 540 | 339 580 | 510 620 |
+| Coûts totaux (masse × 1,2 + coûts variables clients) | 214 472 | 446 612 | 710 534 |
+| **Résultat d'exploitation** | **−104 958** | **−121 008** | **+82 777** |
+
+Marché adressable en France : 221 entreprises × 35 526 € = **7,85 M€ d'ARR**. Cela reste une niche. La suite passe par l'Europe et les métiers voisins (CVC, plomberie, ascenseurs).
+
+### 8.6 La levée recalculée
+
+- **Montant : 250 k€.** Le burn sur 18 mois vaut 104 958 + 121 008 / 2 = 165 462 €. Avec 25 % de marge, on obtient 206 827 €, arrondis à la tranche de 50 k€ supérieure.
+- **Valorisation pre-money : 1,42 M€**, pour une dilution de 15 % (`H_DILUTION`, hypothèse : la plage usuelle en pre-seed va de 10 à 20 %). Les comparables sourcés (section 5) donnent le plafond :
+  - médiane européenne pre-seed/seed : 6 M€ (PitchBook T1 2026) ;
+  - Tellia : 5 M$ levés en pre-seed ;
+  - Fleuret AI : 4 M€ levés ;
+  - Mura : 6 M$ levés.
+
+  Ces sociétés avaient une équipe à temps plein ou du revenu. Nous n'avons aucun des deux, d'où un écart de 4× avec la médiane. Après la signature de Brévane, la même méthode avec un multiple d'ARR deviendra possible.
+- **Demande double :**
+  1. **250 k€** d'argent.
+  2. Un **partenariat de distribution avec Kaoly** : Kaoly apporte ses audits de 48 h comme porte d'entrée, et reçoit **15 % du récurrent de la première année** de chaque client apporté (`H_KAOLY_SHARE`), soit environ 5 300 € par client au mix moyen.
+
+  Le partenariat raccourcit le cycle de vente, qui est l'hypothèse la plus fragile du plan (4, 12, puis 28 clients).
+- **Usage des fonds :** l'équipe (ingénieurs déployés, commercial) jusqu'au point mort de 2029, la conformité (RGPD, consultation du CSE) et les connecteurs Sage, EBP et Sellsy.
