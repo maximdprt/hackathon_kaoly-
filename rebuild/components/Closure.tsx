@@ -71,7 +71,7 @@ export default function Closure({visit: v, tech, rates, overdue, fgas, parts}: {
       <h1 style={{fontSize: 21}}>Clôturer · {v.client}</h1>
       <p className="sub">{v.equipment}</p>
     </header>
-    <div className="body fade-in" style={{paddingBottom: 150}}>
+    <div className="body fade-in" style={{paddingBottom: 170}}>
       <div className="field"><label>Résultat</label>
         <div className="seg">{['resolu', 'piece_a_commander', 'devis_a_faire', 'non_resolu'].map(o => <button key={o} type="button" className={!absent && outcome === o ? 'on' : ''} onClick={() => {setOutcome(o); setAbsent(false); if (o === 'devis_a_faire') setQuote(true)}}>{OUTCOME[o]}</button>)}</div>
         <button type="button" className={'btn sm ' + (absent ? 'dark' : 'ghost')} onClick={() => setAbsent(!absent)}>Client absent</button>

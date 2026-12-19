@@ -56,7 +56,7 @@ export async function quotes() {
       (100.0 * count(*) filter (where status = 'sans_reponse') / count(*))::float8 as no_reply
     from brevane.quotes where sent_on is not null and status in ('accepte','refuse','sans_reponse')
     group by 1 order by min(sent_on - requested_on)`
-  const [y] = await sql<{n12: number; win12: number; avg_won_ht: number; avg_delay: number; fast_share: number; from_visit_win: number; other_win: number; no_reply12: number; no_reply12_ht: number}[]>`
+  const [y] = await sql<{n12: number; win12: number; avg_won_ht: number; avg_delay: number; fast_share: number; from_visit_win: number; other_win: number; no_reply12: number; no_reply12_ht: number; visit_n12: number; visit_avg_won_ht: number}[]>`
     select count(*)::int as n12,
       (100.0 * count(*) filter (where status = 'accepte') / count(*))::float8 as win12,
       (avg(amount_ht) filter (where status = 'accepte'))::float8 as avg_won_ht,
@@ -64,6 +64,8 @@ export async function quotes() {
       (100.0 * count(*) filter (where sent_on - requested_on <= 2) / count(*))::float8 as fast_share,
       (100.0 * count(*) filter (where status = 'accepte' and lead_source = 'intervention') / nullif(count(*) filter (where lead_source = 'intervention'), 0))::float8 as from_visit_win,
       (100.0 * count(*) filter (where status = 'accepte' and lead_source <> 'intervention') / nullif(count(*) filter (where lead_source <> 'intervention'), 0))::float8 as other_win,
+      count(*) filter (where lead_source = 'intervention')::int as visit_n12,
+      (avg(amount_ht) filter (where status = 'accepte' and lead_source = 'intervention'))::float8 as visit_avg_won_ht,
       count(*) filter (where status = 'sans_reponse')::int as no_reply12,
       coalesce(sum(amount_ht) filter (where status = 'sans_reponse'), 0)::float8 as no_reply12_ht
     from brevane.quotes

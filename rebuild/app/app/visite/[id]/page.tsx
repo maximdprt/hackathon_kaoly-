@@ -42,7 +42,7 @@ export default async function Brief({params}: {params: Promise<{id: string}>}) {
         {v.under_contract ? <span className="tag ok">Contrat {v.contract_tier}</span> : <span className="tag money">Hors contrat</span>}
       </div>
     </header>
-    <div className="body fade-in" style={{paddingBottom: 130}}>
+    <div className="body fade-in" style={{paddingBottom: 170}}>
       <div className="actions">
         <a className="btn" href={v.phone ? 'tel:' + v.phone.replace(/\s/g, '') : undefined}><Phone size={20} color="var(--brand)"/>Appeler</a>
         <a className="btn" href={maps} target="_blank" rel="noreferrer"><Navigation size={20} color="var(--brand)"/>Itinéraire</a>

@@ -41,7 +41,8 @@ Réponds uniquement en JSON {"report": "...", "email": "..."}.`
     const text = msg.content.map(c => (c.type === 'text' ? c.text : '')).join('')
     const json = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
     return Response.json({...fallback(b), ...json, source: 'Rédigé par Claude (claude-sonnet-5-5) · à relire avant envoi'})
-  } catch {
+  } catch (e) {
+    console.error('[ia]', (e as Error).message)
     return Response.json(fallback(b))
   }
 }
