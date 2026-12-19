@@ -16,26 +16,27 @@ export type Letter={to:string|null,site:string,lines:ReactNode[]}
 export default function Campaign({icon,title,potential,potentialKeys,count,countLabel,countKeys,why,letter,list,agent,site}:{
 icon:ReactNode,title:string,potential:ReactNode,potentialKeys:CommercialQuery[],count:number,countLabel:string,countKeys:CommercialQuery[],
 why:ReactNode,letter:Letter|null,list:ReactNode,agent:'fgas'|'radar'|'renouvellements',site:string|null}){
-return <article className="card flex flex-col gap-6 !p-6 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
-<h2 className="!gap-3 text-[20px] leading-tight"><span className="grid size-11 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">{icon}</span>{title}</h2>
+return <article className="card flex flex-col gap-4 !p-5 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
+<h2 className="!gap-3 text-[17px] leading-tight"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">{icon}</span>{title}</h2>
 
-<div className="flex flex-col gap-4">
-<div><p className="text-[14px] text-[var(--muted)]">Potentiel annuel</p>
-<div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><p className="text-[34px] leading-[1.15] font-semibold tracking-[-.02em] text-[var(--accent)]">{potential}</p><Sql keys={potentialKeys}/></div></div>
-<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><p className="flex items-center gap-2.5 text-[18px] font-semibold"><Users size={20} className="text-[var(--accent)]" aria-hidden/>{n(count)} {countLabel}</p><Sql keys={countKeys}/></div>
-<div className="max-w-prose text-[15px] leading-relaxed text-[#374151]">{why}</div>
+<div className="flex flex-col gap-2">
+<p className="-mb-1.5 text-[13px] text-[var(--muted)]">Potentiel annuel</p>
+<div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><p className="text-[28px] leading-[1.15] font-semibold tracking-[-.02em] text-[var(--accent)] tabular-nums">{potential}</p><Sql keys={potentialKeys}/></div>
+<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><p className="flex items-center gap-2 text-[15px] font-medium"><Users size={17} className="text-[var(--muted)]" aria-hidden/>{n(count)} {countLabel}</p><Sql keys={countKeys}/></div>
 </div>
 
-<section className="flex flex-col gap-3 border-t border-[var(--line)] pt-5" aria-label={'Aperçu du courrier · '+title}>
-<div className="flex flex-wrap items-center justify-between gap-2"><h3 className="flex items-center gap-2 text-[16px]"><Mail size={18} className="text-[var(--accent)]" aria-hidden/>Aperçu du courrier</h3><span className="badge !text-[12px]">Modèle, non envoyé</span></div>
-{letter?<div className="flex flex-col gap-2.5 rounded-lg border border-[var(--line)] bg-[#fbfcfd] p-4 text-[14.5px] leading-relaxed">
+<div className="mt-auto flex flex-col gap-3">
+<Prepare agent={agent} site={site}/>
+<details className="group rounded-lg border border-[var(--line)]">
+<summary className="flex min-h-11 list-none items-center justify-between gap-2 px-4 text-[14px] font-medium [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-2"><Mail size={16} className="text-[var(--muted)]" aria-hidden/>Pourquoi · aperçu du courrier</span><ChevronDown size={18} aria-hidden className="shrink-0 transition-transform group-open:rotate-180"/></summary>
+<section className="flex flex-col gap-3 border-t border-[var(--line)] p-4" aria-label={'Aperçu du courrier · '+title}>
+<div className="max-w-prose text-[14px] leading-relaxed text-[#374151]">{why}</div>
+<span className="badge w-fit !text-[12px]">Modèle, non envoyé</span>
+{letter?<div className="flex flex-col gap-2.5 rounded-lg border border-[var(--line)] bg-[#fbfcfd] p-4 text-[14px] leading-relaxed">
 <p className="font-semibold">À : {letter.to??'Client sans nom'} <span className="font-normal text-[var(--muted)]">· {siteName(letter.site)}</span></p>
 <p>Bonjour,</p>{letter.lines.map((l,i)=><p key={i}>{l}</p>)}<p className="text-[var(--muted)]">L’équipe Brévane</p></div>
 :<p className="text-[var(--muted)]">Aucun client ciblé sur ce périmètre.</p>}
-</section>
-
-<div className="mt-auto flex flex-col gap-4">
-<Prepare agent={agent} site={site}/>
+</section></details>
 {list}
 </div></article>}
 

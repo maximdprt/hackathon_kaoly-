@@ -42,7 +42,7 @@ body=<div className={s.split} data-detail={!!job}>
 else if(tab==='dicter'){
 body=job?<div className={s.stack}>
 <Link href={url('dicter')} className={s.btnGhost} style={{alignSelf:'flex-start',minHeight:40,padding:'0 6px'}}>‹ Changer d’intervention</Link>
-<p className={s.meta}>{job.client_name} · {hhmm(job.slot_start)} – {hhmm(job.slot_end)}. Racontez la visite comme à un collègue : l’assistant remplit le bon, le bureau valide la facture.</p>
+<p className={s.meta}>{job.client_name} · {hhmm(job.slot_start)} – {hhmm(job.slot_end)}. Raconte la visite, l’IA remplit le bon.</p>
 <Dictate job={job} tech={id} techName={me.full_name} demo={job.planned_id===example.planned_id} back={url('jour','&job='+job.planned_id)}/>
 </div>
 :<div className={s.stack}>{days}<p className={s.section}>Pour quelle intervention ?</p>

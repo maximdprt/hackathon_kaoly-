@@ -1,39 +1,23 @@
-'use client'
-import {useState} from 'react'
-import {Check,X,FileText,CircleCheck,MapPin,Inbox} from 'lucide-react'
-import {decide} from '@/app/decide'
-import {post} from '@/lib/service'
-import {AgentIcon} from '@/components/AgentIcon'
-import {euro,siteName} from '@/lib/format'
+import Link from 'next/link'
+import {Inbox,ChevronDown} from 'lucide-react'
+import Decision from '@/components/Decision'
 import {AGENT,label} from '@/lib/labels'
+import {n} from '@/lib/format'
 import s from '@/app/m/m.module.css'
 type Row=Record<string,any>
-// Pile de cartes d'actions à valider : même server action que le CRM (app/decide.ts)
-export default function ActionStack({items,role,total,heading=true}:{items:Row[],role:'Sandrine'|'Marion',total:number,heading?:boolean}){
-const [done,setDone]=useState<Record<string,string>>({})
-const left=total-Object.keys(done).length
+// Pile d'actions à valider : ce sont les cartes du CRM (components/Decision.tsx, même server action app/decide.ts),
+// donc toute évolution du design des cartes par Corentin se retrouve ici sans rien toucher.
+// Filtre par agent en pastilles (dans l'URL) ; 5 cartes par défaut, « Voir plus » pour la suite.
+export default function ActionStack({items,total,heading=true,base,agent,counts,more}:{items:Row[],total:number,heading?:boolean,base?:string,agent?:string|null,counts?:Record<string,{pending:number}>,more?:string|null}){
+const agents=counts?Object.entries(counts).filter(([,c])=>c.pending>0).sort((a,b)=>b[1].pending-a[1].pending):[]
+const shown=agent&&counts?.[agent]?counts[agent].pending:total
 return <div className={s.stack}>
-{heading&&<p className={s.section} aria-live="polite">{left>0?left+' action'+(left>1?'s':'')+' à valider · les plus importantes d’abord':'Tout est traité'}</p>}
-{items.length?<div className={s.grid2}>{items.map(a=><Card key={a.id} a={a} role={role} status={done[a.id]} onDone={st=>setDone(d=>({...d,[a.id]:st}))}/>)}</div>
+{base&&agents.length>1&&<nav className={s.filters} aria-label="Filtrer par agent">
+<Link href={base} replace className={s.pill} aria-current={!agent?'true':undefined}>Toutes <small>{n(total)}</small></Link>
+{agents.map(([k,c])=><Link key={k} href={base+'&agent='+k} replace className={s.pill} aria-current={agent===k?'true':undefined}>{label(AGENT,k).replace(/^Agent /,'')} <small>{n(c.pending)}</small></Link>)}
+</nav>}
+{heading&&<p className={s.section}>{shown>0?n(shown)+' à valider · les plus importantes d’abord':'Tout est traité'}</p>}
+{items.length?<div className={s.decisions}>{items.map(a=><Decision key={a.id} a={a} compact/>)}</div>
 :<div className={s.card+' '+s.empty}><Inbox/>Aucune action en attente. Les agents vous préviendront dès qu’une facture ou une relance est prête.</div>}
+{more&&items.length<shown&&<Link href={more} replace className={s.btn+' '+s.full}><ChevronDown/>Voir les {n(Math.min(20,shown)-items.length)} suivantes</Link>}
 </div>}
-function Card({a,role,status,onDone}:{a:Row,role:string,status?:string,onDone:(s:string)=>void}){
-const [busy,wait]=useState(false),[err,warn]=useState(''),[draft,setDraft]=useState<string>(a.draft?.texte||''),[open,setOpen]=useState(false),[loading,load]=useState(false)
-const amount=a.amount_eur!=null&&a.amount_eur!==''?euro(a.amount_eur):null
-async function act(next:'validee'|'ignoree'){wait(true);warn('')
-try{const ok=await decide(String(a.id),next,role);if(ok)onDone(next);else warn('Déjà traitée par quelqu’un d’autre.')}catch{warn('Connexion impossible. Réessayez.')}finally{wait(false)}}
-async function showDraft(){if(open){setOpen(false);return}
-if(!draft){load(true);warn('');try{const r=await post('draft',{action_id:a.id}),t=r.draft?.texte||'';if(!t){warn('Aucun brouillon pour cette action.');return}setDraft(t)}catch(e){warn(e instanceof Error?e.message:'Rédaction impossible.');return}finally{load(false)}}
-setOpen(true)}
-return <article className={s.card+' '+s.stack+(status?' '+s.done:'')} aria-busy={busy}>
-<div className="flex items-start gap-3"><AgentIcon agent={a.agent} className="size-11"/>
-<div className={s.grow}><small className="text-muted">{label(AGENT,a.agent)}</small><h3 className={s.title}>{a.title}</h3>
-{a.client_name&&<span className={s.meta}><MapPin/>{a.client_name} · {siteName(a.site)}</span>}</div></div>
-{amount&&<p className={s.amount}>{amount}<small>{(a.agent==='relances'?'TTC':'HT')+(a.recurring?' par an':'')}</small></p>}
-{a.detail&&<p className={s.meta} style={{color:'var(--ink-2)'}}>{a.detail}</p>}
-{open&&draft&&<pre className={s.draft+' '+s.enter}>{draft}</pre>}
-{err&&<p className={s.err} role="alert">{err}</p>}
-{status?<p className={s.stamp+' '+s.enter} style={{color:status==='validee'?'var(--gain)':'var(--muted)'}}>{status==='validee'?<><CircleCheck size={18}/>Validée par {role}</>:<><X size={18}/>Ignorée</>}</p>
-:<><div className={s.btnRow}><button className={s.btn} disabled={busy} onClick={()=>act('ignoree')} style={{color:'var(--muted)'}}><X/>Ignorer</button><button className={s.btnPrimary} disabled={busy} onClick={()=>act('validee')}><Check/>{busy?'…':'Valider'}</button></div>
-<button className={s.btnGhost} onClick={showDraft} disabled={loading} style={{minHeight:44}}><FileText/>{loading?'Rédaction en cours…':open?'Masquer le brouillon':'Voir le brouillon'}</button></>}
-</article>}

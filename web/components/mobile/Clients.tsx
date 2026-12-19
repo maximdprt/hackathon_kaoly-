@@ -39,16 +39,14 @@ return <div className={s.stack+' '+s.enter} style={{width:'100%'}}>
 <dl className={s.facts}><dt>Chiffre d’affaires 12 mois</dt><dd>{euro(c.revenue_12m_ht)} HT</dd><dt>Machines</dt><dd>{n(c.machines)}</dd></dl>
 </section>
 <section className={s.card+' '+s.stack}>
-<p className={s.meta} style={{color:'var(--ink)',fontWeight:600}}><ShieldCheck style={{color:'var(--accent)'}}/>Contrat</p>
+<p className={s.meta} style={{color:'var(--ink)',fontWeight:600}}><ShieldCheck style={{color:'var(--slate)'}}/>Contrat</p>
 {active?<dl className={s.facts}><dt>Formule</dt><dd>{active.tier}</dd><dt>Statut</dt><dd>{label(CONTRACT_STATUS,active.status)}</dd>{active.annual_price_ht&&<><dt>Prix annuel</dt><dd>{euro(active.annual_price_ht)} HT</dd></>}{active.next_anniversary&&<><dt>Prochaine échéance</dt><dd>{date(active.next_anniversary)}</dd></>}</dl>:<p className={s.meta}>Aucun contrat de maintenance.</p>}
 </section>
-<section className={s.card+' '+s.stack}>
-<p className={s.meta} style={{color:'var(--ink)',fontWeight:600}}><Snowflake style={{color:'var(--accent)'}}/>Machines</p>
+<details className={s.more}><summary><Snowflake/>Machines<small>{n(d.machines.length)}</small><ChevronRight className={s.chev}/></summary><div className={s.moreBody}>
 {d.machines.length?<ol className={s.timeline}>{d.machines.slice(0,8).map(m=><li key={m.equipment_id}><time>{m.refrigerant||'—'}</time><div><b>{m.equipment_type}</b> · {[m.brand,m.model].filter(Boolean).join(' ')}<p>{m.under_contract?'Sous contrat '+m.contract_tier:'Hors contrat'}{m.location?' · '+m.location:''}</p></div></li>)}</ol>:<p className={s.meta}>Aucune machine enregistrée.</p>}
 {d.machines.length>8&&<p className={s.meta}>Et {n(d.machines.length-8)} autres machines.</p>}
-</section>
-<section className={s.card}>
-<p className={s.section} style={{display:'flex',gap:6,alignItems:'center',marginBottom:8}}><History size={15}/>Dernières interventions</p>
+</div></details>
+<details className={s.more}><summary><History/>Dernières interventions<small>{n(d.visits.length)}</small><ChevronRight className={s.chev}/></summary><div className={s.moreBody}>
 {d.visits.length?<ol className={s.timeline}>{d.visits.map(v=><li key={v.intervention_id}><time>{date(v.visit_date)}</time><div><b>{label(VISIT_TYPE,v.visit_type)}</b> · {label(OUTCOME,v.outcome)}{(v.technician_name||v.technician_raw)&&<p>{v.technician_name||v.technician_raw}</p>}</div></li>)}</ol>:<p className={s.meta}>Aucune intervention.</p>}
-</section>
+</div></details>
 </div>}

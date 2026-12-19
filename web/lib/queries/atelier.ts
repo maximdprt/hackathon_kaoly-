@@ -101,7 +101,7 @@ const rows=await sql`with d as (select equipment_id,count(*)::int depannages,cou
  group by equipment_id having count(*)>=3)
 select d.*,e.equipment_type,e.brand,e.model,e.site,e.client_id,c.name client_name,ct.tier,count(*) over()::int total
 from d join brevane.equipment e using(equipment_id) left join brevane.clients c on c.client_id=e.client_id left join brevane.contracts ct on ct.contract_id=e.contract_id and ct.status='actif'
-order by d.depannages desc,d.derniere desc limit 12`
+order by d.depannages desc,d.derniere desc limit 200`
 return Array.from(rows,r=>({...r}) as Record<string,any>)
 }
 

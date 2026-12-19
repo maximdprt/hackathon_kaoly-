@@ -4,7 +4,7 @@ import Decision from '@/components/Decision'
 import Proof from '@/components/Proof'
 import {CircleDashed,CircleDot,CircleCheck} from 'lucide-react'
 import {KIND,AGENTS,Kind,Row,money,href,sourceHref,Source,Amount,Countdown,Empty} from './ui'
-const SHOWN=5
+const SHOWN=3
 /** Kanban Détecté → Préparé → Validé (pas de colonne Encaissé : décision 07). */
 export default function Board({lines,queue,site}:{lines:Row[],queue:Row[],site:string|null}){
 const groups=AGENTS.map(k=>{const rows=lines.filter(r=>r.agent===k);return {k,rows,count:Number(rows[0]?.count??0),total:Number(rows[0]?.total??0)}})

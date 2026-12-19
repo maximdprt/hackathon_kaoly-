@@ -31,11 +31,12 @@ return <div className={s.stack+' '+s.enter} style={{width:'100%'}}>
 {addr?<a className={s.btn} href={'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addr)} target="_blank" rel="noreferrer"><Navigation/>Itinéraire</a>:<span/>}
 {j.phone?<a className={s.btn} href={'tel:'+String(j.phone).replace(/\s/g,'')}><Phone/>Appeler</a>:<span/>}
 </div>
-<Link href={dictate} className={s.btnPrimary+' '+s.full}><Mic/>Dicter mon bon</Link>
+{/* Le bon est rempli par l'IA : bouton cyan (DESIGN.md, « Préparer mon bon ») */}
+<Link href={dictate} className={s.btnAi+' '+s.full}><Mic/>Dicter mon bon</Link>
 {j.planned_id&&<BriefAudio id={j.planned_id}/>}
 </section>
 <section className={s.card+' '+s.stack}>
-<p className={s.meta} style={{color:'var(--ink)',fontWeight:600}}><Snowflake style={{color:'var(--accent)'}}/>{[j.equipment_type,j.brand,j.model].filter(Boolean).join(' · ')||'Machine à identifier'}</p>
+<p className={s.meta} style={{color:'var(--ink)',fontWeight:600}}><Snowflake style={{color:'var(--slate)'}}/>{[j.equipment_type,j.brand,j.model].filter(Boolean).join(' · ')||'Machine à identifier'}</p>
 <dl className={s.facts}>
 {j.serial_number&&<><dt>N° de série</dt><dd>{j.serial_number}</dd></>}
 {j.commissioned_on&&<><dt>Mise en service</dt><dd>{date(j.commissioned_on)}</dd></>}
@@ -46,9 +47,8 @@ return <div className={s.stack+' '+s.enter} style={{width:'100%'}}>
 {j.expected_part_label&&<p className={s.meta} style={{color:'var(--pending)'}}><Wrench style={{color:'var(--pending)'}}/>Pièce attendue : {j.expected_part_label} ({j.expected_part_ref})</p>}
 {j.dispatch_notes&&<p className={s.meta}><FileText/>{j.dispatch_notes}</p>}
 </section>
-<section className={s.card}>
-<p className={s.section} style={{display:'flex',gap:6,alignItems:'center',marginBottom:8}}><History size={15}/>Historique de la machine</p>
+<details className={s.more}><summary><History/>Historique de la machine<small>{n(history.length)} visite{history.length>1?'s':''}</small><ChevronRight className={s.chev}/></summary><div className={s.moreBody}>
 {history.length?<ol className={s.timeline}>{history.map(v=><li key={v.intervention_id}><time>{date(v.visit_date)}</time><div><b>{label(VISIT_TYPE,v.visit_type)}</b> · {label(OUTCOME,v.outcome)}{v.notes&&<p>{String(v.notes).slice(0,160)}</p>}</div></li>)}</ol>
 :<p className={s.meta}>Aucune visite enregistrée sur cette machine.</p>}
-</section>
+</div></details>
 </div>}

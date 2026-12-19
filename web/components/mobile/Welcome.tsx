@@ -12,7 +12,7 @@ const go=(path:string)=>{localStorage.sentinelProfile=path;router.push(path)}
 if(!ready)return null
 return <div className={s.welcome+' '+s.enter}>
 <div><h2>Qui êtes-vous ?</h2></div>
-<p>Choisissez votre profil une fois : Sentinel le retient sur ce téléphone. Les données sont celles du CRM du bureau, en direct.</p>
+<p>Choisi une fois, retenu sur ce téléphone. Mêmes données que le CRM.</p>
 <div className="grid gap-3">
 <div>
 <button className={s.role} aria-expanded={open} onClick={()=>setOpen(!open)}><span className={s.roleIcon}><Wrench/></span><span className={s.grow}><b>Technicien</b><small className="text-muted">Ma journée, fiches d’intervention, bon dicté</small></span><ChevronRight size={20} className="text-[var(--faint)]!"/></button>

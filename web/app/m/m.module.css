@@ -1,4 +1,5 @@
-/* Application mobile Sentinel : couvre le shell du CRM, design natif (téléphone et tablette) */
+/* Application mobile Sentinel : couvre le shell du CRM, design natif (téléphone et tablette).
+   Aucune couleur en dur : tout passe par les jetons de globals.css (DESIGN.md), pour suivre le CRM automatiquement. */
 .app {
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --tab-h: 60px;
@@ -31,7 +32,7 @@
 .logo svg { width: auto; height: 14px; }
 .back { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-left: -10px; border-radius: 12px; color: var(--ink); }
 .back:active { background: var(--sunken); }
-.avatar { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+.avatar { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--sunken); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 600; text-decoration: none; }
 
 /* Zone défilante */
 .body {
@@ -60,7 +61,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  background: rgb(255 255 255 / .96);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
   border-top: 1px solid var(--line);
 }
 .tab {
@@ -79,8 +80,8 @@
 .tab svg { width: 23px; height: 23px; color: var(--faint); transition: transform 160ms var(--ease-out); }
 .tab:active svg { transform: scale(.9); }
 .tab:hover { text-decoration: none; }
-.tab[aria-current="page"] { color: var(--accent); font-weight: 600; }
-.tab[aria-current="page"] svg { color: var(--accent); }
+.tab[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.tab[aria-current="page"] svg { color: var(--ink); }
 .badge {
   position: absolute;
   top: 7px;
@@ -89,8 +90,8 @@
   height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: var(--loss);
-  color: #fff;
+  background: var(--pending);
+  color: var(--surface);
   font-size: 11px;
   font-weight: 600;
   line-height: 18px;
@@ -101,9 +102,9 @@
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 16px;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--inner), var(--shadow-card);
 }
 .cardLink {
   display: flex;
@@ -111,12 +112,12 @@
   gap: 14px;
   color: inherit;
   text-decoration: none;
-  transition: transform 160ms var(--ease-out), border-color 150ms ease;
+  transition: transform 160ms var(--ease-out), border-color 150ms ease, box-shadow 150ms ease;
 }
 .cardLink:hover { text-decoration: none; border-color: var(--accent-line); }
 .cardLink:active { transform: scale(.985); }
 .cardLink > svg:last-child { color: var(--faint); flex: none; }
-.cardLink[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(31 95 153 / .12); }
+.cardLink[aria-current="true"] { border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 10%, transparent); }
 .grow { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .title { font-size: 16.5px; font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
 .big { font-size: 22px; font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
@@ -125,7 +126,7 @@
 .slot { flex: none; width: 52px; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); }
 .slot b { font-size: 17px; color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 7px; font-size: 12.5px; font-weight: 500; background: var(--sunken); color: var(--ink-2); }
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 500; background: var(--sunken); color: var(--ink-2); }
 .chip svg { width: 13px; height: 13px; }
 .urgent { background: var(--loss-soft); color: var(--loss); }
 .warn { background: var(--pending-soft); color: var(--pending); }
@@ -140,7 +141,7 @@
   align-items: center;
   justify-content: center;
   min-height: 60px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-2);
@@ -152,18 +153,18 @@
 .day:active { transform: scale(.96); }
 .day b { font-size: 18px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .day small { font-size: 11.5px; color: var(--muted); }
-.day[aria-current="date"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.day[aria-current="date"] small { color: rgb(255 255 255 / .85); }
+.day[aria-current="date"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.day[aria-current="date"] small { color: color-mix(in srgb, var(--surface) 80%, transparent); }
 
 /* Boutons */
-.btn, .btnPrimary, .btnGhost {
+.btn, .btnPrimary, .btnGhost, .btnAi {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 52px;
   padding: 0 18px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
@@ -174,11 +175,17 @@
   transition: transform 160ms var(--ease-out), background-color 150ms ease;
 }
 .btn:hover, .btnGhost:hover { text-decoration: none; background: var(--accent-soft); }
-.btnPrimary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btnPrimary:hover { background: var(--accent-strong); color: #fff; text-decoration: none; }
+/* Action humaine : nuit (comme .primary du CRM) */
+.btnPrimary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.btnPrimary:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--surface); text-decoration: none; }
+/* Action confiée à l'IA : cyan (comme button.ai du CRM) */
+.btnAi { background: var(--ai); border-color: var(--ai); color: var(--ink); }
+.btnAi:hover { background: var(--ai-light); border-color: var(--ai-light); color: var(--ink); text-decoration: none; }
+.btnAi:active { transform: scale(.97); }
+.btnAi svg { width: 20px; height: 20px; color: currentColor; }
 .btnGhost { color: var(--muted); }
 .btn:active, .btnPrimary:active, .btnGhost:active { transform: scale(.97); }
-.btn:disabled, .btnPrimary:disabled, .btnGhost:disabled { opacity: .55; }
+.btn:disabled, .btnPrimary:disabled, .btnGhost:disabled, .btnAi:disabled { opacity: .55; }
 .btn svg, .btnPrimary svg, .btnGhost svg { width: 20px; height: 20px; color: currentColor; }
 .btnRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .full { width: 100%; }
@@ -201,6 +208,10 @@
 .kpi span { font-size: 13px; color: var(--muted); }
 .kpi strong { font-size: 22px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .kpi small { font-size: 12.5px; color: var(--muted); }
+/* Trois chiffres : le premier, le plus important, prend toute la largeur sur téléphone */
+.kpis > .kpi:first-child:nth-last-child(3) { grid-column: 1 / -1; }
+.kpis > .kpi:first-child:nth-last-child(3) strong { font-size: 30px; letter-spacing: -.02em; }
+.kpi .bar { margin-top: 4px; }
 .loss { color: var(--loss); }
 .gain { color: var(--gain); }
 
@@ -210,29 +221,29 @@
 .versus > .vh { border-top: 0; padding-top: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
 .versus b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .bar { height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; margin-top: 6px; }
-.bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.bar i { display: block; height: 100%; background: var(--slate); border-radius: 3px; }
 
 /* Recherche */
 .search { display: flex; gap: 8px; }
-.search input { flex: 1; min-height: 52px; font-size: 16px; border-radius: 12px; padding: 0 14px; }
+.search input { flex: 1; min-height: 52px; font-size: 16px; border-radius: var(--radius); padding: 0 14px; }
 
 /* Choix du profil */
 .welcome { min-height: 100%; display: flex; flex-direction: column; gap: 22px; max-width: 560px; margin: 0 auto; padding-top: 8px; }
 .welcome h2 { font-size: 26px; font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
 .welcome > p { margin: -12px 0 0; color: var(--muted); text-wrap: pretty; }
-.role { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 16px; box-shadow: var(--shadow-xs); transition: transform 160ms var(--ease-out), border-color 150ms ease; }
+.role { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; text-align: left; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 16px; box-shadow: var(--inner), var(--shadow-card); transition: transform 160ms var(--ease-out), border-color 150ms ease; }
 .role:hover { background: var(--surface); border-color: var(--accent-line); }
 .role:active { transform: scale(.985); }
-.role[aria-expanded="true"] { border-color: var(--accent); }
-.roleIcon { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); }
+.role[aria-expanded="true"] { border-color: var(--ink); }
+.roleIcon { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: var(--radius); background: var(--sunken); }
 .roleIcon svg { width: 23px; height: 23px; color: var(--accent); }
 .techs { display: grid; gap: 8px; margin-top: 8px; max-height: 46dvh; overflow: auto; padding: 2px; }
-.techs button { justify-content: flex-start; min-height: 56px; border-radius: 12px; font-size: 15.5px; color: var(--ink); box-shadow: none; text-align: left; }
+.techs button { justify-content: flex-start; min-height: 56px; border-radius: var(--radius); font-size: 15.5px; color: var(--ink); box-shadow: none; text-align: left; }
 .techs button small { margin-left: auto; color: var(--muted); }
 
 /* Encart installation */
-.install { display: flex; gap: 12px; align-items: flex-start; background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 14px; padding: 14px; }
-.install img { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+.install { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--inner), var(--shadow-card); }
+.install img { width: 44px; height: 44px; border-radius: var(--radius); flex: none; box-shadow: inset 0 0 0 1px var(--line); }
 .install p { margin: 2px 0 10px; font-size: 14px; color: var(--ink-2); text-wrap: pretty; }
 .install b { font-size: 15px; }
 .install .btnPrimary { min-height: 44px; font-size: 15px; }
@@ -248,7 +259,7 @@
 .err { color: var(--loss); font-size: 14px; margin: 0; }
 
 /* Dictée (réutilise le composant du CRM) */
-.dictation { height: calc(100dvh - var(--head-h) - var(--tab-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 170px); min-height: 420px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.dictation { height: calc(100dvh - var(--head-h) - var(--tab-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 170px); min-height: 420px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 
 .empty { text-align: center; padding: 28px 16px; color: var(--muted); display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .empty svg { width: 32px; height: 32px; color: var(--faint); }
@@ -267,11 +278,39 @@
   .split > .detail { display: flex; position: sticky; top: 0; }
   .onlyPhone { display: none; }
   .grid2 { grid-template-columns: 1fr 1fr; align-items: start; }
-  .kpis { grid-template-columns: repeat(4, 1fr); }
+  .decisions { grid-template-columns: 1fr 1fr; align-items: start; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .kpis > .kpi:first-child:nth-last-child(3) { grid-column: auto; }
   .tabs { left: 50%; right: auto; width: min(560px, 100%); transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); border: 1px solid var(--line); border-radius: 18px; padding: 0 8px; box-shadow: var(--shadow-lg); }
   .body { padding-bottom: calc(var(--tab-h) + 48px); padding-left: 24px; padding-right: 24px; }
   .head { padding-left: 24px; padding-right: 24px; }
 }
+
+/* Repli « Voir le détail » (concision : le chiffre d'abord, le détail au clic) */
+.more { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--inner), var(--shadow-card); }
+.more > summary { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 16px; list-style: none; font-size: 15px; font-weight: 600; color: var(--ink); }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary:hover, .more > summary:hover * { text-decoration: none; }
+.more > summary svg { width: 16px; height: 16px; color: var(--faint); }
+.more > summary small { margin-left: auto; font-weight: 500; color: var(--muted); font-size: 13px; }
+.more > summary .chev { margin-left: 6px; transition: transform 200ms var(--ease-out); }
+.more[open] > summary .chev { transform: rotate(90deg); }
+.more > .moreBody { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+
+/* Filtres en pastilles (mêmes jetons que .segments du CRM) */
+.filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; }
+.filters::-webkit-scrollbar { display: none; }
+.pill { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: transform 160ms var(--ease-out), background-color 150ms ease; }
+.pill:hover { text-decoration: none; background: var(--sunken); }
+.pill:active { transform: scale(.97); }
+.pill[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.pill small { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pill[aria-current="true"] small { color: color-mix(in srgb, var(--surface) 75%, transparent); }
+
+/* Cartes d'action du CRM (components/Decision.tsx) : cibles tactiles plus grandes */
+.decisions { display: grid; gap: 12px; }
+.decisions :global(article) button:not([class*="min-h-0"]) { min-height: 48px; }
+@media (min-width: 768px) { .filters { margin: 0 -24px; padding: 2px 24px; } }
 
 @media (prefers-reduced-motion: reduce) {
   .app *, .app *::before { transition-duration: 0ms !important; }

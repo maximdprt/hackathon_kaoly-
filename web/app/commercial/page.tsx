@@ -9,7 +9,7 @@ import PageHero from '@/components/PageHero'
 export const metadata:Metadata={title:'Commercial · Sentinel'}
 
 const plural=(v:number,one:string,many:string)=>v>1?many:one
-const perYear=(v:number)=><>{money(v)} <span className="text-[17px] font-medium tracking-normal">HT / an</span></>
+const perYear=(v:number)=><>{money(v)} <span className="text-[14px] font-medium tracking-normal">HT / an</span></>
 
 export default async function Commercial({searchParams}:Props){
 const p=await searchParams,s=scope(p)
@@ -37,10 +37,10 @@ r.bucket==='echu'
 const shown=(total:number,len:number)=>len<total?`${n(len)} premiers sur ${n(total)}`:n(total)
 
 return <>
-<PageHero art="commercial" eyebrow="Campagnes" title="Commercial" sub={<>Campagnes préparées par les agents IA, à valider avant envoi · {siteName(s??'')}</>}/>
+<PageHero art="commercial" eyebrow="Campagnes" title="Commercial" sub={<>Trois campagnes préparées par les agents, validées avant envoi · {siteName(s??'')}</>}/>
 
-<div className="three !gap-5 items-stretch">
-<Campaign agent="fgas" site={s} icon={<ShieldCheck size={24} aria-hidden/>} title="Mise en conformité F-gas"
+<div className="three !gap-4 items-start">
+<Campaign agent="fgas" site={s} icon={<ShieldCheck size={18} aria-hidden/>} title="Mise en conformité F-gas"
 potential={<>≈ {perYear(fgas.annual)}</>} potentialKeys={['fgasTotals']}
 count={fgas.clients} countLabel={plural(fgas.clients,'client ciblé','clients ciblés')} countKeys={['fgasTotals','fgasClients']}
 why={<p>{n(fgas.machines)} {plural(fgas.machines,'machine hors contrat soumise','machines hors contrat soumises')} au contrôle d’étanchéité et en retard. La loi oblige vos clients à les faire contrôler : on le leur propose.</p>}
@@ -48,7 +48,7 @@ letter={fgasLetter}
 list={<Targets summary={'Clients ciblés · '+shown(fgas.clients,fgas.list.length)}>{fgas.list.map(x=><Target key={x.client_id} href={client(x.client_id)} name={x.client_name}
 meta={<>{siteName(x.site)} · {n(x.machines_due)} {plural(x.machines_due,'machine','machines')} · {n(x.max_t_co2eq,1)} t CO2eq</>} value={<>{money(x.annual_eur)} HT</>}/>)}</Targets>}/>
 
-<Campaign agent="radar" site={s} icon={<FilePenLine size={24} aria-hidden/>} title="Conversion en contrat"
+<Campaign agent="radar" site={s} icon={<FilePenLine size={18} aria-hidden/>} title="Conversion en contrat"
 potential={perYear(conversion.annual)} potentialKeys={['conversionTotals']}
 count={conversion.clients} countLabel={plural(conversion.clients,'client ciblé','clients ciblés')} countKeys={['conversionTotals','conversionClients']}
 why={<p>Au moins 3 pannes en un an, sans contrat sur les machines dépannées : on leur propose le contrat Essentiel au prix catalogue.{conversion.withContract>0&&<> {n(conversion.withContract)} {plural(conversion.withContract,'a','ont')} déjà un contrat à étendre.</>}</p>}
@@ -56,7 +56,7 @@ letter={conversionLetter}
 list={<Targets summary={'Clients ciblés · '+shown(conversion.clients,conversion.list.length)}>{conversion.list.map(x=><Target key={x.client_id} href={client(x.client_id)} name={x.client_name}
 meta={<>{siteName(x.site)} · {n(x.breakdowns_12m)} pannes en 12 mois{x.has_active_contract?' · contrat à étendre':''}</>} value={<>{money(x.potential_eur)} HT</>}/>)}</Targets>}/>
 
-<Campaign agent="renouvellements" site={s} icon={<RefreshCw size={24} aria-hidden/>} title="Renouvellements"
+<Campaign agent="renouvellements" site={s} icon={<RefreshCw size={18} aria-hidden/>} title="Renouvellements"
 potential={perYear(renewal.expiredEur+renewal.dueEur)} potentialKeys={['renewalTotals']}
 count={renewal.expired+renewal.due} countLabel={plural(renewal.expired+renewal.due,'contrat ciblé','contrats ciblés')} countKeys={['renewalTotals','renewalContracts']}
 why={<p>{n(renewal.expired)} {plural(renewal.expired,'contrat échu','contrats échus')} non {plural(renewal.expired,'renouvelé','renouvelés')} depuis moins d’un an à reconquérir ({money(renewal.expiredEur)} HT), et {n(renewal.due)} {plural(renewal.due,'échéance','échéances')} dans les 60 jours ({money(renewal.dueEur)} HT).</p>}

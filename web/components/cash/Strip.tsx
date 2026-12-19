@@ -15,10 +15,9 @@ lines:[n(d.overdue_count)+' factures échues au 1er décembre 2026','dont '+larg
 lines:[n(d.still_open)+' pièces dans le délai de 60 jours',n(d.missed)+' ratées sur l’historique ('+money(d.missed_eur)+') · '+share+' % réclamées'],keys:['warranty'],tab:'garanties',cta:'Voir les garanties'},
 ]
 return <section aria-label="Chiffres clés" className="grid overflow-hidden rounded-[10px] border border-line bg-white md:grid-cols-3">
-{cells.map((c,i)=><div key={c.tab} className={'flex flex-col gap-3 p-5 '+(i?'border-t border-line md:border-t-0 md:border-l':'')}>
+{cells.map((c,i)=><div key={c.tab} className={'flex flex-col gap-2.5 px-5 py-4 '+(i?'border-t border-line md:border-t-0 md:border-l':'')}>
 <div className="flex items-center gap-2 text-sm font-medium text-muted"><span className="grid size-7 place-items-center rounded-md bg-[#F1F5F9]"><c.icon size={15} aria-hidden/></span>{c.title}</div>
-<div className="flex items-baseline gap-2"><span className={'text-[32px] leading-none font-semibold tracking-[-0.03em] tabular-nums '+c.tone}>{c.value}</span><span className="text-sm font-medium text-muted">{c.tax}</span></div>
-<ul className="grid gap-0.5 text-[13px] text-muted">{c.lines.map(l=><li key={l}>{l}</li>)}</ul>
-<div className="mt-auto flex items-start justify-between gap-3 pt-1"><a className="text-sm font-medium" href={href(c.tab,site)}>{c.cta} →</a><Proof keys={c.keys}/></div>
+<div className="flex items-baseline gap-2"><span className={'text-[28px] leading-none font-semibold tracking-[-0.03em] tabular-nums '+c.tone}>{c.value}</span><span className="text-sm font-medium text-muted">{c.tax}</span></div>
+<div className="mt-auto flex items-start justify-between gap-3"><a className="text-[13px] text-muted!" href={href(c.tab==='facturation'?null:c.tab,site)} title={c.lines[1]}>{c.lines[0]}</a><Proof keys={c.keys}/></div>
 </div>)}
 </section>}
