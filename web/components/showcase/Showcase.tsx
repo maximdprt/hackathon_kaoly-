@@ -1,7 +1,7 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import Link from 'next/link'
-import {Sun,Headphones,Mic,Package,Mail,Smartphone,LayoutDashboard,Box,Maximize2} from 'lucide-react'
+import {Sun,Headphones,Mic,Package,Mail,Smartphone,LayoutDashboard,Box,Maximize2,Monitor} from 'lucide-react'
 import {setView} from '@/lib/space'
 import Logo from '../Logo'
 import {n,siteName} from '@/lib/format'
@@ -86,10 +86,7 @@ return <div className={s.wrap}>
 <button type="button" aria-pressed="true" title="L’app dans un téléphone 2.5D, avec le parcours guidé"><Box aria-hidden/>2.5D</button>
 <button type="button" title="L’app complète dans le navigateur" onClick={()=>{setView('full');const l=frame.current?.contentWindow?.location;location.href=l&&l.pathname.startsWith('/m')?l.pathname+l.search+l.hash:urlOf(t,cur)}}><Maximize2 aria-hidden/>Complète</button>
 </div>
-<nav className={s.links} aria-label="Aller plus loin">
-<Link href="/m"><Smartphone aria-hidden/>Ouvrir l’app sur ce poste</Link>
-<Link href="/admin"><LayoutDashboard aria-hidden/>Espace admin</Link>
-</nav>
+<nav className={s.links} aria-label="Aller plus loin"><Link href={'/terrain/'+encodeURIComponent(t.id)}><Monitor aria-hidden/>Interface ordinateur de {t.first}</Link></nav>
 </section>
 
 <div className={s.stage}>

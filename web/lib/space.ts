@@ -1,19 +1,31 @@
-// Espace choisi sur ce poste : « admin » (plateforme du bureau) ou « tech » (app du technicien).
-// Pas de comptes dans la démo : le choix est mémorisé dans le navigateur et chaque espace ne montre que ses écrans.
+// Espace choisi sur ce poste : « admin » (direction et bureau) ou « tech » (technicien).
+// Pas de comptes dans la démo : le choix est mémorisé dans le navigateur, et chaque espace n'ouvre que ses propres adresses :
+//   Admin      ordinateur /            téléphone complet /m/admin        téléphone 2.5D /app/admin
+//   Technicien ordinateur /terrain/<id> téléphone complet /m/tech/<id>    téléphone 2.5D /app?tech=<id>
 export type Space='admin'|'tech'
 export function getSpace():Space|null{try{const v=localStorage.sentinelRole;return v==='admin'||v==='tech'?v:null}catch{return null}}
 export function setSpace(v:Space){try{localStorage.sentinelRole=v}catch{}}
-// Accueil du technicien : son app si un nom a déjà été choisi, sinon le choix du nom
-export function techHome(){try{const p=localStorage.sentinelProfile;if(typeof p==='string'&&p.startsWith('/m/tech/'))return p}catch{}return '/m?espace=tech'}
-// Accueil admin : la plateforme sur ordinateur, l'espace admin de l'app sur téléphone
-export function adminHome(){return typeof window!=='undefined'&&window.innerWidth<1020?'/m/admin':'/'}
 
-// Version téléphone : « 25d » = l'app dans un téléphone en 2.5D avec le parcours guidé (/app),
-// « full » = l'app en plein écran dans le navigateur (/m). On bascule à tout moment, le choix est mémorisé.
+// Technicien choisi (mémorisé sous la forme /m/tech/<id>)
+export function techIdSaved(){try{const p=localStorage.sentinelProfile;const m=typeof p==='string'&&p.match(/^\/m\/tech\/([^/?#]+)/);return m?decodeURIComponent(m[1]):null}catch{return null}}
+export function rememberTech(id:string){try{localStorage.sentinelProfile='/m/tech/'+encodeURIComponent(id)}catch{}}
+const narrow=()=>typeof window!=='undefined'&&window.innerWidth<1020
+// Interface ordinateur du technicien, app du technicien, et l'une ou l'autre selon l'écran
+export function techDesk(){const id=techIdSaved();return id?'/terrain/'+encodeURIComponent(id):'/terrain'}
+export function techApp(){const id=techIdSaved();return id?'/m/tech/'+encodeURIComponent(id):'/m?espace=tech'}
+export function techHome(){return narrow()?techApp():techDesk()}
+export function adminHome(){return narrow()?'/m/admin':'/'}
+
+// Version téléphone : « 25d » = l'app dans un téléphone en 2.5D (vitrine), « full » = l'app en plein écran.
 export type PhoneView='25d'|'full'
 export function getView():PhoneView{try{return localStorage.phoneView==='25d'?'25d':'full'}catch{return 'full'}}
 export function setView(v:PhoneView){try{localStorage.phoneView=v}catch{}}
-// Identifiant du technicien dans un chemin /m/tech/<id>
-export function techId(path:string){const m=path.match(/^\/m\/tech\/([^/?#]+)/);return m?decodeURIComponent(m[1]):null}
-// Adresse de la vue 2.5D pour un chemin de l'app (même technicien quand c'est possible)
-export function view25d(path=''){const id=techId(path)||techId(techHome());return '/app'+(id?'?tech='+encodeURIComponent(id):'')}
+export function techId(path:string){const m=path.match(/^\/(?:m\/tech|terrain)\/([^/?#]+)/);return m?decodeURIComponent(m[1]):null}
+// Adresse 2.5D et adresse complète d'un espace
+export function phoneUrl(space:Space,view:PhoneView,path=''){
+if(space==='admin'){const tab=path.startsWith('/m/admin')?new URLSearchParams(path.split('?')[1]||'').get('tab'):null;return (view==='25d'?'/app/admin':'/m/admin')+(tab?'?tab='+tab:'')}
+const id=techId(path)||techIdSaved()
+if(view==='25d')return '/app'+(id?'?tech='+encodeURIComponent(id):'')
+return id?'/m/tech/'+encodeURIComponent(id):'/m?espace=tech'}
+// Compatibilité : vue 2.5D du technicien
+export function view25d(path=''){return phoneUrl('tech','25d',path)}
