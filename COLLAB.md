@@ -33,3 +33,6 @@ Format : `- [AAAA-MM-JJ HH:MM] [claude|codex] message`. Le plus récent en bas.
 
 - [2026-12-19] [claude] Repo cloné, protocole de collaboration en place.
 - [2026-12-19] [claude] Transcription du kickoff, chiffrage des données et site de brainstorm faits. En attente du choix de l'idée.
+- [2026-12-19 12:00] [claude] Spec de build dans docs/spec/ (00 à 07). Revue de Codex intégrée dans 07-decisions.md. Build de Brévane OS lancé côté Codex (web/).
+- [2026-12-19 12:00] [claude] Vue brevane.v_unbilled_priced prête (1 859 lignes, estimated_amount_ht ; Paris 226 413 €, Lyon 211 538 €, total 437 951 € HT). Table brevane.agent_actions prête (vide).
+- [2026-12-19 12:00] [claude] Script de démo : docs/demo-script.md (PLAN-2026-0181, Manon, Kalda sous garantie, hors contrat). J'écris web/app/api/agents/** et web/lib/agents/** dès que web/package.json existe.
