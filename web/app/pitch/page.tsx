@@ -36,11 +36,11 @@ export default async function Pitch(){
 
   const slides:Slide[]=[
     {title:'Accroche',seconds:15,
-      say:`Brévane doit trouver ${big(target)} de résultat par an avant le ${f.planDeadline} : c'est la condition du plan de sauvegarde. On a ouvert ses propres données. Elles en montrent déjà ${big(d.potential)} par an, sans embaucher personne.`,
+      say:`Brévane doit trouver ${big(target)} de résultat par an avant le ${f.planDeadline} : c'est la condition du plan de sauvegarde. On a ouvert ses propres données. Elles montrent ${big(d.potential)} laissés sur la table chaque année : du travail déjà fait mais jamais facturé, c'est du résultat direct, et des contrôles F-gas et des contrats jamais proposés, c'est du chiffre d'affaires à forte marge. Le tout sans embaucher personne.`,
       sources:sources(['unbilled','due','gas']),
       body:<div className={s.hook}>
         <div className={s.hookText}>
-          <h1 className={s.huge}><span>Brévane doit trouver {big(target)} par an.</span><span className={s.accent}>Ses propres données en montrent {big(d.potential)}.</span></h1>
+          <h1 className={s.huge}><span>Brévane doit trouver {big(target)} par an.</span><span className={s.accent}>Ses données montrent {big(d.potential)} laissés sur la table chaque année.</span></h1>
           <div className={s.bars} aria-label="Objectif et potentiel identifié">
             <div className={s.bar}><span>Objectif du plan</span><div className={s.track}><div className={s.fill} style={{width:'100%',background:'#d5dae1'}}/></div></div>
             <div className={s.bar}><span>Déjà identifié</span><div className={s.track}>{parts.map(p=><div key={p.label} className={s.fill} style={{width:Math.min(100,p.value/target*100)+'%',background:p.color}}/>)}</div></div>
