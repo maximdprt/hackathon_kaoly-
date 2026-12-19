@@ -63,7 +63,7 @@ const cur=STEPS[step],proof=cur.proof?.(t)
 
 return <div className={s.wrap}>
 <section className={s.side}>
-<header className={s.brand}><Logo size={30} site={t.site==='lyon'?'lyon':'idf'}/><span>Sentinel</span></header>
+<header className={s.brand}><Logo size={30} site={t.site==='lyon'?'lyon':'idf'}/><span>BRÉVANE <small style={{fontSize:'.55em',color:'var(--ai-ink)'}}>Sentinel</small></span></header>
 <h1 className={s.title}>L’app que vos techniciens ouvrent vraiment</h1>
 <p className={s.lead}>Un technicien n’a pas d’ordinateur. Tout ce dont il a besoin tient dans sa poche, sur les vraies données de Brévane.</p>
 

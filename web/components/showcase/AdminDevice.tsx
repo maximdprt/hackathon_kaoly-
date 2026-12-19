@@ -22,7 +22,7 @@ const go=(t:Tab)=>{setTab(t);setLoading(true);if(frame.current)frame.current.src
 const synced=()=>{setLoading(false);const l=frame.current?.contentWindow?.location;const t=l&&new URLSearchParams(l.search).get('tab');if(t&&TABS.some(x=>x[0]===t))setTab(t as Tab)}
 return <div className={s.wrap}>
 <section className={s.side}>
-<header className={s.brand}><Logo size={30}/><span>Sentinel</span></header>
+<header className={s.brand}><Logo size={30}/><span>BRÉVANE <small style={{fontSize:".55em",color:"var(--ai-ink)"}}>Sentinel</small></span></header>
 <h1 className={s.title}>L’espace admin, dans la poche</h1>
 <p className={s.lead}>Direction et bureau : les chiffres qui comptent et les décisions à valider, sur les vraies données de Brévane, depuis un téléphone.</p>
 <ol className={s.steps}>

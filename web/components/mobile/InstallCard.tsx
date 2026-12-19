@@ -16,7 +16,7 @@ if(hidden)return null
 const close=()=>{localStorage.sentinelInstallHidden='1';hide(true)}
 return <section className={s.install+' '+s.enter} aria-label="Installer l'application">
 <img src="/icons/icon-192.png" alt="" width={44} height={44}/>
-<div className={s.grow}><b>Installer Sentinel</b>
+<div className={s.grow}><b>Installer Brévane Sentinel</b>
 {ios?<p>Touchez <Share size={15} className="inline align-[-2px]" aria-label="Partager"/> Partager, puis « Sur l’écran d’accueil ». L’application s’ouvre ensuite en plein écran.</p>
 :prompt?<><p>Une icône sur l’écran d’accueil, ouverture en plein écran, mêmes données que le bureau.</p><button className={s.btnPrimary} onClick={async()=>{prompt.prompt();await prompt.userChoice.catch(()=>null);setPrompt(null);close()}}><Download/>Installer</button></>
 :<p>Dans le menu du navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p>}

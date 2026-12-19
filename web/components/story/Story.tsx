@@ -15,7 +15,7 @@ const duration=(m:number)=>m<60?n(m)+' min':Math.floor(m/60)+' h'+(m%60?' '+Stri
 // le défilement fait avancer l'animation (--p de 0 à 1), il ne la déclenche pas.
 export default function Story({unbilled,demo}:Props){
   return <div className={s.page}>
-    <a className={s.brand} href="/"><span>Sentinel</span></a>
+    <a className={s.brand} href="/"><span>Brévane Sentinel</span></a>
     <LogoScene/>
     <DotsScene {...unbilled}/>
     <BonScene d={demo}/>

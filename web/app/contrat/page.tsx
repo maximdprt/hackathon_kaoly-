@@ -31,7 +31,7 @@ return <>
 
 <article className={s.sheet}>
 <header className={s.masthead}>
-<div className={s.mark}><Logo size={20}/>Sentinel</div>
+<div className={s.mark}><Logo size={20}/>Brévane Sentinel</div>
 <div className={s.ref}>{t.provider} pour {t.client}<br/>Projet soumis à la signature, non contractuel avant signature<br/>Données arrêtées au {date(REFERENCE_DATE)}</div>
 </header>
 
