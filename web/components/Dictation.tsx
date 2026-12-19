@@ -48,7 +48,10 @@ export default function Dictation({job,tech,techName,demo,done,onSent}:{job:Row,
   useEffect(()=>{if(!live)return;const t=setInterval(()=>tick(x=>x+1),1000);return()=>clearInterval(t)},[live])
   useEffect(()=>{if(!analysing){advance(0);return};const t=setInterval(()=>advance(x=>Math.min(x+1,STEPS.length-1)),1700);return()=>clearInterval(t)},[analysing])
   useEffect(()=>{
-    const box=end.current?.parentElement;if(!box||!(asked||preview||sent||error))return
+    // Conteneur qui défile vraiment : la zone du téléphone (CRM) ou l'écran entier (app mobile)
+    let box=end.current?.parentElement||null
+    while(box&&!(/(auto|scroll)/.test(getComputedStyle(box).overflowY)&&box.scrollHeight>box.clientHeight))box=box.parentElement
+    if(!box||!(asked||preview||sent||error))return
     const card=preview&&box.querySelector<HTMLElement>('[data-bon]')
     const top=card?card.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-12:box.scrollHeight
     box.scrollTo({top,behavior:'smooth'})

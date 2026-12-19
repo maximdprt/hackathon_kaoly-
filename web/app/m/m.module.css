@@ -260,7 +260,8 @@
 .err { color: var(--loss); font-size: 14px; margin: 0; }
 
 /* Dictée (réutilise le composant du CRM) */
-.dictation { height: calc(100dvh - var(--head-h) - var(--tab-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 130px); min-height: 460px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+/* Dictée dans l'app : un seul défilement (celui de l'écran), la barre d'action reste collée au-dessus des onglets */
+.dictation { border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; }
 
 .empty { text-align: center; padding: 28px 16px; color: var(--muted); display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .empty svg { width: 32px; height: 32px; color: var(--faint); }

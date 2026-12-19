@@ -455,3 +455,9 @@
 .avatarLogo svg { width: auto; height: 14px; }
 /* L'assistant qui remplit le bon : c'est l'IA */
 .avatarAi { background: var(--ai-tint); border: 1px solid var(--ai-line); color: var(--ai-ink); }
+
+/* Dictée intégrée à l'app mobile : pas de défilement interne, c'est l'écran qui défile.
+   La barre d'action suit le contenu (le micro, action principale, n'est jamais masqué). */
+.flow { height: auto; overflow: visible; display: block; }
+.flow .scroll { overflow: visible; flex: none; padding: 16px 14px 0; }
+.flow .dock { position: static; margin: 4px -14px 0; padding: 12px 14px 16px; border-top: 0; background: none; }
