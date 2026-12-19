@@ -18,6 +18,6 @@ return <section aria-label="Chiffres clés" className="grid overflow-hidden roun
 {cells.map((c,i)=><div key={c.tab} className={'flex flex-col gap-2.5 px-5 py-4 '+(i?'border-t border-line md:border-t-0 md:border-l':'')}>
 <div className="flex items-center gap-2 text-sm font-medium text-muted"><span className="grid size-7 place-items-center rounded-md bg-[var(--sunken)]"><c.icon size={15} aria-hidden/></span>{c.title}</div>
 <div className="flex items-baseline gap-2"><span className={'text-[28px] leading-none font-semibold tracking-[-0.03em] tabular-nums '+c.tone}>{c.value}</span><span className="text-sm font-medium text-muted">{c.tax}</span></div>
-<div className="mt-auto flex items-start justify-between gap-3"><a className="text-[13px] text-muted!" href={href(c.tab,site)} title={c.lines[1]}>{c.lines[0]}</a><Proof keys={c.keys}/></div>
+<div className="mt-auto flex items-start justify-between gap-3"><a className="text-[13px] text-muted!" href={href(c.tab==='facturation'?null:c.tab,site)} title={c.lines[1]}>{c.lines[0]}</a><Proof keys={c.keys}/></div>
 </div>)}
 </section>}

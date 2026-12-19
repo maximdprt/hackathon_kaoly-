@@ -3,12 +3,14 @@ import {useEffect,useState} from 'react'
 import {useRouter} from 'next/navigation'
 import {Wrench,LineChart,ChevronRight} from 'lucide-react'
 import s from '@/app/m/m.module.css'
+import {setSpace,adminHome} from '@/lib/space'
 type Row=Record<string,any>
 // Écran « Qui êtes-vous ? » : le choix est mémorisé sur l'appareil
-export default function Welcome({team,sites,change}:{team:Row[],sites:Record<string,string>,change:boolean}){
-const router=useRouter(),[open,setOpen]=useState(false),[ready,setReady]=useState(change)
-useEffect(()=>{let p=localStorage.sentinelProfile;if(p==='/m/bureau'||p==='/m/direction')p=localStorage.sentinelProfile='/m/admin';if(!change&&typeof p==='string'&&p.startsWith('/m/'))router.replace(p);else setReady(true)},[change,router])
-const go=(path:string)=>{localStorage.sentinelProfile=path;router.push(path)}
+// only='tech' : arrivée par l'espace Technicien, on ne propose que la liste des techniciens
+export default function Welcome({team,sites,change,only=null}:{team:Row[],sites:Record<string,string>,change:boolean,only?:'tech'|null}){
+const router=useRouter(),[open,setOpen]=useState(only==='tech'),[ready,setReady]=useState(change)
+useEffect(()=>{let p=localStorage.sentinelProfile;if(p==='/m/bureau'||p==='/m/direction')p=localStorage.sentinelProfile='/m/admin';if(!change&&typeof p==='string'&&p.startsWith('/m/')&&(only!=='tech'||p.startsWith('/m/tech/')))router.replace(p);else setReady(true)},[change,router,only])
+const go=(path:string)=>{setSpace(path.startsWith('/m/tech/')?'tech':'admin');localStorage.sentinelProfile=path;router.push(path)}
 if(!ready)return null
 return <div className={s.welcome+' '+s.enter}>
 <div><h2>Qui êtes-vous ?</h2></div>
@@ -19,6 +21,6 @@ return <div className={s.welcome+' '+s.enter}>
 {open&&<div className={s.techs+' '+s.enter} role="list">{team.map(t=><button key={t.technician_id} role="listitem" onClick={()=>go('/m/tech/'+encodeURIComponent(t.technician_id))}>
 <span className={s.avatar} aria-hidden>{t.initials||t.full_name.slice(0,2)}</span>{t.full_name}<small>{sites[t.site]}</small></button>)}</div>}
 </div>
-<button className={s.role} onClick={()=>go('/m/admin')}><span className={s.roleIcon}><LineChart/></span><span className={s.grow}><b>Admin</b><small className="text-muted">Impact, actions à valider, clients</small></span><ChevronRight size={20} className="text-[var(--faint)]!"/></button>
+{only!=='tech'&&<button className={s.role} onClick={()=>{setSpace('admin');const h=adminHome();if(h==='/m/admin')go(h);else router.push(h)}}><span className={s.roleIcon}><LineChart/></span><span className={s.grow}><b>Admin</b><small className="text-muted">Impact, actions à valider, clients</small></span><ChevronRight size={20} className="text-[var(--faint)]!"/></button>}
 </div>
 </div>}
