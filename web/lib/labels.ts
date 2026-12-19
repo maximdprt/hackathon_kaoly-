@@ -67,6 +67,16 @@ export const AGENT = {
   renouvellements: 'Agent Renouvellements', radar: 'Agent Radar commercial', fgas: 'Agent F-gas', bon_vocal: 'Agent Bon vocal', service_client: 'Agent Service client',
   avoirs: 'Agent Avoirs', pieces: 'Agent Pièces', devis: 'Agent Devis', kit_camion: 'Agent Kit camion', pannes_repetees: 'Agent Pannes répétées',
 } as const;
+/** Les 6 agents de Sentinel : un par vrai problème du terrain. */
+export const CORE_AGENTS = [
+  {key:'bon_vocal',name:'Rapport vocal',problem:'Le soir, le technicien ressaisit ses bons.',help:"Il dicte 30 secondes ou photographie la plaque : le bon, la facture et le compte rendu client sont prêts."},
+  {key:'facturation',name:'Facturation',problem:'Des interventions faites ne sont jamais facturées.',help:'Chaque intervention terminée devient une facture prête à valider : son travail est payé.'},
+  {key:'garanties',name:'Garanties',problem:'Les pièces sous garantie fabricant sont payées par Brévane.',help:'La garantie est repérée sur le numéro de série et la réclamation est préparée avant la date limite.'},
+  {key:'devis',name:'Devis',problem:'Un devis envoyé tard se signe moins.',help:'Le devis est préparé dès la visite, avec son message : un clic au bureau et il part.'},
+  {key:'pieces',name:'Pièces',problem:'Le technicien arrive sans la bonne pièce et doit revenir.',help:"La pièce manquante est trouvée avant la visite : au magasin ou chez un collègue du même site."},
+  {key:'service_client',name:'Service client',problem:'Les clients appellent pour savoir où est le technicien.',help:"Le client reçoit un SMS d'arrivée avec un lien de suivi : moins d'appels, moins d'interruptions."},
+] as const
+export const CORE_KEYS = CORE_AGENTS.map(a=>a.key) as string[]
 export const AGENT_KIND = {
   facture_oubliee: 'Facture oubliée', reclamation_garantie: 'Réclamation garantie', relance_impaye: 'Relance impayé',
   renouvellement: 'Renouvellement', offre_contrat: 'Offre de contrat', controle_fgas: 'Contrôle F-gas', bon_intervention: "Bon d'intervention",

@@ -23,7 +23,7 @@
 
 **CORENTIN:** "So we opened their data. 1,859 jobs done… and never invoiced. 158 warranty claims missed. And quotes sent late: sent within 2 days, 42% get signed. Later, 32%."
 
-**MAXIM:** "Meet Sentinel. The technician has no PC, just his phone. He talks for thirty seconds. Sentinel writes the report, finds the warranty, prices the invoice, prepares the quote. The office validates in one click. Thirteen agents. Nobody replaced."
+**MAXIM:** "Meet Sentinel. The technician has no PC, just his phone. He talks for thirty seconds. Sentinel writes the report, finds the warranty, prices the invoice, prepares the quote. The office validates in one click. Six agents, one per real problem. Nobody replaced."
 
 **CORENTIN:** "€850k a year of value, found in Brévane's own data. Every intervention, billed."
 
@@ -100,7 +100,7 @@ Addressable market, France: 221 refrigeration companies with 20+ employees, abou
 3. **"Why would a company under court protection pay you?"** Set-up stays under the €10k cap, and Pilotage returns about 6× its price in year one. The success fee applies only to new money, never to invoices that would have been paid anyway: 96% are paid within 6 months, reminder or not.
 4. **"What if the AI is wrong?"** It never sends anything on its own. Amounts are recomputed on the server from the price list. The AI only drafts, and a human validates.
 5. **"Your prices are above the organisers' examples."** They are, but the value is measured: Brévane gets back 3.5× to 5.9× what it pays. And Terrain at €1,400 is the way in.
-6. **"Why you?"** The two of us built this in one day, on their real data, with 13 agents. Imagine 18 months.
+6. **"Why you?"** The two of us built this in one day, on their real data, with 6 agents. Imagine 18 months.
 
 ## Hypothèses à assumer
 These assumptions are named in `docs/business-plan.py`; none of them has a source:

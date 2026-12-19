@@ -11,7 +11,7 @@ Chiffres : docs/pitch-numbers.json et docs/business-plan.md § 8 (calculs reprod
 "So we opened their data. 1,859 jobs done… and never invoiced. 158 warranty claims missed. And quotes sent too late: sent within 2 days, 42% get signed. Later, 32%."
 
 **MAXIM** (0:27–0:47)
-"Meet Sentinel. The technician has no PC, just his phone. He talks for thirty seconds. Sentinel writes the report, finds the warranty, prices the invoice, prepares the quote. The office validates in one click. Thirteen agents. Nobody replaced."
+"Meet Sentinel. The technician has no PC, just his phone. He talks for thirty seconds. Sentinel writes the report, finds the warranty, prices the invoice, prepares the quote. The office validates in one click. Six agents, one per real problem. Nobody replaced."
 
 **CORENTIN** (0:47–1:00)
 "€850k a year of value, found in Brévane's own data. Every intervention, billed."
@@ -45,4 +45,4 @@ Set-up from €2,600 to €7,700, always under the court's €10k cap. On Pilota
 2. **"Do you replace the office staff?"** No. Every action waits for a human click. We give them back time: 37 minutes saved per report.
 3. **"Why would they pay you, under court protection?"** Set-up stays under the €10k cap, and Pilotage returns about 6× its price in year one. The success fee applies only to new money, never to invoices that would have been paid anyway (96% paid within 6 months without reminders).
 4. **"What if the AI is wrong?"** It never sends anything on its own. The amounts are recomputed on the server from the price list, the AI only drafts, and a human validates.
-5. **"Why you?"** Two of us built it in one day, on their real data, with 13 agents. Imagine 18 months.
+5. **"Why you?"** Two of us built it in one day, on their real data, with 6 agents. Imagine 18 months.
