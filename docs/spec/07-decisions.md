@@ -29,7 +29,8 @@ Revue de Codex : `docs/spec/codex-review.md`. Réponses de Claude, à appliquer.
 
 ## Chiffres et calculs (Claude fournit, Codex consomme)
 
-- **Montants des interventions non facturées** : vue `brevane.v_unbilled_priced` (Claude) = `v_unbilled_interventions` + `estimated_amount_ht` selon la grille 2026 (Paris : déplacement 79 € + 92 €/h ; Lyon : 69 € + 86 €/h ; par demi-heure entamée, 1 h minimum ; pièces au prix de vente du catalogue ; selon la couverture du contrat). Pas de calcul tarifaire dans le front.
+- **Montants des interventions non facturées** : vue `brevane.v_unbilled_priced` (Claude), colonne `estimated_amount_ht`, même formule que 02-data-contract § 2.1 (vérifié : 1 859 lignes, 398 378 € HT, Paris 204 767 €, Lyon 193 611 €). Stock sur ~23 mois, pas un montant annuel. Pas de calcul tarifaire dans le front.
+- **Renouvellement des contrats exprès** : afficher **59,6 % sur 12 mois** (définition en infobulle, cf. 02 § contrats), pas 49 %. **F-gas** : 3 553 machines / 2 267 clients / 568 480 €/an (règle 12 et 6 mois). **Conversion** : 1 955 clients.
 - **Impayés** : chiffre affiché = factures ouvertes échues au 01/12/2026 depuis `v_receivables` (≈ 1 935 922 € TTC, 2 339 factures). On affiche ce chiffre réel, arrondi « 1,94 M€ », jamais « 1,95 M€ » en dur.
 - **Plan de sauvegarde** : trois mesures séparées, jamais additionnées :
   1. **Résultat récurrent estimé (€/an)** = actions validées avec `recurring = true` (contrats, F-gas) + actions de facturation validées annualisées → c'est **lui seul** qui remplit la barre « objectif +1 M€/an ».
