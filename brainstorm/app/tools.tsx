@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { deadline, ideas, pitch } from "@/lib/content";
+import { agentIdeas, deadline, ideas, pitch } from "@/lib/content";
 
 function useStored<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(initial);
@@ -160,11 +160,11 @@ const offerLeaks = [
 ];
 
 export function OfferCalculator() {
-  const [o, setO] = useStored("offer", {
-    setup: 9500,
-    perTech: 79,
+  const [o, setO] = useStored("offer-v2", {
+    setup: 4900,
+    perTech: 19,
     techs: 62,
-    successPct: 15,
+    successPct: 10,
     capture: 50,
     cashCollected: 30,
     picked: ["retours", "renouv", "factu", "tort", "garant"] as string[],
@@ -298,6 +298,42 @@ export function Notes() {
       <button onClick={copy} className="mt-2 rounded border border-line px-3 py-1.5 text-sm">
         Copier les notes
       </button>
+    </div>
+  );
+}
+
+export function AgentPicker() {
+  const [picked, setPicked] = useStored<string[]>("agents-picked", []);
+  const [filter, setFilter] = useState("Tous");
+  const layers = ["Tous", "Terrain", "Cerveau", "Agents", "Revenus", "PDG"];
+  const shown = agentIdeas.filter((a) => filter === "Tous" || a.layer === filter);
+  const toggle = (id: string) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]);
+  return (
+    <div>
+      <div className="flex flex-wrap items-center gap-2">
+        {layers.map((l) => (
+          <button key={l} onClick={() => setFilter(l)} className={`rounded-full border px-3 py-1 text-sm ${filter === l ? "border-ink bg-ink text-white" : "border-line bg-white"}`}>
+            {l}
+          </button>
+        ))}
+        <span className="ml-auto text-sm text-muted">{picked.length} retenu{picked.length > 1 ? "s" : ""}</span>
+      </div>
+      <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {shown.map((a) => {
+          const on = picked.includes(a.id);
+          return (
+            <button key={a.id} onClick={() => toggle(a.id)} className={`rounded-lg border p-4 text-left transition-colors ${on ? "border-ice-700 bg-ice-50" : "border-line bg-white hover:border-ice-700"}`}>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs text-muted">{a.layer}{a.top ? " · recommandé" : ""}</span>
+                <span className={`h-4 w-4 rounded border ${on ? "border-ice-700 bg-ice-700" : "border-line"}`} />
+              </div>
+              <div className="mt-1 font-semibold">{a.name}</div>
+              <p className="mt-1 text-sm">{a.does}</p>
+              <p className="mt-2 text-xs text-ice-700">{a.why}</p>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

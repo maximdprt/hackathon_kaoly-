@@ -36,6 +36,33 @@ export const timeline = [
   { time: "19:00", label: "Finale : 3 min de pitch + 2 min de questions" },
 ];
 
+export const jury = [
+  { name: "Yanis Grigy", role: "CEO, Fleuret AI (sponsor)" },
+  { name: "Ludovic Granger", role: "CEO, Leadbay (YC F25)" },
+  { name: "Amaury de Thibault", role: "Fondateur, Stakha" },
+  { name: "Julien Chiboune", role: "Fondateur, JAB" },
+  { name: "Tom Voire", role: "Fondateur, Kaoly" },
+  { name: "Abhinav Singh", role: "Co-organisateur, Kaoly" },
+];
+
+export const contractExamples = [
+  { model: "SaaS récurrent", price: "1 000 €/mois", note: "Tout compris : hébergement, coûts IA, synchro Paris + Lyon, mises à jour." },
+  { model: "Mise en place + support", price: "4 500 € + 300 €/mois", note: "Mise en place sous la limite de 10 k€ du tribunal, petit forfait mensuel." },
+  { model: "Paliers", price: "600 → 1 500 €+/mois", note: "Palier 1 : saisie terrain. Palier 2 : cerveau Paris + Lyon. Palier 3 : opérations autonomes + commission au succès." },
+];
+
+export const contractMust = [
+  "Ce que Brévane reçoit lundi matin",
+  "Notre vrai coût (hébergement + IA) face au prix du contrat",
+  "Pourquoi Marion signe malgré la règle zéro embauche, zéro licenciement",
+];
+
+export const kaolyLayers = [
+  { n: "01", title: "Audit IA et entretiens en 48 h", body: "Séparer les faits des impressions, à partir des vrais exports." },
+  { n: "02", title: "Cerveau vivant de l'entreprise", body: "CRM, compta, mails, appels et règles unifiés, corrigés en direct par les humains." },
+  { n: "03", title: "Des agents à côté des équipes", body: "Des workflows autour du vrai travail du lundi matin, l'humain garde la main." },
+];
+
 export const quotes = [
   { who: "Tom, Kaoly", text: "Let's assume you guys have an AI agency and you need to sell to this company.", meaning: "On est une agence IA qui vend à Brévane." },
   { who: "Tom, Kaoly", text: "In the jury tonight, there will be only CEOs. Your main goal is to do something that they would want to buy.", meaning: "Le jury, ce sont des acheteurs." },
@@ -125,3 +152,64 @@ export const swot = {
   opportunites: ["6,87 Md€ de marché froid / clim / cuisines pro en France (2025)", "Des milliers de PME de services terrain avec le même chaos", "Obligations F-gas qui se durcissent : revenu réglementaire récurrent"],
   menaces: ["Les éditeurs de logiciels terrain (Praxedo…) ajoutent de l'IA", "Les gros acteurs US (Avoca, Probook) arrivent en Europe", "Erreurs de l'IA sur une facture : garder un humain qui valide"],
 };
+
+export const urgent = [
+  { title: "Compléter l'équipe « sentinel »", body: "Elle n'a qu'un membre : Submit reste bloqué tant que vous n'êtes pas deux. Corentin invite Maxim, Maxim accepte." },
+  { title: "Corriger l'email du participant 1", body: "Saisi « eugeniacshool » au lieu de « eugeniaschool »." },
+  { title: "Check-in avant 12:00", body: "Montrer le QR code au staff, ou se check-in sur la page BuilderBase." },
+];
+
+export const builderbaseFields = [
+  { label: "Nom d'équipe", done: true },
+  { label: "Email participant 1", done: true },
+  { label: "Email participant 2", done: true },
+  { label: "Lien de l'app en ligne (UI / démo)", done: false },
+  { label: "Repo GitHub", done: false },
+  { label: "Vidéo de démo ou présentation", done: false },
+  { label: "Nom du projet", done: false },
+  { label: "Description très courte", done: false },
+  { label: "Schéma d'architecture IA", done: false },
+];
+
+export const backendStatus = [
+  { label: "Schéma Postgres `brevane` (tables, index, sécurité RLS)", state: "en cours" },
+  { label: "Nettoyage des 20 fichiers (Paris + Lyon unifiés)", state: "en cours" },
+  { label: "Mails, Teams, appels avec recherche plein texte en français", state: "en cours" },
+  { label: "Chargement dans Supabase", state: "bloqué" },
+];
+
+export const supabaseOptions = [
+  { title: "1. Schéma séparé dans le projet existant", body: "Brévane dans un schéma `brevane` du projet Naboo. Gratuit, immédiat, isolé du CRM.", reco: true },
+  { title: "2. Passer l'organisation en Pro", body: "≈ 25 $/mois pour créer un projet dédié." },
+  { title: "3. Projet sur le compte de Corentin", body: "Un projet gratuit sur un autre compte Supabase." },
+];
+
+export type AgentIdea = { id: string; layer: string; name: string; does: string; why: string; top?: boolean };
+
+export const agentIdeas: AgentIdea[] = [
+  { id: "vocal", layer: "Terrain", name: "Carnet vocal", does: "Vocal WhatsApp du technicien → compte rendu, machine, pièces, garantie, devis à faire, fluide.", why: "Lyon oublie 10,5 % des factures ; 46 % des bons sans ID machine.", top: true },
+  { id: "diag", layer: "Terrain", name: "Copilote diagnostic", does: "Le junior décrit la panne à voix haute ; réponse tirée des 54 000 interventions passées.", why: "« Tout est dans la tête des anciens » ; 3 appels/semaine aux seniors.", top: true },
+  { id: "plaque", layer: "Terrain", name: "Photo de plaque", does: "Photo de la plaque → machine, contrat, garantie, charge de fluide retrouvés.", why: "Parc incomplet, surtout à Lyon." },
+  { id: "cerveau", layer: "Cerveau", name: "Cerveau Brévane", does: "Un seul client, une seule machine, un seul contrat entre Paris et Lyon. « Sous contrat ? » en 1 s.", why: "1 à 2 min × 40 appels/jour par conseiller ; doublons Paris/Lyon.", top: true },
+  { id: "contradictions", layer: "Cerveau", name: "Chasseur de contradictions", does: "Confronte ce que disent les équipes aux données.", why: "8 écarts déjà trouvés ; demande n°1 de la PDG." },
+  { id: "facturation", layer: "Agents", name: "Agent facturation", does: "Facture brouillon le jour même, couverture du contrat vérifiée.", why: "124 k€ non facturés + 48 k€ de litiges/an.", top: true },
+  { id: "garanties", layer: "Agents", name: "Agent garanties", does: "Repère la pièce sous garantie, pré-remplit la réclamation, surveille les 60 jours.", why: "71 % des garanties ratées.", top: true },
+  { id: "renouv", layer: "Agents", name: "Agent renouvellement", does: "Proposition 60 j avant l'échéance ; relance des 177 clients partis qui appellent encore.", why: "144 k€/an perdus.", top: true },
+  { id: "recouvrement", layer: "Agents", name: "Agent recouvrement", does: "Relances graduées, y compris les petites factures jamais relancées.", why: "1,95 M€ en retard, dont 467 k€ en factures < 500 €.", top: true },
+  { id: "eta", layer: "Agents", name: "Agent « il arrive quand ? »", does: "Prévient le client par SMS/WhatsApp de l'heure d'arrivée.", why: "19 à 38 % des appels ; 32 % perdus le lundi matin.", top: true },
+  { id: "standard", layer: "Agents", name: "Standard vocal", does: "Décroche, identifie le client et son contrat, crée l'intervention P1/P2/P3.", why: "Remplace les 2 postes refusés par le tribunal." },
+  { id: "kit", layer: "Agents", name: "Agent kit camion", does: "Recalcule le stock de chaque camion selon les pièces qui causent des retours.", why: "94 % des pièces manquantes absentes du kit de 2019 ; ≈ 5 600 retours/an.", top: true },
+  { id: "devis", layer: "Agents", name: "Agent devis express", does: "La note du technicien devient un devis de remplacement.", why: "D'une semaine à le jour même." },
+  { id: "dispatch", layer: "Agents", name: "Agent planification", does: "Affecte les P1 selon distance, marque maîtrisée, pièces dans le camion.", why: "Aujourd'hui « à l'œil », sans règle écrite." },
+  { id: "fgas", layer: "Revenus", name: "Agent F-gas", does: "Propose et planifie le contrôle d'étanchéité obligatoire.", why: "3 481 machines concernées ; 549 k€/an.", top: true },
+  { id: "canicule", layer: "Revenus", name: "Agent canicule", does: "Météo → pannes probables → préventif et stock avant la vague de chaleur.", why: "Été 2026 : préventif sacrifié, 3 clients Confort menacent de partir." },
+  { id: "conversion", layer: "Revenus", name: "Agent conversion", does: "Offre « vous avez payé X, le contrat coûte Y » aux clients à pannes répétées.", why: "1 932 clients avec ≥ 3 pannes/an sans contrat." },
+  { id: "brief", layer: "PDG", name: "Brief du lundi de Marion", does: "€ récupérés par les agents, décisions qui attendent son accord.", why: "Elle garde la main ; parle au tribunal.", top: true },
+];
+
+export const demoLoop = [
+  { step: "1", title: "Le technicien parle", body: "Vocal WhatsApp en français à la fin de l'intervention." },
+  { step: "2", title: "Le cerveau retrouve tout", body: "Client, machine, contrat, garantie, Paris ou Lyon." },
+  { step: "3", title: "Quatre agents agissent", body: "Facture, réclamation de garantie, devis, offre F-gas ou renouvellement." },
+  { step: "4", title: "Marion valide", body: "Son brief du lundi : les euros récupérés, ses décisions en attente." },
+];

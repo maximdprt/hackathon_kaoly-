@@ -1,11 +1,14 @@
-import { claims, company, deliverables, leaks, quotes, scoring, swot, timeline, traps } from "@/lib/content";
-import { Countdown, IdeaBoard, Notes, OfferCalculator, PitchTimer, RaiseBlock } from "./tools";
+import { agentIdeas, backendStatus, builderbaseFields, demoLoop, supabaseOptions, urgent, claims, company, contractExamples, contractMust, deliverables, jury, kaolyLayers, leaks, quotes, scoring, swot, timeline, traps } from "@/lib/content";
+import { AgentPicker, Countdown, IdeaBoard, Notes, OfferCalculator, PitchTimer, RaiseBlock } from "./tools";
 
 const nav = [
+  ["urgent", "Urgent"],
   ["regles", "Règles"],
-  ["jury", "Le jury a dit"],
+  ["jury", "Jury"],
   ["chiffres", "Les chiffres"],
   ["pistes", "Pistes"],
+  ["agents", "Agents"],
+  ["backend", "Backend"],
   ["pitch", "Pitch 3 min"],
   ["swot", "SWOT"],
   ["offre", "L'offre"],
@@ -70,6 +73,25 @@ export default function Page() {
           </dl>
         </div>
 
+        <Section id="urgent" title="À faire tout de suite sur BuilderBase" intro="Vu sur le tableau de bord de l'équipe à 11:00.">
+          <div className="grid gap-4 md:grid-cols-3">
+            {urgent.map((u) => (
+              <div key={u.title} className="rounded-lg border border-red-300 bg-red-50 p-4">
+                <div className="font-semibold text-red-900">{u.title}</div>
+                <p className="mt-1 text-sm text-red-900">{u.body}</p>
+              </div>
+            ))}
+          </div>
+          <h3 className="mt-8 font-semibold">Les 9 champs de la soumission ({builderbaseFields.filter((f) => f.done).length}/9 faits)</h3>
+          <ul className="mt-3 grid gap-2 text-sm md:grid-cols-3">
+            {builderbaseFields.map((f) => (
+              <li key={f.label} className={`rounded border px-3 py-2 ${f.done ? "border-emerald-300 bg-emerald-50 text-emerald-900" : "border-line bg-white"}`}>
+                {f.done ? "✓" : "○"} {f.label}
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         <Section id="regles" title="Les règles du jeu" intro="Ce qui rapporte des points, ce qu'il faut rendre, ce qui élimine.">
           <div className="grid gap-8 md:grid-cols-2">
             <div className="space-y-4">
@@ -115,7 +137,24 @@ export default function Page() {
           </ol>
         </Section>
 
-        <Section id="jury" title="Ce que le jury a dit au kickoff" intro="Citations exactes de la transcription. Chacune est une consigne déguisée.">
+        <Section id="jury" title="Le jury et ce qu'il a dit" intro="Six juges, presque tous fondateurs. Citations exactes du kickoff : chacune est une consigne déguisée.">
+          <div className="mb-6 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-6">
+            {jury.map((j) => (
+              <div key={j.name} className="bg-white p-4">
+                <div className="font-semibold">{j.name}</div>
+                <div className="mt-1 text-xs text-muted">{j.role}</div>
+              </div>
+            ))}
+          </div>
+          <div className="mb-6 grid gap-4 md:grid-cols-3">
+            {kaolyLayers.map((l) => (
+              <div key={l.n} className="rounded-lg border border-line bg-white p-4">
+                <div className="tabular text-xs text-ice-700">Kaoly · couche {l.n}</div>
+                <div className="mt-1 font-semibold">{l.title}</div>
+                <p className="mt-1 text-sm text-muted">{l.body}</p>
+              </div>
+            ))}
+          </div>
           <div className="grid gap-4 md:grid-cols-2">
             {quotes.map((q) => (
               <figure key={q.text} className="rounded-lg border border-line bg-white p-5">
@@ -183,6 +222,50 @@ export default function Page() {
           </div>
         </Section>
 
+        <Section id="agents" title="Les agents possibles" intro={`${agentIdeas.length} idées, chacune appuyée sur un chiffre des données. Clique pour retenir ; le choix reste dans ce navigateur.`}>
+          <div className="mb-6 rounded-lg border border-ice-700 bg-ice-50 p-5">
+            <div className="font-semibold">La démo recommandée : une seule boucle, sur les vraies données</div>
+            <ol className="mt-3 grid gap-3 md:grid-cols-4">
+              {demoLoop.map((d) => (
+                <li key={d.step} className="rounded border border-line bg-white p-3">
+                  <div className="tabular text-xs text-ice-700">Étape {d.step}</div>
+                  <div className="font-semibold">{d.title}</div>
+                  <p className="mt-1 text-sm text-muted">{d.body}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-3 text-sm">Elle couvre les trois couches de Kaoly (saisie terrain, cerveau, agents) en 60 secondes.</p>
+          </div>
+          <AgentPicker />
+        </Section>
+
+        <Section id="backend" title="Backend Supabase" intro="Deux agents écrivent le schéma, le nettoyage et le chargement. Le chargement attend une décision.">
+          <ul className="grid gap-2 text-sm md:grid-cols-2">
+            {backendStatus.map((b) => (
+              <li key={b.label} className="flex items-center justify-between gap-3 rounded border border-line bg-white px-3 py-2">
+                <span>{b.label}</span>
+                <span className={`rounded px-2 py-0.5 text-xs ${b.state === "bloqué" ? "bg-red-50 text-red-800" : b.state === "fait" ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>{b.state}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm">
+            <span className="font-semibold">Pourquoi c'est bloqué :</span> l'organisation Supabase a atteint sa limite de projets gratuits. Le seul projet existant contient le CRM Naboo.
+          </p>
+          <div className="mt-3 grid gap-4 md:grid-cols-3">
+            {supabaseOptions.map((o) => (
+              <div key={o.title} className={`rounded-lg border p-4 ${o.reco ? "border-ice-700 bg-ice-50" : "border-line bg-white"}`}>
+                <div className="font-semibold">{o.title}</div>
+                <p className="mt-1 text-sm">{o.body}</p>
+                {o.reco && <div className="mt-2 text-xs font-medium text-ice-700">Recommandé pour aujourd'hui</div>}
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 rounded border border-line bg-white p-3 text-sm">
+            Pour charger les données : mettre soi-même la chaîne de connexion Postgres dans <code>backend/.env</code> (<code>DATABASE_URL=…</code>, Supabase → Connect →
+            Session pooler). Ne pas la coller dans le chat ; le fichier est exclu de Git.
+          </p>
+        </Section>
+
         <Section id="pitch" title="Le pitch de 3 minutes" intro="Démo d'abord, puis la valeur, le SWOT, le modèle, l'offre et la levée. Lance le chrono pour répéter.">
           <PitchTimer />
         </Section>
@@ -214,6 +297,23 @@ export default function Page() {
           title="L'offre à la PDG et la levée"
           intro="Le jury veut un contrat chiffré et justifié. Joue avec les curseurs jusqu'à une offre qu'on sait défendre en Q&R."
         >
+          <div className="mb-8 grid gap-4 md:grid-cols-3">
+            {contractExamples.map((c) => (
+              <div key={c.model} className="rounded-lg border border-line bg-white p-4">
+                <div className="text-xs text-muted">Exemple des organisateurs · {c.model}</div>
+                <div className="tabular mt-1 text-xl font-semibold">{c.price}</div>
+                <p className="mt-1 text-sm text-muted">{c.note}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mb-8 rounded-lg border border-ice-700 bg-ice-50 p-5 text-sm">
+            <div className="font-semibold">La slide contrat (≈ 20 s, non notée à part) doit dire :</div>
+            <ol className="mt-2 list-decimal space-y-1 pl-5">
+              {contractMust.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ol>
+          </div>
           <OfferCalculator />
           <h3 className="mt-10 font-semibold">Ce qu'on demande aux investisseurs</h3>
           <div className="mt-3">
