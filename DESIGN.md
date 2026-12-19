@@ -1,6 +1,6 @@
 # DESIGN.md — Sentinel (Brévane)
 
-> Charte de design de tout le front (`web/`). **Seule référence à jour** (19/12/2026, après la passe animations, la palette adoucie et la revue de tous les composants) : `docs/spec/03-design-system.md`, `docs/spec/09-design-pass.md` et `docs/design-research.md` sont des documents de travail antérieurs.
+> Charte de design de tout le front (`web/`). **Seule référence à jour** (19/12/2026, après la passe animations, la palette « Atelier froid » du pivot application et la revue de tous les composants) : `docs/spec/03-design-system.md`, `docs/spec/09-design-pass.md` et `docs/design-research.md` sont des documents de travail antérieurs.
 > Le produit s'appelle **Sentinel** ; le client est **Brévane Froid & Cuisine** (Paris + Lyon).
 > Jetons dans `web/app/globals.css` (`:root` et `@theme`), logo dans `web/components/Logo.tsx`.
 > **Logo retenu : version 2 « infini allongé »** (`web/public/illustrations/logo2.jpeg`), vectorisé dans `web/components/logo-sprite.ts` ; comparaison des trois versions sur `/logos`.
@@ -17,8 +17,9 @@ et des techniciens terrain qui utilisent peu l'ordinateur.
 
 Respecte strictement DESIGN.md :
 - Calme, épuré, beaucoup d'espace, une seule info forte par écran.
-- Fond gris bleuté doux, cartes blanc cassé : jamais de blanc pur (il fatigue les yeux).
-- Palette du logo : bleu nuit (existant / humain) → cyan (IA).
+- Fond gris neutre, cartes blanc cassé : jamais de blanc pur. Texte de l'app à 7:1 minimum (lu en plein soleil).
+- Palette « Atelier froid » : nuit (marque, logo) · cobalt (la seule action à faire) · cyan (IA) ·
+  rouge / vert / ambre (perte / gain / attente, toujours avec un libellé).
   RÈGLE ABSOLUE : le cyan est réservé à ce que l'IA a fait ou fait.
 - Chaque animation signifie quelque chose. Aucune animation décorative.
 - 100 % français, vocabulaire métier (bon d'intervention, devis, facture, F-gas, chambre froide).
@@ -54,63 +55,79 @@ recherche Ctrl+K.
 
 ## 2. Couleurs
 
+**Palette « Atelier froid »** (19/12, après le pivot application). Le fondateur n'aimait pas l'ancien gris bleuté ardoise. La nouvelle palette garde le logo (nuit → cyan) et ajoute une vraie couleur d'action. Elle vise le terrain : un technicien frigoriste qui lit son téléphone dehors, en plein soleil. Références : outils de chantier (Hilti, Milwaukee) pour la franchise des couleurs, Linear et Stripe pour la sobriété des neutres. Comparaison des trois palettes candidates : `/palette` (page temporaire).
+
+**Rôles** : une marque (nuit), une action (cobalt), une IA (cyan), trois sens (perte rouge, gain vert, attente ambre). Rien d'autre n'a de teinte.
+
 **Textes et traits**
 
-| Jeton CSS | Valeur | Usage |
-|---|---|---|
-| `--ink` | `#0F172A` | Texte principal, titres, boutons principaux, élément actif du menu |
-| `--ink-2` | `#1E293B` | Survol des boutons principaux |
-| `--ink-3` | `#334155` | Texte de détail sous un titre (cartes d'agent, fiches) |
-| `--slate` (= `--accent`) | `#3B5470` | Liens, icônes, textes secondaires forts |
-| `--muted` | `#56657A` | Libellés, métadonnées |
-| `--faint` | `#94A3B8` | Icônes inactives, traits de schéma, série neutre des graphiques (jamais pour du texte) |
-| `--line` | `#CDD5DF` | Bordures, séparateurs |
-| `--line-soft` | `#D9DFE6` | Séparateurs internes (lignes de tableau, listes) |
-| `--accent-line` | `#BBC5D2` | Bordure au survol, contour des éléments en pointillés |
+| Jeton CSS | Valeur | Usage | Contraste sur carte / fond |
+|---|---|---|---|
+| `--ink` | `#0B1220` | Texte principal, titres | 17,6 / 15,8 |
+| `--ink-2` | `#1C2533` | Texte de navigation, survol sombre | — |
+| `--ink-3` | `#2E3846` | Texte de détail sous un titre | 11,2 |
+| `--slate` (= `--accent`) | `#333E4C` | Icônes, boutons secondaires, libellés forts | 10,2 / 9,2 |
+| `--muted` | `#414B58` | Libellés, métadonnées (AAA aussi) | 8,3 / 7,5 |
+| `--faint` | `#8A94A2` | Icônes inactives, traits de schéma (jamais de texte) | 2,9 |
+| `--line` | `#CBD2DA` | Bordures, séparateurs | 1,4 |
+| `--line-soft` | `#DCE1E6` | Séparateurs internes | — |
+| `--accent-line` | `#B3BDC8` | Bordure au survol | — |
 
-**Fonds** (gris bleuté doux : le blanc pur fatiguait les yeux ; du plus sombre au plus clair)
-
-| Jeton CSS | Valeur | Usage |
-|---|---|---|
-| `--sunken` | `#DCE2E9` | Contrôles segmentés, élément actif, pastilles neutres |
-| `--bg` | `#E0E5EB` | Fond de page |
-| `--accent-soft` | `#DFE5EC` | Survol des boutons secondaires, bandeaux d'information |
-| `--subtle` | `#E7EBF0` | Survol des lignes de tableau, carte ignorée, bas des bandeaux |
-| `--surface` | `#EDF0F4` | Cartes, panneaux, barre latérale et barre du haut (le plus clair de l'écran) |
-
-**IA (cyan)**
+**Fonds** (gris neutre à peine froid, jamais de blanc pur ; du plus sombre au plus clair)
 
 | Jeton CSS | Valeur | Usage |
 |---|---|---|
-| `--ai` | `#06B6D4` | **IA uniquement** : remplissages, traits, points, bouton IA |
-| `--ai-light` | `#22D3EE` | Reflets, halo, survol du bouton IA |
-| `--ai-tint` | `#DDF3F7` | Fond des éléments remplis par l'IA |
-| `--ai-line` | `#9EE3EF` | Bordure des éléments remplis par l'IA |
-| `--ai-ink` | `#0E7490` | **Texte** cyan (le `#06B6D4` est illisible en petit) |
+| `--sunken` | `#E2E6EA` | Contrôles segmentés, élément actif, pastilles neutres, fond des barres |
+| `--bg` | `#E9ECEF` | Fond de page |
+| `--accent-soft` | `#E7EBEF` | Survol des boutons secondaires et des lignes cliquables |
+| `--subtle` | `#F0F2F4` | Survol des lignes de tableau, en-têtes de tableau |
+| `--surface` | `#F7F8F9` | Cartes, panneaux, barres (le plus clair de l'écran) |
 
-**États** (texte, fond, contour)
+**Marque et action**
 
-| Sens | Texte | Fond (`*-soft`) | Contour (`*-line`) | Usage |
+| Jeton CSS | Valeur | Usage |
+|---|---|---|
+| `--brand` | `#0F172A` | Nuit du logo : élément choisi (`.chosen`), cadre du téléphone, barre d'élément actif |
+| `--action` | `#1645C2` | Cobalt : **la** chose à faire. Bouton `.primary`, liens, anneau de focus. Blanc dessus 7,9:1 ; sur carte 7,4:1 |
+| `--action-2` | `#1238A3` | Survol de `.primary` |
+| `--action-soft` / `--action-line` | `#E4EAFA` / `#B5C4F0` | Fond et contour d'un élément d'action sélectionné |
+| `--on-action` | `#FFFFFF` | Texte et icône sur `--action` ou `--brand` |
+
+Un écran a **un seul** bouton cobalt plein. Les autres boutons restent neutres (carte + contour).
+
+**IA (cyan du logo)**
+
+| Jeton CSS | Valeur | Usage |
+|---|---|---|
+| `--ai` | `#06B6D4` | **IA uniquement** : remplissages, traits, points, bouton IA (texte `--ink` dessus : 7,7:1) |
+| `--ai-light` | `#22D3EE` | Reflets, survol du bouton IA |
+| `--ai-tint` | `#DCF2F6` | Fond des éléments remplis par l'IA |
+| `--ai-line` | `#94DCE8` | Bordure des éléments remplis par l'IA |
+| `--ai-ink` | `#07505F` | **Texte** IA (7,8:1 sur `--ai-tint`, 8,5:1 sur carte) |
+
+**Sens** (texte, fond, contour). Toujours accompagnés d'un libellé ou d'une icône, jamais la couleur seule (le rouge et l'ambre foncés se rapprochent pour un daltonien).
+
+| Sens | Texte | Fond (`*-soft`) | Contour (`*-line`) | Contraste texte sur carte / sur son fond |
 |---|---|---|---|---|
-| Gain | `--gain` `#137034` | `#E1F1E6` | `#B3DBC4` | Euros gagnés ou récupérés, « Validé » |
-| Perte | `--loss` `#C81E1E` | `#F6E3E3` | `#EBC3C0` | Pertes, impayés, retards, alertes critiques |
-| À valider | `--pending` `#B54708` | `#F5EBD3` | `#EBD3A3` | Statut « À valider » uniquement |
+| Gain | `--gain` `#0A5A2A` | `#E2F1E7` | `#ADD5BB` | 7,9 / 7,2 |
+| Perte | `--loss` `#A11B1B` | `#F8E6E4` | `#E6BCB6` | 7,4 / 6,5 |
+| Attente (« À valider ») | `--pending` `#7A4600` | `#F8EDD8` | `#E5CD9C` | 7,3 / 6,7 |
 
-**Contrastes vérifiés** (WCAG, petit texte ≥ 4,5:1) : `--ink` sur `--surface` 15,6 ; `--slate` 6,8 ; `--muted` 5,2 sur `--surface` et 4,7 sur `--bg` ; `--ai-ink` sur `--ai-tint` 4,7 ; `--pending` sur son fond 4,6 ; `--loss` 4,5 à 5,0 et `--gain` 4,9 à 5,4 selon le fond. Le rouge et le vert ont été foncés (depuis `#DC2626` et `#15803D`) quand le fond a été assombri.
+**Ombres** : teinte nuit `rgb(11 18 32 / …)` partout (plus de noir pur ni d'ardoise). L'anneau de focus des champs est cobalt `rgb(22 69 194 / .18)`.
 
-**Historique de la palette** : fond `#FAFAFA` et cartes `#FFFFFF` au départ, puis `#E8ECF1` / `#F5F7F9`, puis `#E0E5EB` / `#EDF0F4` (actuel), à la demande de l'équipe : moins de luminance, mêmes écarts entre fond, cartes et bordures. Les fonds teintés (IA, états) ont été assourdis en même temps, sinon ils ressortaient comme des taches claires. L'ancien bleu `#1f5f99` des premières specs n'existe plus nulle part. Pour régler la luminosité, ne toucher qu'aux jetons de `:root` et à leurs doublons du `@theme` (`--color-surface`, `--color-subtle`, `--color-line`, `--color-ai-tint`, `--color-gain`, `--color-loss`), puis à `themeColor` dans `app/layout.tsx` et `app/m/layout.tsx`.
+**Contrastes** : calculés (WCAG 2.1) par script ; tout texte de l'app passe 7:1 (AAA) sauf le texte des sens sur leur propre fond pâle (6,5 à 7,2, AA large). Validateur dataviz : les trois sens ne forment pas une palette catégorielle (rouge et ambre à ΔE 3 en deutéranopie), d'où la règle du libellé obligatoire ; dans un graphique, ne jamais mettre attente et perte côte à côte sans étiquette.
 
-**Dégradé de marque** (`--brand-gradient`) : `linear-gradient(90deg, #0F172A 0%, #3B5470 45%, #06B6D4 100%)`. Seulement sur le logo et la barre de chargement. Jamais en fond.
+**Dégradé de marque** (`--brand-gradient`) : inchangé, `#0F172A → #3B5470 → #06B6D4`, les couleurs du logo. Seulement sur le logo et la barre de chargement. Jamais en fond.
+
+**Historique** : `#FAFAFA` / `#FFFFFF` au départ, puis gris bleuté ardoise (`#E0E5EB` / `#EDF0F4`, accent `#3B5470`, boutons principaux en nuit), puis « Atelier froid » (19/12, pivot app) : neutres moins bleus et plus clairs pour la lecture au soleil, textes foncés jusqu'au AAA, cobalt pour l'action. Palettes écartées sur `/palette` : « Chantier » (jaune haute visibilité, illisible comme texte, trop proche de l'ambre d'attente) et « Signal » (rouge outillage, confondu avec la perte, blanc sur rouge 5,9:1). Pour régler la luminosité, ne toucher qu'aux jetons de `:root` et à leurs doublons du `@theme`, puis à `themeColor` dans `app/layout.tsx` (`#E9ECEF`) et `app/m/layout.tsx` (`#F7F8F9`).
 
 **Règles**
-- Thème **clair** uniquement (projection devant le jury), mais **jamais de blanc pur** en fond : `bg-white`, `background:white` et `#fff` sont réservés au texte posé sur un bouton sombre, aux points du logo et à l'impression.
-- Toute couleur passe par un jeton. Exceptions assumées : le cadre sombre du téléphone (`phone.module.css`), les notes du présentateur du pitch (fond nuit), l'orange `#f79009` de la tranche d'impayés 61-90 j, les couleurs du logo (`Logo.tsx`, `logo-sprite.ts`).
+- Thème **clair** uniquement, **jamais de blanc pur** en fond : `#fff` est réservé au texte posé sur un bouton sombre, aux points du logo et à l'impression.
+- Toute couleur passe par un jeton. Exceptions assumées : le cadre sombre du téléphone (`phone.module.css`), les notes du présentateur du pitch (fond nuit), l'orange `#f79009` de la tranche d'impayés 61-90 j, les couleurs du logo (`Logo.tsx`, `logo-sprite.ts`), la page temporaire `/palette`.
 - Le cyan n'apparaît **que** sur ce que produit l'IA : icône d'agent, nom d'agent précédé de ✦, brouillon rédigé, bon rempli, garantie détectée, bouton « Lancer une analyse », bouton « Préparer mon bon », micro, logo qui pulse, éléments nouveaux arrivés dans la démo, série « en attente » du graphique *Potentiel par agent*.
-- Les actions humaines sont en nuit : Valider, Rechercher, Ouvrir les relances, Valider le bon.
-- Le vert et le rouge ne servent qu'aux montants et aux alertes.
+- Les actions humaines sont en **cobalt** (`--action`) : Valider, Démarrer le bon, Envoyer au bureau, Y aller. L'état « choisi » (segments, jour sélectionné) est en nuit (`--brand`).
+- Le vert et le rouge ne servent qu'aux montants et aux alertes, l'ambre qu'à l'attente.
 - Paris = boucle gauche (nuit), Lyon = boucle droite (cyan), **seulement** dans le logo et le filtre de site. Les graphiques n'ont pas de code couleur par ville.
-
----
 
 ## 3. Typographie
 
