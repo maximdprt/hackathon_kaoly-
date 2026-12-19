@@ -253,3 +253,89 @@ export const demoLoop = [
   { step: "3", title: "Quatre agents agissent", body: "Facture, réclamation de garantie, devis, offre F-gas ou renouvellement." },
   { step: "4", title: "Marion valide", body: "Son brief du lundi : les euros récupérés, ses décisions en attente." },
 ];
+
+export const productPrinciple =
+  "Aucun poste remplacé : chaque agent prépare le travail, un humain de Brévane valide d'un clic. On ne licencie personne, on rend à chacun les heures perdues en ressaisie, en recherche et en relances.";
+
+export const modules = [
+  {
+    n: "1",
+    name: "Le bon d'intervention qui se remplit tout seul",
+    input: "Le technicien envoie un vocal, un texte ou une photo (WhatsApp ou page web), dans son camion, en français.",
+    does: [
+      "Compte rendu structuré : client, machine, panne, temps passé",
+      "Pièces utilisées, sorties du stock du camion",
+      "Garantie fabricant repérée (date de mise en service + marque)",
+      "Facture brouillon le jour même, contrat vérifié (pas de facture à tort)",
+      "Demande de devis si l'appareil est à remplacer",
+      "Ligne du registre des fluides si gaz manipulé",
+    ],
+    helps: "62 techniciens ; l'assistante de Lyon qui ressaisit les bons le vendredi ; l'assistante facturation",
+    proof: "Lyon oublie 10,5 % des facturations (≈ 102 k€/an) ; 46 % des bons de Lyon sans ID machine",
+  },
+  {
+    n: "2",
+    name: "Le chasseur de cash",
+    input: "Tourne chaque nuit sur toute la base : interventions, factures, contrats, parc, mails.",
+    does: [
+      "Repère chaque euro qui fuit et en fait une action prête à valider",
+      "Facture oubliée → facture brouillon",
+      "Pièce sous garantie → réclamation pré-remplie avant les 60 jours",
+      "Facture en retard → relance graduée (mail, puis appel suggéré)",
+      "Contrat qui arrive à échéance → proposition de renouvellement",
+      "Tableau « récupéré cette semaine » pour Marion et la DAF",
+    ],
+    helps: "La seule chargée de recouvrement pour 2 sites ; l'acheteuse garanties ; le gestionnaire des contrats ; la DAF",
+    proof: "1,95 M€ en retard ; 71 % des garanties ratées ; 49 % des contrats seulement renouvelés",
+  },
+  {
+    n: "3",
+    name: "Le radar clients",
+    input: "Un score par client, recalculé chaque jour, avec des critères écrits et réglables.",
+    does: [
+      "Alerte quand un client franchit un seuil (ex. 3e panne sans contrat)",
+      "Offre générée et chiffrée : « vous avez payé X, le contrat coûte Y »",
+      "Obligations F-gas : contrôle annuel proposé aux clients concernés",
+      "Clients à risque de départ repérés avant qu'ils partent",
+      "Le commercial reçoit sa liste du lundi, triée par € potentiels",
+    ],
+    helps: "Les 9 commerciaux terrain ; la responsable QHSE ; le service client",
+    proof: "1 932 clients à ≥ 3 pannes/an sans contrat ; 3 481 machines soumises au contrôle F-gas jamais proposé",
+  },
+];
+
+export const scoringCriteria = [
+  { criterion: "Pannes hors contrat sur 12 mois", rule: "≥ 3 → « à convertir »", why: "Il paie déjà plus que le contrat Essentiel" },
+  { criterion: "Machines soumises au contrôle F-gas sans contrôle", rule: "≥ 1 → « obligation »", why: "Obligation légale pour le client, vente facile" },
+  { criterion: "Contrat qui expire bientôt", rule: "< 60 jours → « à renouveler »", why: "Renouvellement exprès : sans proposition, le contrat meurt" },
+  { criterion: "Ancien client sous contrat qui appelle encore", rule: "contrat expiré + panne → « à reconquérir »", why: "177 clients dans ce cas" },
+  { criterion: "Âge du parc", rule: "machines > 10 ans + pannes → « à remplacer »", why: "Devis de remplacement" },
+  { criterion: "Retard de paiement", rule: "> 60 jours → « à relancer », baisse le score commercial", why: "Ne pas vendre plus à qui ne paie pas" },
+  { criterion: "Chiffre d'affaires 12 mois", rule: "pondère la priorité", why: "Commencer par les plus gros enjeux" },
+];
+
+export const fgasExplainer = {
+  what: "Le règlement européen sur les gaz fluorés oblige l'exploitant d'une machine frigorifique (le restaurant, pas Brévane) à faire contrôler les fuites régulièrement.",
+  rule: "Charge en kg × pouvoir de réchauffement du gaz ÷ 1 000 = tonnes équivalent CO2. ≥ 5 t : contrôle tous les 12 mois. ≥ 50 t : tous les 6 mois.",
+  example: "Une chambre froide avec 10 kg de R404A : 10 × 3 922 ÷ 1 000 = 39 t → contrôle annuel obligatoire.",
+  gap: "Brévane fait ces contrôles pour ses clients sous contrat, mais ne les propose jamais aux autres. 3 481 machines hors contrat sont concernées, à 135-145 € le contrôle : ≈ 549 k€/an.",
+  pitch: "Pour le client, ce n'est pas une vente : c'est se mettre en règle avant un contrôle de la DREAL.",
+};
+
+export const voiceAgent = {
+  verdict: "Pas pour aujourd'hui : l'agent « il arrive quand ? » par SMS supprime une partie des appels au lieu d'y répondre, pour bien moins cher.",
+  needs: [
+    "Brancher la téléphonie existante (Aircall) ou un numéro dédié",
+    "Voix française naturelle, en temps réel (reconnaissance vocale + modèle + synthèse vocale)",
+    "Lire le cerveau : client, contrat, planning, heure d'arrivée (Paris l'a via l'appli terrain, pas Lyon)",
+    "Créer l'intervention avec la bonne priorité P1/P2/P3",
+    "Passer la main à un humain dès qu'un P1 ou un client énervé est détecté",
+    "Dire au client qu'il parle à une IA (transparence, AI Act) ; enregistrement d'appel = information RGPD",
+  ],
+  costs: [
+    "Volume Brévane : ≈ 46 500 appels/an",
+    "Coût IA estimé : quelques centimes à ~0,15 € la minute selon la pile vocale, soit de l'ordre de 5 à 20 k€/an (estimation à vérifier)",
+    "Pour Brévane : facturé par appel traité ou au forfait mensuel, à comparer aux 2 postes refusés par le tribunal",
+  ],
+  risks: ["Latence et compréhension au téléphone", "Un client dont le congélateur est en panne à 7 h ne pardonne pas une erreur", "Marché déjà très financé aux USA (Avoca, Elyos AI)"],
+};

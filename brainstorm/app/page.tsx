@@ -1,8 +1,9 @@
-import { teamIdeas, agentIdeas, backendStatus, builderbaseFields, demoLoop, supabaseOptions, urgent, claims, company, contractExamples, contractMust, deliverables, jury, kaolyLayers, leaks, quotes, scoring, swot, timeline, traps } from "@/lib/content";
+import { fgasExplainer, modules, productPrinciple, scoringCriteria, voiceAgent, teamIdeas, agentIdeas, backendStatus, builderbaseFields, demoLoop, supabaseOptions, urgent, claims, company, contractExamples, contractMust, deliverables, jury, kaolyLayers, leaks, quotes, scoring, swot, timeline, traps } from "@/lib/content";
 import { AgentPicker, Countdown, IdeaBoard, Notes, OfferCalculator, PitchTimer, RaiseBlock } from "./tools";
 
 const nav = [
   ["urgent", "Urgent"],
+  ["produit", "Produit"],
   ["regles", "Règles"],
   ["jury", "Jury"],
   ["chiffres", "Les chiffres"],
@@ -90,6 +91,73 @@ export default function Page() {
               </li>
             ))}
           </ul>
+        </Section>
+
+        <Section id="produit" title="Le produit : 3 modules, zéro poste remplacé" intro="Ce qu'on a décidé ensemble (A + le chasseur de cash + un radar clients). Le SAV vocal est mis de côté.">
+          <div className="rounded-lg border border-ink bg-white p-4 text-[15px] font-medium">{productPrinciple}</div>
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            {modules.map((m) => (
+              <article key={m.n} className="flex flex-col rounded-lg border border-line bg-white p-5">
+                <div className="tabular text-xs text-ice-700">Module {m.n}</div>
+                <h3 className="mt-1 text-lg font-semibold">{m.name}</h3>
+                <p className="mt-2 text-sm text-muted">{m.input}</p>
+                <ul className="mt-3 space-y-1 text-sm">
+                  {m.does.map((d) => (
+                    <li key={d}>→ {d}</li>
+                  ))}
+                </ul>
+                <div className="mt-4 border-t border-line pt-3 text-sm">
+                  <div><span className="font-medium">Aide :</span> {m.helps}</div>
+                  <div className="mt-1 text-ice-700"><span className="font-medium">Preuve :</span> {m.proof}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <h3 className="mt-10 text-lg font-semibold">Le score client du radar (proposition, réglable sans code)</h3>
+          <div className="mt-3 overflow-x-auto rounded-lg border border-line bg-white">
+            <table className="w-full text-sm">
+              <thead className="bg-ice-50 text-left">
+                <tr>
+                  <th className="p-3 font-medium">Critère</th>
+                  <th className="p-3 font-medium">Règle → étiquette</th>
+                  <th className="p-3 font-medium">Pourquoi</th>
+                </tr>
+              </thead>
+              <tbody>
+                {scoringCriteria.map((c) => (
+                  <tr key={c.criterion} className="border-t border-line">
+                    <td className="p-3 font-medium">{c.criterion}</td>
+                    <td className="p-3">{c.rule}</td>
+                    <td className="p-3 text-muted">{c.why}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <div className="rounded-lg border border-line bg-white p-5">
+              <h3 className="text-lg font-semibold">La conformité F-gas, expliquée simplement</h3>
+              <dl className="mt-3 space-y-3 text-sm">
+                <div><dt className="font-medium">C'est quoi</dt><dd className="text-muted">{fgasExplainer.what}</dd></div>
+                <div><dt className="font-medium">La règle</dt><dd className="text-muted">{fgasExplainer.rule}</dd></div>
+                <div><dt className="font-medium">Exemple</dt><dd className="text-muted">{fgasExplainer.example}</dd></div>
+                <div><dt className="font-medium">Ce que Brévane rate</dt><dd className="text-muted">{fgasExplainer.gap}</dd></div>
+                <div><dt className="font-medium">Comment le vendre</dt><dd className="text-ice-700">{fgasExplainer.pitch}</dd></div>
+              </dl>
+            </div>
+            <div className="rounded-lg border border-line bg-white p-5">
+              <h3 className="text-lg font-semibold">Si on faisait le SAV vocal par IA</h3>
+              <p className="mt-2 rounded bg-amber-50 p-3 text-sm text-amber-900">{voiceAgent.verdict}</p>
+              <div className="mt-3 text-sm font-medium">Ce que ça demande</div>
+              <ul className="mt-1 space-y-1 text-sm text-muted">{voiceAgent.needs.map((n) => <li key={n}>• {n}</li>)}</ul>
+              <div className="mt-3 text-sm font-medium">Ce que ça coûte</div>
+              <ul className="mt-1 space-y-1 text-sm text-muted">{voiceAgent.costs.map((n) => <li key={n}>• {n}</li>)}</ul>
+              <div className="mt-3 text-sm font-medium">Les risques</div>
+              <ul className="mt-1 space-y-1 text-sm text-muted">{voiceAgent.risks.map((n) => <li key={n}>• {n}</li>)}</ul>
+            </div>
+          </div>
         </Section>
 
         <Section id="regles" title="Les règles du jeu" intro="Ce qui rapporte des points, ce qu'il faut rendre, ce qui élimine.">
