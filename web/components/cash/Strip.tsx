@@ -4,7 +4,7 @@ import {Query} from '@/lib/queries'
 import {ReceiptText,Hourglass,ShieldCheck} from 'lucide-react'
 import {money,href,Row} from './ui'
 /** Bandeau des trois chiffres de l'écran Cash (indicateurs calculés, mis en cache 1 h). */
-export default function Strip({d,site}:{d:Row,site:string|null}){
+export default function Strip({d,site,base='/cash'}:{d:Row,site:string|null,base?:string}){
 const share=Number(d.eligible)?Math.round(100*Number(d.claimed)/Number(d.eligible)):0
 const cells:{icon:typeof ReceiptText,title:string,value:string,tax:string,tone:string,lines:string[],keys:Query[],tab:string,cta:string}[]=[
 {icon:ReceiptText,title:'Interventions non facturées',value:money(d.unbilled_estimated_eur),tax:'HT estimés',tone:'',
@@ -18,6 +18,6 @@ return <section aria-label="Chiffres clés" className="grid overflow-hidden roun
 {cells.map((c,i)=><div key={c.tab} className={'flex flex-col gap-2.5 px-5 py-4 '+(i?'border-t border-line md:border-t-0 md:border-l':'')}>
 <div className="flex items-center gap-2 text-sm font-medium text-muted"><span className="grid size-7 place-items-center rounded-md bg-[var(--sunken)]"><c.icon size={15} aria-hidden/></span>{c.title}</div>
 <div className="flex items-baseline gap-2"><span className={'text-[28px] leading-none font-semibold tracking-[-0.03em] tabular-nums '+c.tone}>{c.value}</span><span className="text-sm font-medium text-muted">{c.tax}</span></div>
-<div className="mt-auto flex items-start justify-between gap-3"><a className="text-[13px] text-muted!" href={href(c.tab==='facturation'?null:c.tab,site)} title={c.lines[1]}>{c.lines[0]}</a><Proof keys={c.keys}/></div>
+<div className="mt-auto flex items-start justify-between gap-3"><a className="text-[13px] text-muted!" href={href(c.tab==='facturation'?null:c.tab,site,{},base)} title={c.lines[1]}>{c.lines[0]}</a><Proof keys={c.keys}/></div>
 </div>)}
 </section>}

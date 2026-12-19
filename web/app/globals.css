@@ -561,3 +561,15 @@ main{padding-top:18px;gap:20px}
 .phone-views button:hover{border-color:var(--action-line);background:var(--action-soft)}
 .more-pop>.phone-views{margin:8px 6px 4px}
 @media(min-width:1020px){:root[data-nav=rail] .phone-views>small span,:root[data-nav=rail] .phone-views button span{display:none}:root[data-nav=rail] .phone-views>div{grid-template-columns:1fr}:root[data-nav=rail] .phone-views>small{justify-content:center}}
+
+/* Page Argent : trois onglets qui affichent l'écran sur place (Cash, Devis, Commercial) */
+.money-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--sunken)}
+.money-tabs a{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:11px;color:var(--ink-3);text-decoration:none!important;transition:background-color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.money-tabs a svg{width:20px;height:20px;flex:none;color:var(--faint)}
+.money-tabs a span{display:grid;line-height:1.25;min-width:0}
+.money-tabs a b{font-size:15px;font-weight:650;color:inherit}
+.money-tabs a small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.money-tabs a:hover{background:rgb(255 255 255/.6)}
+.money-tabs a[aria-current=page]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.money-tabs a[aria-current=page] svg{color:var(--action)}
+@media(max-width:767px){.money-tabs a{flex-direction:column;gap:4px;padding:10px 6px;text-align:center}.money-tabs a small{display:none}.money-tabs a span{justify-items:center}}

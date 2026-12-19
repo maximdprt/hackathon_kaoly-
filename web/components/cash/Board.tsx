@@ -6,7 +6,7 @@ import {CircleDashed,CircleDot,CircleCheck} from 'lucide-react'
 import {KIND,AGENTS,Kind,Row,money,href,sourceHref,Source,Amount,Countdown,Empty} from './ui'
 const SHOWN=3
 /** Kanban Détecté → Préparé → Validé (pas de colonne Encaissé : décision 07). */
-export default function Board({lines,queue,site}:{lines:Row[],queue:Row[],site:string|null}){
+export default function Board({lines,queue,site,base='/cash'}:{lines:Row[],queue:Row[],site:string|null,base?:string}){
 const groups=AGENTS.map(k=>{const rows=lines.filter(r=>r.agent===k);return {k,rows,count:Number(rows[0]?.count??0),total:Number(rows[0]?.total??0)}})
 const sum=(rows:Row[])=>rows.reduce((v,r)=>v+Number(r.amount_eur??0),0)
 const stage=(status:string)=>{const rows=queue.filter(a=>a.status===status);return {rows,parts:AGENTS.map(k=>{const r=rows.filter(a=>a.agent===k);return {k,count:r.length,total:sum(r)}})}}
@@ -16,7 +16,7 @@ return <div className="grid gap-4 lg:grid-cols-3 lg:items-start">
 <Lane icon={CircleDashed} tone="text-muted" title="Détecté" hint="Trouvé dans les données, sans action" total={groups.reduce((v,g)=>v+g.total,0)}
 count={groups.reduce((v,g)=>v+g.count,0)} parts={groups} source={<Proof keys={['unbilled','late','eligible']}/>}>
 {groups.map(g=>g.count>0&&<div key={g.k} className="grid gap-2">
-<div className="flex items-baseline justify-between gap-2 px-1 pt-1 text-[13px]"><span className="font-semibold">{KIND[g.k].plural} · {n(g.count)}</span><a href={href(g.k,site)} className="font-medium">Tout voir →</a></div>
+<div className="flex items-baseline justify-between gap-2 px-1 pt-1 text-[13px]"><span className="font-semibold">{KIND[g.k].plural} · {n(g.count)}</span><a href={href(g.k,site,{},base)} className="font-medium">Tout voir →</a></div>
 {g.rows.map(r=><Detected key={r.ref} r={r}/>)}</div>)}
 {!groups.some(g=>g.count)&&<Empty>Aucun dossier détecté sans action.</Empty>}
 </Lane>
