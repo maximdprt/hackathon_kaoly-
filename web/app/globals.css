@@ -1,18 +1,18 @@
 @import "tailwindcss";
-@theme {--color-accent:#3B5470;--color-muted:#56657A;--color-line:#D8DEE6;--color-surface:#F5F7F9;--color-subtle:#EEF1F4;--color-gain:#15803D;--color-loss:#DC2626;--color-pending:#b54708;--color-ink:#0F172A;--color-ai:#06B6D4;--color-ai-ink:#0E7490;--color-ai-tint:#ECFEFF;--font-sans:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;}
+@theme {--color-accent:#3B5470;--color-muted:#56657A;--color-line:#CDD5DF;--color-surface:#EDF0F4;--color-subtle:#E7EBF0;--color-gain:#137034;--color-loss:#C81E1E;--color-pending:#b54708;--color-ink:#0F172A;--color-ai:#06B6D4;--color-ai-ink:#0E7490;--color-ai-tint:#DDF3F7;--font-sans:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;}
 
 /* ── Jetons (DESIGN.md § 2) ─────────────────────────────────
    Nuit / ardoise = l'existant et l'humain. Cyan = ce que l'IA a fait ou fait, rien d'autre.
    Vert et rouge = montants en euros et alertes uniquement. */
 :root{
 --ink:#0F172A;--ink-2:#1E293B;--ink-3:#334155;--slate:#3B5470;--muted:#56657A;--faint:#94A3B8;
---accent:var(--slate);--accent-strong:var(--ink);--accent-soft:#E6EBF1;--accent-line:#C3CCD8;
---bg:#E8ECF1;--surface:#F5F7F9;--subtle:#EEF1F4;--sunken:#E3E8EE;
---line:#D8DEE6;--line-soft:#E2E7ED;
---ai:#06B6D4;--ai-light:#22D3EE;--ai-tint:#ECFEFF;--ai-line:#A5F3FC;--ai-ink:#0E7490;
+--accent:var(--slate);--accent-strong:var(--ink);--accent-soft:#DFE5EC;--accent-line:#BBC5D2;
+--bg:#E0E5EB;--surface:#EDF0F4;--subtle:#E7EBF0;--sunken:#DCE2E9;
+--line:#CDD5DF;--line-soft:#D9DFE6;
+--ai:#06B6D4;--ai-light:#22D3EE;--ai-tint:#DDF3F7;--ai-line:#9EE3EF;--ai-ink:#0E7490;
 --brand-gradient:linear-gradient(90deg,#0F172A 0%,#3B5470 45%,#06B6D4 100%);
---loss:#DC2626;--loss-soft:#FEF2F2;--gain:#15803D;--gain-soft:#F0FDF4;--pending:#b54708;--pending-soft:#fffaeb;
---loss-line:#fbd3cf;--gain-line:#bfe8d1;--pending-line:#fde3b0;
+--loss:#C81E1E;--loss-soft:#F6E3E3;--gain:#137034;--gain-soft:#E1F1E6;--pending:#b54708;--pending-soft:#F5EBD3;
+--loss-line:#EBC3C0;--gain-line:#B3DBC4;--pending-line:#EBD3A3;
 --radius:8px;--radius-sm:6px;
 --shadow-xs:0 1px 2px rgb(0 0 0/.04);
 --shadow-sm:0 1px 2px rgb(15 23 42/.05),0 1px 3px rgb(15 23 42/.04);
@@ -81,7 +81,7 @@ aside nav a.active svg{color:var(--ink)}
 
 /* ── Barre du haut ──────────────────────────────────────── */
 .desk{margin-left:var(--side);min-height:100dvh}
-.desk>header{position:sticky;top:0;z-index:20;min-height:64px;padding:10px 32px;gap:16px;background:rgb(245 247 249/.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.desk>header{position:sticky;top:0;z-index:20;min-height:64px;padding:10px 32px;gap:16px;background:rgb(237 240 244/.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
 .search{display:flex;align-items:center;gap:10px;flex:1;max-width:440px;justify-content:flex-start;color:var(--muted);font-weight:400;background:var(--subtle);min-height:40px;padding:0 8px 0 12px;box-shadow:none}
 .search:hover{background:var(--surface);border-color:var(--accent-line);color:var(--ink-2)}
 .search svg{color:var(--faint)}

@@ -57,19 +57,19 @@ Source (/source/[table]/[id]), recherche Ctrl+K.
 | `--slate` (= `--accent`) | `#3B5470` | Liens, icônes, textes secondaires forts |
 | `--muted` | `#56657A` | Libellés, métadonnées |
 | `--faint` | `#94A3B8` | Icônes inactives, traits de schéma |
-| `--line` | `#D8DEE6` | Bordures, séparateurs |
-| `--bg` | `#E8ECF1` | Fond de page (gris bleuté doux : le blanc pur fatiguait les yeux) |
-| `--surface` | `#F5F7F9` | Cartes, panneaux |
-| `--sunken` | `#E3E8EE` | Fond des contrôles segmentés, élément actif |
+| `--line` | `#CDD5DF` | Bordures, séparateurs |
+| `--bg` | `#E0E5EB` | Fond de page (gris bleuté doux : le blanc pur fatiguait les yeux) |
+| `--surface` | `#EDF0F4` | Cartes, panneaux |
+| `--sunken` | `#DCE2E9` | Fond des contrôles segmentés, élément actif |
 | `--ai` | `#06B6D4` | **IA uniquement** : remplissages, traits, points, bouton IA |
 | `--ai-light` | `#22D3EE` | Reflets, halo, survol du bouton IA |
-| `--ai-tint` | `#ECFEFF` | Fond des éléments remplis par l'IA |
-| `--ai-line` | `#A5F3FC` | Bordure des éléments remplis par l'IA |
+| `--ai-tint` | `#DDF3F7` | Fond des éléments remplis par l'IA |
+| `--ai-line` | `#9EE3EF` | Bordure des éléments remplis par l'IA |
 | `--ai-ink` | `#0E7490` | **Texte** cyan (le `#06B6D4` est illisible en petit sur blanc) |
-| `--gain` | `#15803D` | Euros gagnés ou récupérés |
-| `--loss` | `#DC2626` | Pertes, impayés, alertes critiques |
+| `--gain` | `#137034` | Euros gagnés ou récupérés |
+| `--loss` | `#C81E1E` | Pertes, impayés, alertes critiques |
 | `--pending` | `#B54708` | Statut « À valider » uniquement |
-| `--loss-line`, `--gain-line`, `--pending-line` | `#FBD3CF`, `#BFE8D1`, `#FDE3B0` | Contour des badges rouge, vert et ambre |
+| `--loss-line`, `--gain-line`, `--pending-line` | `#EBC3C0`, `#B3DBC4`, `#EBD3A3` | Contour des badges rouge, vert et ambre |
 
 **Adaptations par rapport à la charte de départ** : `--gain` passe de `#16A34A` à `#15803D` et le texte cyan utilise `--ai-ink`, pour tenir un contraste lisible au projecteur. `--pending` (ambre) est conservé pour le seul statut « À valider », déjà utilisé partout.
 
