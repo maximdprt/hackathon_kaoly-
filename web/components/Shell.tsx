@@ -15,7 +15,7 @@ const groups=[
 const roles={Marion:['Marion','PDG','/'],Sandrine:['Sandrine','Bureau','/cash'],Technicien:['Technicien','Terrain','/technicien']} as const
 type Role=keyof typeof roles
 // Sans site : pages de présentation (le filtre n'y a pas de sens)
-const unscoped=['/demo','/contrat','/pitch','/technicien']
+const unscoped=['/demo','/contrat','/pitch','/technicien','/logos']
 export default function Shell({children}:{children:React.ReactNode}){
 const path=usePathname(),params=useSearchParams(),router=useRouter()
 const [open,set]=useState(false),[role,change]=useState<Role>('Marion'),[busy,setBusy]=useState(0)
