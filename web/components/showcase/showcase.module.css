@@ -97,3 +97,9 @@
 @media (prefers-reduced-motion: reduce) {
   .step[aria-current="step"] .benefit { animation: none; }
 }
+
+/* Bascule « 2.5D | Complète » */
+.viewSwitch { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 12px; background: var(--sunken); align-self: flex-start; }
+.viewSwitch button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; box-shadow: none; color: var(--ink-3); font-size: 14px; font-weight: 600; }
+.viewSwitch button svg { width: 16px; height: 16px; }
+.viewSwitch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); cursor: default; }

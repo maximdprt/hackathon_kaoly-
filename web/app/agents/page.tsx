@@ -1,14 +1,16 @@
 import {sql} from '@/lib/db'
 import {agentCounts} from '@/lib/queries/actions'
-import {Props,Params,scope,n,siteName} from '@/lib/format'
+import {Props,Params,scope,n,euro,siteName} from '@/lib/format'
 import {AGENT,AGENT_STATUS,CORE_AGENTS,CORE_KEYS} from '@/lib/labels'
 import {business} from '@/lib/config/business'
-import {Search,ChevronLeft,ChevronRight,X} from 'lucide-react'
+import {Wrench,Package,ReceiptText,FileText,Thermometer,Mail,Database,UserCheck,ScrollText,Search,ChevronLeft,ChevronRight,ChevronDown,X} from 'lucide-react'
 import Run from '@/components/Run'
 import Decision from '@/components/Decision'
+import {AgentIcon} from '@/components/AgentIcon'
 import PageHero,{Empty} from '@/components/PageHero'
 const day=(v:unknown)=>new Date(String(v instanceof Date?v.toISOString():v)).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long',year:'numeric'})
-const PAGE=10
+const SOURCES=[['Interventions',Wrench],['Pièces',Package],['Factures',ReceiptText],['Contrats',FileText],['Parc machines',Thermometer],['Courriels, appels',Mail]] as const
+const PITCH=46,ROW=40,PAGE=10
 const PERIODS={'1':'Aujourd’hui','7':'7 derniers jours','30':'30 derniers jours'} as const
 const SORTS={date:'Plus récentes',montant:'Montant',echeance:'Échéance'} as const
 const pick=<T extends object>(map:T,v?:string)=>(v&&Object.hasOwn(map,v)?v:null) as keyof T|null
@@ -34,22 +36,30 @@ from brevane.agent_actions where (${s}::text is null or site=${s}) and agent = a
 const current:Params={...(s?{site:s}:{}),...(agent?{agent}:{}),...(status?{status}:{}),...(period?{periode:period}:{}),...(sort!=='date'?{tri:sort}:{}),...(client?{client}:{})}
 const link=(q:Record<string,string|null>)=>{const u=new URLSearchParams();for(const [k,v] of Object.entries({...current,...q}))if(v)u.set(k,v);const t=u.toString();return '/agents'+(t?'?'+t:'')}
 const total=Number(rows[0]?.total||0),pages=Math.ceil(total/PAGE),filtered=!!(agent||status||period||client||sort!=='date')
+const tiles:[string,string,string,string][]=[
+['À valider',n(stats.pending),n(stats.today)+' préparées aujourd’hui',Number(stats.pending)>0?'text-[var(--pending)]':''],
+['Validées',n(stats.validated),'par l’équipe',Number(stats.validated)>0?'text-gain':''],
+['Montants validés',euro(stats.ht),'HT · relances '+euro(stats.ttc)+' TTC',''],
+['Temps gagné',n(stats.minutes)+' min','estimé, actions validées','']]
 const groups:{day:string,items:typeof rows}[]=[]
 for(const a of rows){const d=sort==='date'?day(a.created_at):'',g=groups.at(-1);if(g&&g.day===d)g.items.push(a);else groups.push({day:d,items:[a]})}
+const agents=CORE_KEYS,H=(agents.length-1)*PITCH+ROW
 const field='fx h-10! min-h-0! py-0! text-sm max-sm:flex-1 max-sm:basis-[calc(50%-4px)]'
 return <>
-<PageHero art="agents" eyebrow={s?siteName(s):'Paris et Lyon'} title="6 agents" sub={<>Un agent par vrai problème du terrain · <b className="tabular-nums">{n(stats.pending)}</b> actions à valider · rien ne part sans vous.</>}><Run site={s} agent={agent||undefined}/></PageHero>
+<PageHero art="agents" eyebrow="À valider" title="Ce que les agents ont préparé" sub={<>{s?siteName(s)+' · ':''}6 agents, un par vrai problème du terrain : rapport vocal, facturation, garanties, devis, pièces, service client. Chaque action attend votre accord. Rien ne part sans validation humaine.</>}><Run site={s} agent={agent||undefined}/></PageHero>
 
-<section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{CORE_AGENTS.map(c=>{const k=counts[c.key];return <a key={c.key} href={link({agent:c.key,page:null})} className={`block rounded-xl border bg-surface p-4 no-underline shadow-[var(--shadow-xs)] hover:border-[var(--action)] ${agent===c.key?'border-[var(--action)]':'border-line'}`}>
-<div className="flex items-center justify-between gap-2"><b className="text-[15px] text-ink">{c.name}</b>{k?.pending?<span className="rounded-full bg-[var(--bg)] px-2 py-0.5 text-xs tabular-nums text-ink">{n(k.pending)} à valider</span>:null}</div>
-<p className="mt-2 text-sm text-muted"><span className="font-semibold text-ink">Problème · </span>{c.problem}</p>
-<p className="mt-1 text-sm text-muted"><span className="font-semibold text-ink">Ce qu'il fait · </span>{c.help}</p></a>})}</section>
+<section aria-label="Compteurs" className="m-hide grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-xs)] xl:grid-cols-4">
+{tiles.map(([l,v,sub,tone],i)=><div key={l} className={'border-line px-5 py-4 '+(i<2?'max-xl:border-b ':'')+(i%2===0?'border-r ':'xl:border-r ')+(i===3?'xl:border-r-0':'')}>
+<p className="text-[13px] text-muted">{l}</p>
+<p className={'mt-1 text-[26px] font-semibold leading-tight tracking-tight tabular-nums '+tone}>{v}</p>
+<p className="mt-0.5 text-xs text-muted">{sub}</p></div>)}
+</section>
 
 <section className="min-w-0 rounded-xl border border-line bg-surface shadow-[var(--shadow-xs)]">
 <form action="/agents" className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 sm:px-5">{s&&<input type="hidden" name="site" value={s}/>}<input type="checkbox" id="fx-agents" className="fx-toggle" defaultChecked={!!(agent||period||client||sort!=='date'||(status&&status!=='en_attente'))}/>
 <label className="fx-search relative min-w-[180px] flex-1 basis-[200px]"><span className="sr-only">Rechercher un client</span><Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted!"/>
 <input type="search" name="client" defaultValue={client||''} placeholder="Rechercher un client" className="h-10! min-h-0! py-0! text-sm w-full pl-9!"/></label><label htmlFor="fx-agents" className="fx-label btn">Filtres</label>
-<select name="agent" aria-label="Agent" defaultValue={agent||''} className={field}><option value="">Tous les agents</option>{CORE_AGENTS.map(a=><option key={a.key} value={a.key}>{a.name}</option>)}</select>
+<select name="agent" aria-label="Agent" defaultValue={agent||''} className={field}><option value="">Tous les agents</option>{Object.entries(AGENT).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select>
 <select name="status" aria-label="Statut" defaultValue={status||''} className={field}><option value="">Tous les statuts</option>{Object.entries(AGENT_STATUS).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select>
 <select name="periode" aria-label="Période" defaultValue={period||''} className={field}><option value="">Toute période</option>{Object.entries(PERIODS).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select>
 <select name="tri" aria-label="Trier par" defaultValue={sort} className={field}>{Object.entries(SORTS).map(([v,l])=><option key={v} value={v}>{'Tri : '+l}</option>)}</select>
@@ -65,4 +75,31 @@ return <>
 </div>
 </section>
 
-</>}
+<details className="group rounded-xl border border-line bg-surface shadow-[var(--shadow-xs)]">
+<summary className="flex items-center justify-between gap-3 px-5 py-4 text-[15px] font-medium text-[var(--ink)]! hover:no-underline!"><span>Schéma des agents et sources</span><ChevronDown size={18} className="transition-transform group-open:rotate-180 motion-reduce:transition-none"/></summary>
+<div className="grid gap-8 border-t border-line p-5 md:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+<div className="flex flex-col">
+<p className="text-xs font-medium text-muted">Sources Brévane</p>
+<ul className="mt-2 grid grid-cols-2 gap-1.5">{SOURCES.map(([l,Icon])=><li key={l} className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-2 text-[13px]"><Icon size={15} strokeWidth={1.75} className="shrink-0 text-muted!"/>{l}</li>)}</ul>
+<svg aria-hidden viewBox="0 0 300 30" className="block h-[30px] w-full" preserveAspectRatio="none"><path d="M75 0V10H225V0M150 10V28" fill="none" stroke="var(--faint)" strokeWidth="1.25" vectorEffect="non-scaling-stroke"/></svg>
+<div className="flex items-center gap-3 rounded-lg border border-[var(--accent-line)] bg-[var(--sunken)] px-3 py-2.5"><Database size={18} strokeWidth={1.75}/><div><p className="text-sm font-semibold leading-tight">Base commune Brévane</p><p className="text-xs text-muted">Paris et Lyon réunis</p></div></div>
+<svg aria-hidden width="12" height="26" viewBox="0 0 12 26" className="mx-auto block"><path d="M6 0v22M2 18l4 4 4-4" fill="none" stroke="var(--faint)" strokeWidth="1.25"/></svg>
+<p className="mb-2 flex items-center justify-between text-xs font-medium text-muted"><span>{n(agents.length)} agents IA</span><span>à valider</span></p>
+<div className="relative pr-6">
+<ul className="space-y-1.5">{agents.map(k=>{const c=counts[k],on=agent===k
+return <li key={k}><a href={link({agent:on?null:k,page:null})} aria-current={on?'true':undefined} className={'flex h-10 items-center gap-2.5 rounded-lg border px-2 text-sm font-medium text-[var(--ink)]! hover:no-underline! '+(on?'border-[var(--slate)] bg-[var(--sunken)]':'border-transparent bg-[var(--subtle)] hover:border-[var(--accent-line)]')}>
+<AgentIcon agent={k} size={15} className="size-7 rounded-md! bg-surface!"/>{CORE_AGENTS.find(c=>c.key===k)?.name}
+<span className={'ml-auto rounded-md px-1.5 text-xs tabular-nums '+(c?.pending?'bg-[var(--pending-soft)] font-semibold text-[var(--pending)]':'text-muted')}>{n(c?.pending)}</span></a></li>})}</ul>
+<svg aria-hidden width="24" height={H+22} viewBox={`0 0 24 ${H+22}`} className="absolute right-0 top-0"><path d={agents.map((_,i)=>`M2 ${i*PITCH+ROW/2}H12`).join('')+`M12 ${ROW/2}V${H+20}M8 ${H+16}l4 4 4-4`} fill="none" stroke="var(--faint)" strokeWidth="1.25"/></svg>
+</div>
+<div className="mt-[22px] flex items-center gap-3 rounded-lg bg-[var(--slate)] px-3 py-3 text-white"><UserCheck size={20} className="text-white!"/><div><p className="text-sm font-semibold leading-tight">Validation humaine</p><p className="text-xs text-[var(--accent-line)]">Valider, modifier ou ignorer</p></div></div>
+<svg aria-hidden width="12" height="22" viewBox="0 0 12 22" className="mx-auto block"><path d="M6 0v18M2 14l4 4 4-4" fill="none" stroke="var(--faint)" strokeWidth="1.25"/></svg>
+<div className="flex items-center gap-3 rounded-lg border border-line px-3 py-2.5"><ScrollText size={18} strokeWidth={1.75} className="text-muted!"/><p className="text-sm">Actions consignées dans ce journal</p></div>
+</div>
+<div className="max-w-prose space-y-3 text-sm text-muted">
+<p>Chaque action est préparée par un agent à partir des données Paris et Lyon réunies, puis attend une décision humaine. Aucun envoi automatique.</p>
+<p>Temps estimé par action validée : facture {m.facturation} min, garantie {m.garanties} min, relance {m.relances} min.</p>
+<p>Montants récurrents validés : {euro(stats.annual)} HT/an.</p>
+</div>
+</div>
+</details></>}

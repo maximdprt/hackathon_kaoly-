@@ -4,7 +4,7 @@ import {analyseBon} from '@/lib/agents/bon'
 import {DEMO_PLANNED_ID,DEMO_TEXT} from '@/lib/demo'
 
 export const dynamic='force-dynamic'
-export const metadata={title:'Le récit · Sentinel'}
+export const metadata={title:'Le récit · Brévane Sentinel'}
 
 // Récit à faire défiler : les mêmes chiffres que le pitch, calculés en direct sur la base Brévane.
 // Le bon de Manon est recalculé par l'extraction par règles (sans modèle) : prix du catalogue, grille 2026, garantie.

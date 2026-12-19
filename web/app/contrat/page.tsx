@@ -8,7 +8,7 @@ import PrintButton from '@/components/contrat/PrintButton'
 import {terms as t} from '@/components/contrat/terms'
 import s from './contrat.module.css'
 
-export const metadata={title:'Projet de contrat · Sentinel'}
+export const metadata={title:'Projet de contrat · Brévane Sentinel'}
 
 // Montants arrondis à l'euro pour le texte du contrat
 const eur=(v:unknown)=>n(v)+' €'

@@ -10,7 +10,7 @@ import Evidence,{type Kind} from '@/components/Evidence'
 import Proof from '@/components/Proof'
 import {ChartSource} from '@/components/charts/ChartFrame'
 import type {Query} from '@/lib/queries'
-export const metadata={title:'Admin · Sentinel'}
+export const metadata={title:'Admin · Brévane Sentinel'}
 // Espace Admin sécurisé (patron, data analysts) : les pertes d'argent identifiées chez Brévane, leur évolution
 // mois par mois sur l'historique (déc. 2024 → nov. 2026), la cible, et ce que Sentinel récupère déjà.
 const month=(m:string)=>new Date(m+'T00:00:00').toLocaleDateString('fr-FR',{month:'short',year:'2-digit'})

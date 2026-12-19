@@ -2,7 +2,7 @@ import type {MetadataRoute} from 'next'
 // Manifeste de l'application mobile Sentinel (installable sur téléphone et tablette)
 export default function manifest():MetadataRoute.Manifest{
 return {
-name:'Sentinel',short_name:'Sentinel',
+name:'Brévane Sentinel',short_name:'Brévane',
 description:'Interventions, bons dictés et décisions de Brévane, sur le terrain.',
 id:'/m',start_url:'/m',scope:'/',display:'standalone',orientation:'any',lang:'fr',
 // Couleurs de DESIGN.md (--surface pour la barre d'état, --bg pour l'écran de lancement) : le manifeste ne lit pas les variables CSS

@@ -7,7 +7,7 @@ import {pitchData} from '@/lib/queries/pitch'
 import P from '@/lib/config/pitch-numbers.json'
 
 export const dynamic='force-dynamic'
-export const metadata={title:'Pitch · Sentinel'}
+export const metadata={title:'Pitch · Brévane Sentinel'}
 
 // Pitch de la finale (3 min, en anglais, à deux voix) : déroulé et texte dans PITCH.md.
 // Chiffres Brévane : calculés en direct sur la base. Business plan, coûts, prix et levée :

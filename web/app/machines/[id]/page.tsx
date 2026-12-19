@@ -13,7 +13,7 @@ import Timeline from '@/components/machines/Timeline'
 import Sql from '@/components/machines/Sql'
 
 type Page={params:Promise<{id:string}>,searchParams?:Promise<Record<string,string>>}
-export async function generateMetadata({params}:Page):Promise<Metadata>{const {id}=await params;return {title:'Machine '+decodeURIComponent(id)+' · Sentinel'}}
+export async function generateMetadata({params}:Page):Promise<Metadata>{const {id}=await params;return {title:'Machine '+decodeURIComponent(id)+' · Brévane Sentinel'}}
 
 // Règle de risque affichée telle quelle à l'écran.
 const RISK_AGE=10,RISK_BREAKDOWNS=2

@@ -7,7 +7,7 @@ import PageHero,{Empty} from '@/components/PageHero'
 import {Kpi,KpiRow,Select,More} from '@/components/machines/ui'
 import {fleet,brands as readBrands,FLEET_BRAND_SQL,BRANDS_SQL} from '@/components/machines/fleet'
 
-export const metadata:Metadata={title:'Parc machines et F-gas · Sentinel'}
+export const metadata:Metadata={title:'Parc machines et F-gas · Brévane Sentinel'}
 
 const flag=(v:string|undefined,yes:string,no:string)=>v===yes?true:v===no?false:null
 

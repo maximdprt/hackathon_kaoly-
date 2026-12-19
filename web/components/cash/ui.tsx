@@ -13,9 +13,9 @@ garanties:{label:'Garantie à réclamer',plural:'Garanties à réclamer',icon:Sh
 } as const
 export type Kind=keyof typeof KIND
 export const AGENTS=Object.keys(KIND) as Kind[]
-export function href(tab:string|null,site:string|null,extra:Record<string,string>={}){
+export function href(tab:string|null,site:string|null,extra:Record<string,string>={},base='/cash'){
 const q=new URLSearchParams({...(tab?{tab}:{}),...(site?{site}:{}),...extra}).toString()
-return '/cash'+(q?'?'+q:'')}
+return base+(q?'?'+q:'')}
 export function sourceHref(kind:Kind,ref:string){return '/source/'+KIND[kind].source+'/'+encodeURIComponent(ref.split(':')[0])}
 export function Source({href,label='Source'}:{href:string,label?:string}){
 return <a className="source whitespace-nowrap" href={href}>{label} ↗</a>}

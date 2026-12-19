@@ -260,7 +260,8 @@
 .err { color: var(--loss); font-size: 14px; margin: 0; }
 
 /* Dictée (réutilise le composant du CRM) */
-.dictation { height: calc(100dvh - var(--head-h) - var(--tab-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 130px); min-height: 460px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+/* Dictée dans l'app : un seul défilement (celui de l'écran), la barre d'action reste collée au-dessus des onglets */
+.dictation { border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; }
 
 .empty { text-align: center; padding: 28px 16px; color: var(--muted); display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .empty svg { width: 32px; height: 32px; color: var(--faint); }
@@ -495,3 +496,14 @@ a.row:active { background: var(--sunken); }
 .role[aria-expanded] .roleIcon svg, .role[aria-expanded] > svg { color: #fff !important; }
 .role[aria-expanded]:hover { background: var(--brand-2); border-color: var(--brand-2); }
 .role[aria-expanded="true"] { border-color: var(--brand); }
+
+/* Bascule « 2.5D | Complète » dans l'en-tête de l'app */
+.viewSwitch { display: inline-flex; flex: none; gap: 2px; padding: 2px; border-radius: 10px; background: var(--sunken); }
+.viewSwitch button { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; height: 32px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; box-shadow: none; color: var(--ink-3); font-size: 12.5px; font-weight: 600; }
+.viewSwitch button svg { width: 14px; height: 14px; }
+.viewSwitch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); cursor: default; }
+@media (max-width: 430px) { .viewSwitch button span { display: none; } .viewSwitch button { padding: 0 8px; } }
+
+/* Écrans du technicien affichés sur ordinateur (/terrain) : mêmes composants que l'app, sans cadre plein écran */
+.desk { --ease-out: cubic-bezier(.23, 1, .32, 1); --tab-h: 0px; --head-h: 0px; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.desk .tech { max-width: none; margin: 0; }

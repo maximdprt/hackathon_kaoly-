@@ -1,7 +1,8 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import Link from 'next/link'
-import {Sun,Headphones,Mic,Package,Mail,Smartphone,LayoutDashboard} from 'lucide-react'
+import {Sun,Headphones,Mic,Package,Mail,Smartphone,LayoutDashboard,Box,Maximize2,Monitor} from 'lucide-react'
+import {setView} from '@/lib/space'
 import Logo from '../Logo'
 import {n,siteName} from '@/lib/format'
 import type {ShowTech} from '@/lib/queries/showcase'
@@ -38,7 +39,7 @@ useEffect(()=>{const el=screen.current;if(!el)return
  fit();const o=new ResizeObserver(fit);o.observe(el);return()=>o.disconnect()},[])
 const t=techs[who]
 // Sur téléphone, la vitrine n'a pas de sens : on ouvre directement l'app.
-useEffect(()=>{if(matchMedia('(max-width: 767px)').matches)location.replace('/m')},[])
+useEffect(()=>{setView('25d')},[])
 // L'iframe a pu finir de charger avant l'hydratation : on rattrape l'événement manqué.
 useEffect(()=>{const d=frame.current?.contentDocument;if(d&&d.readyState==='complete'&&d.location.href!=='about:blank')synced()},[])
 function go(i:number,w=who){setStep(i);setWho(w);const next=urlOf(techs[w],STEPS[i]),f=frame.current
@@ -81,10 +82,11 @@ return <div className={s.wrap}>
 </button></li>)}
 </ol>
 
-<nav className={s.links} aria-label="Aller plus loin">
-<Link href="/m"><Smartphone aria-hidden/>Ouvrir l’app sur ce poste</Link>
-<Link href="/admin"><LayoutDashboard aria-hidden/>Espace admin</Link>
-</nav>
+<div className={s.viewSwitch} role="group" aria-label="Version téléphone">
+<button type="button" aria-pressed="true" title="L’app dans un téléphone 2.5D, avec le parcours guidé"><Box aria-hidden/>2.5D</button>
+<button type="button" title="L’app complète dans le navigateur" onClick={()=>{setView('full');const l=frame.current?.contentWindow?.location;location.href=l&&l.pathname.startsWith('/m')?l.pathname+l.search+l.hash:urlOf(t,cur)}}><Maximize2 aria-hidden/>Complète</button>
+</div>
+<nav className={s.links} aria-label="Aller plus loin"><Link href={'/terrain/'+encodeURIComponent(t.id)}><Monitor aria-hidden/>Interface ordinateur de {t.first}</Link></nav>
 </section>
 
 <div className={s.stage}>

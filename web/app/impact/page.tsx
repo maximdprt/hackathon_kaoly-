@@ -8,7 +8,7 @@ import Tiles from '@/components/admin/Tiles'
 import Evidence from '@/components/Evidence'
 import PageHero from '@/components/PageHero'
 import {cashTiles} from '../argent/data'
-export const metadata={title:'Impact · Sentinel'}
+export const metadata={title:'Impact · Brévane Sentinel'}
 // Accueil de l'espace Admin (patron, data analysts) : 4 KPI en grand, puis trois blocs repliables.
 const name=(a:string)=>(AGENT as Record<string,string>)[a]?.replace(/^Agent /,'')??a
 function Fold({id,Icon,title,hint,open=false,children}:{id:string,Icon:typeof Wallet,title:string,hint:React.ReactNode,open?:boolean,children:React.ReactNode}){

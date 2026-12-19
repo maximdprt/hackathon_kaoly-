@@ -8,7 +8,7 @@ import {Filters,More,Detail,pick,shown,matches,link,type Group} from '@/componen
 import {Src,pct,day} from './ui'
 import {PackageX,PackageCheck,Truck,Warehouse,Repeat,Wrench,Boxes,Target,ArrowUpRight} from 'lucide-react'
 
-export const metadata={title:'Pièces et retours · Sentinel'}
+export const metadata={title:'Pièces et retours · Brévane Sentinel'}
 const VUES={debloquer:{label:'À débloquer',icon:PackageCheck},kit:{label:'Kit camion',icon:Truck},pannes:{label:'Pannes répétées',icon:Repeat}}
 type Vue=keyof typeof VUES
 const GJ:Group[]=[

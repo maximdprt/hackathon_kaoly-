@@ -1,6 +1,6 @@
 import Logo,{LOGO_VARIANT,type LogoVariant} from '@/components/Logo'
 import Replay from './Replay'
-export const metadata={title:'Logos · Sentinel'}
+export const metadata={title:'Logos · Brévane Sentinel'}
 const V:[LogoVariant,string,string,string][]=[
   [1,'Version 1 · Deux cercles','logo.jpeg','Géométrique et aéré, six points cerclés. Propre en grand, un peu fin à 16 px.'],
   [2,'Version 2 · Infini allongé','logo2.jpeg','Tracé directement depuis l’image : courbe fluide, reflets, points de tailles variées.'],
